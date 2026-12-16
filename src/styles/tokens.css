@@ -1,0 +1,90 @@
+:root {
+  --font-display: 'Gelasio', Georgia, 'Times New Roman', serif;
+  --font-body: 'Crimson Text', Georgia, 'Times New Roman', serif;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-ink: #0f0c08;
+  --color-ink-soft: #2e261c;
+  --color-paper-light: #e5d2a7;
+  --color-bunker-bg: #252f27;
+  --color-black: #000000;
+  --color-accent-gold: #e6c47a;
+  --color-accent-cream: #f4ead2;
+
+  --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-cinema: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #000000;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-gold);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Figma dark-edged parchment background */
+.parchment-dark {
+  position: relative;
+  background-color: #c2a475;
+  background-image:
+    radial-gradient(ellipse at center, transparent 48%, rgba(20, 12, 5, 0.55) 100%),
+    url('/assets/images/bg-parchment-dark.jpg');
+  background-size: 100% 100%, cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* Figma lighter parchment background for 4.3.1 -> 4.3.2 */
+.parchment-light {
+  position: relative;
+  background-color: #dfc99c;
+  background-image: url('/assets/images/bg-parchment-light.png');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
