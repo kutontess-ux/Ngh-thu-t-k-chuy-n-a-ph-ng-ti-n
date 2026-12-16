@@ -73,7 +73,7 @@ button {
   background-color: #c2a475;
   background-image:
     radial-gradient(ellipse at center, transparent 48%, rgba(20, 12, 5, 0.55) 100%),
-    url('/assets/images/bg-parchment-dark.jpg');
+    var(--bg-parchment-dark-url);
   background-size: 100% 100%, cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -83,7 +83,7 @@ button {
 .parchment-light {
   position: relative;
   background-color: #dfc99c;
-  background-image: url('/assets/images/bg-parchment-light.png');
+  background-image: var(--bg-parchment-light-url);
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;

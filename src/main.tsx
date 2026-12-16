@@ -4,6 +4,16 @@ import App from './App';
 import './styles/tokens.css';
 import './styles/motion.css';
 import './styles/scenes.css';
+import { assetUrl } from './utils/assetUrl';
+
+document.documentElement.style.setProperty(
+  '--bg-parchment-dark-url',
+  `url("${assetUrl('assets/images/bg-parchment-dark.jpg')}")`,
+);
+document.documentElement.style.setProperty(
+  '--bg-parchment-light-url',
+  `url("${assetUrl('assets/images/bg-parchment-light.png')}")`,
+);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
