@@ -76,7 +76,7 @@ export function SceneCh3PressedFlower({ isActive }: SceneCh3PressedFlowerProps) 
 
   return (
     <section
-      className="scene-single-copy-wrap parchment-dark"
+      className="scene-single-copy-wrap parchment-ch3"
       aria-labelledby="heading-ch3-3-5-2"
       onClick={skipToEnd}
     >
@@ -109,7 +109,7 @@ export function SceneCh3RainWait({ isActive }: SceneCh3RainWaitProps) {
 
   return (
     <section
-      className="scene-single-copy-wrap parchment-dark"
+      className="scene-single-copy-wrap parchment-ch3"
       aria-labelledby="heading-ch3-3-6-1"
       onClick={skipToEnd}
     >

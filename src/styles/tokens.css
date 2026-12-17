@@ -92,3 +92,13 @@ button {
   background-position: center center;
   background-repeat: no-repeat;
 }
+
+/* Warm pale-yellow watercolor parchment background for Chapter 3 */
+.parchment-ch3 {
+  position: relative;
+  background-color: #ebe1af;
+  background-image: var(--bg-ch3-parchment-url);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}

@@ -14,6 +14,10 @@ document.documentElement.style.setProperty(
   '--bg-parchment-light-url',
   `url("${assetUrl('assets/images/bg-parchment-light.png')}")`,
 );
+document.documentElement.style.setProperty(
+  '--bg-ch3-parchment-url',
+  `url("${assetUrl('assets/images/ch3-parchment-bg.jpg?v=1')}")`,
+);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

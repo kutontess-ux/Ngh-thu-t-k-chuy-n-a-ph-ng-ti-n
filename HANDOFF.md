@@ -91,8 +91,9 @@
 │   ├── audio/                          # 15 file giọng đọc .m4a (ch3-*, ch4-*)
 │   ├── icons/                          # divider-line.svg, nut-bam.svg, open-envelope.svg
 │   ├── images/
-│   │   ├── bg-parchment-dark.jpg       # Nền giấy cũ viền tối
+│   │   ├── bg-parchment-dark.jpg       # Nền giấy cũ viền tối (Chương 4)
 │   │   ├── bg-parchment-light.png      # Nền giấy sáng (31/10/1968)
+│   │   ├── ch3-parchment-bg.jpg        # Nền giấy vàng kem màu nước (các cảnh Chương 3: .parchment-ch3)
 │   │   ├── ch3-hero-bg.png             # Nền mở đầu Chương 3 (Figma)
 │   │   ├── ch3-flying-letters.png      # Sprite 4 lá thư bay (Figma)
 │   │   ├── ch3-doc-*.png               # 4 ảnh tư liệu TNXP (VnExpress 2018)
@@ -156,7 +157,7 @@
 
 ### Đã hoàn tất trong phiên làm việc này
 1. **Dựng toàn bộ Chương 3 (`0..12`)** nối liền trước Chương 4 theo trang **Nháp** trên Figma (`387:57` → `413:129`), thanh điều hướng chuyển chương phía trên tự ẩn khi không di chuột, hiệu ứng đèn pin + 4 lá thư bay parallax (Wix Hồi 4), 4 ảnh tư liệu TNXP `3.1.2` xuất hiện lần lượt từng bức, *Scale in* lán nghỉ, nút vàng **Đọc thư**, và *dissolve* cho các frame còn lại.
-2. **Thống nhất phong cách tranh màu nước tối giản:** Tạo lại toàn bộ **4 bức tranh Chương 3** (`3.2.2`, `3.4.1`, `3.5.1`, `3.6.2`) và **4 bức tranh kể chuyện chính của Chương 4** (`4.2.2`, `S08.5`, `S10`, `S11` kèm `?v=watercolor2`) theo cùng phong cách màu nước loang nhẹ, ít chi tiết của hai bức mẫu. *(Riêng ảnh nền `4.2.1` `scene-4-2-bunker.png` hiện giữ bản gốc Figma do model tạo ảnh gặp lỗi quá tải máy chủ `HTTP 503` khi thử tạo lại.)*
+2. **Thống nhất phong cách tranh màu nước tối giản:** Tạo lại toàn bộ **4 bức tranh Chương 3** (`3.2.2`, `3.4.1`, `3.5.1`, `3.6.2`), **nền giấy vàng kem `.parchment-ch3`** (`ch3-parchment-bg.jpg?v=1`) cho các cảnh Chương 3 (`3.1.1`, `3.1.2`, `3.2.1`, `3.2.3`, `3.3`, `3.5.2`, `3.6.1`), và **4 bức tranh kể chuyện chính của Chương 4** (`4.2.2`, `S08.5`, `S10`, `S11` kèm `?v=watercolor2`) theo cùng phong cách màu nước loang nhẹ, ít chi tiết của hai bức mẫu. *(Riêng ảnh nền `4.2.1` `scene-4-2-bunker.png` hiện giữ bản gốc Figma do model tạo ảnh gặp lỗi quá tải máy chủ `HTTP 503` khi thử tạo lại.)*
 3. **Giọng đọc & Chữ hiện từng ký tự đồng bộ:** Tích hợp **15 file giọng đọc `.m4a`** trong `public/assets/audio/` kèm engine `TimedTypewriterText` + `useSyncedTimeline` cho cả Chương 3 và Chương 4.
 
 ### Việc còn lại (nếu triển khai tiếp toàn bộ dự án)

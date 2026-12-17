@@ -29,7 +29,7 @@ export function SceneCh3Narrative1({ isActive }: SceneCh3Narrative1Props) {
 
   return (
     <section
-      className="scene-single-copy-wrap parchment-dark"
+      className="scene-single-copy-wrap parchment-ch3"
       aria-labelledby="heading-ch3-3-1-1"
       onClick={skipToEnd}
     >
@@ -144,7 +144,7 @@ export function SceneCh3DocParallax({ scrollRef, isActive }: SceneCh3DocParallax
 
   return (
     <div ref={scrollRef} className="cinema-scroll-layer ch3-doc-scroll-layer">
-      <div className="parchment-dark ch3-doc-sequence" aria-labelledby="heading-ch3-3-1-2">
+      <div className="parchment-ch3 ch3-doc-sequence" aria-labelledby="heading-ch3-3-1-2">
         <h2 id="heading-ch3-3-1-2" className="sr-only">
           Đời sống thanh niên xung phong tại Truông Bồn (4 ảnh tư liệu lần lượt)
         </h2>
@@ -204,7 +204,7 @@ export function SceneCh3Narrative2({ isActive }: SceneCh3Narrative2Props) {
 
   return (
     <section
-      className="scene-single-copy-wrap parchment-dark"
+      className="scene-single-copy-wrap parchment-ch3"
       aria-labelledby="heading-ch3-3-2-1"
       onClick={skipToEnd}
     >
@@ -287,7 +287,7 @@ export function SceneCh3CombTease({ isActive }: SceneCh3CombTeaseProps) {
 
   return (
     <section
-      className={`ch3-tease-scene parchment-dark ${rightShown ? 'is-scene-entered' : ''}`}
+      className={`ch3-tease-scene parchment-ch3 ${rightShown ? 'is-scene-entered' : ''}`}
       aria-labelledby="heading-ch3-3-2-3"
       onClick={skipToEnd}
     >
@@ -350,7 +350,7 @@ export function SceneCh3HistoricalLetter({ isActive }: SceneCh3HistoricalLetterP
 
   return (
     <section
-      className="ch3-artifact-scene parchment-dark"
+      className="ch3-artifact-scene parchment-ch3"
       aria-labelledby="heading-ch3-3-3"
     >
       <h2 id="heading-ch3-3-3" className="sr-only">
