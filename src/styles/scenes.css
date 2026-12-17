@@ -2353,11 +2353,17 @@
   pointer-events: none;
 }
 
-.audio-control-btn {
+.audio-control-dock {
   position: fixed;
   left: 16px;
   bottom: 16px;
   z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.audio-control-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -2377,6 +2383,46 @@
     box-shadow 0.2s ease;
 }
 
+.bgm-preview-btn,
+.bgm-preview-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 196, 122, 0.28);
+  background: rgba(18, 13, 8, 0.72);
+  backdrop-filter: blur(8px);
+  color: var(--color-accent-cream);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.bgm-preview-label {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bgm-preview-btn.is-active {
+  border-color: var(--color-accent-gold);
+  color: var(--color-accent-gold);
+}
+
+.bgm-preview-reset {
+  padding: 5px 9px;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.bgm-preview-btn:hover,
+.bgm-preview-reset:hover,
 .audio-control-btn:hover {
   border-color: var(--color-accent-gold);
   background: rgba(24, 18, 11, 0.88);
@@ -2419,10 +2465,16 @@
 }
 
 @media (max-width: 768px) {
-  .audio-control-btn {
+  .audio-control-dock {
     left: 10px;
     bottom: 10px;
+  }
+  .audio-control-btn,
+  .bgm-preview-btn {
     padding: 5px 10px;
     font-size: 0.72rem;
+  }
+  .bgm-preview-label {
+    max-width: 100px;
   }
 }

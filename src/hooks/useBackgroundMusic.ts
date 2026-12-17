@@ -3,14 +3,23 @@ import { useAudioSettings } from '../context/AudioSettingsContext';
 import { BGM_CONFIG } from '../data/bgmConfig';
 import { assetUrl } from '../utils/assetUrl';
 
-function withVersion(path: string, version: number): string {
+function resolveTrackUrl(path: string, version: number): string {
+  if (path.startsWith('blob:') || path.startsWith('data:')) {
+    return path;
+  }
   const separator = path.includes('?') ? '&' : '?';
   return `${assetUrl(path)}${separator}v=${version}`;
 }
 
 export function useBackgroundMusic(activeIndex: number) {
-  const { isMuted, isAutoplayBlocked, reportAutoplayBlocked, unlockRevision, isVoiceoverActive } =
-    useAudioSettings();
+  const {
+    isMuted,
+    isAutoplayBlocked,
+    reportAutoplayBlocked,
+    unlockRevision,
+    isVoiceoverActive,
+    previewBgmUrl,
+  } = useAudioSettings();
 
   const [isTabHidden, setIsTabHidden] = useState(
     () => typeof document !== 'undefined' && document.visibilityState === 'hidden',
@@ -30,24 +39,27 @@ export function useBackgroundMusic(activeIndex: number) {
     return () => document.removeEventListener('visibilitychange', onVisibilityChange);
   }, []);
 
+  const isBgmActive = BGM_CONFIG.enabled || Boolean(previewBgmUrl);
   const isSilentScene = BGM_CONFIG.silentSceneIndices.includes(activeIndex);
   const wantsMemorial =
     activeIndex >= BGM_CONFIG.memorialStartIndex &&
     Boolean(BGM_CONFIG.memorialTrack) &&
     !memorialFailed;
 
-  const desiredTrack = !BGM_CONFIG.enabled
+  const desiredTrack = !isBgmActive
     ? null
     : isSilentScene
       ? null
-      : wantsMemorial && BGM_CONFIG.memorialTrack
-        ? BGM_CONFIG.memorialTrack
-        : mainFailed
-          ? null
-          : BGM_CONFIG.mainTrack;
+      : previewBgmUrl
+        ? previewBgmUrl
+        : wantsMemorial && BGM_CONFIG.memorialTrack
+          ? BGM_CONFIG.memorialTrack
+          : mainFailed
+            ? null
+            : BGM_CONFIG.mainTrack;
 
   const targetVolume =
-    !BGM_CONFIG.enabled ||
+    !isBgmActive ||
     isMuted ||
     isTabHidden ||
     isAutoplayBlocked ||
@@ -58,7 +70,7 @@ export function useBackgroundMusic(activeIndex: number) {
         : BGM_CONFIG.normalVolume;
 
   useEffect(() => {
-    if (!BGM_CONFIG.enabled) {
+    if (!isBgmActive) {
       if (audioRef.current) {
         audioRef.current.pause();
         audioRef.current.removeAttribute('src');
@@ -101,7 +113,7 @@ export function useBackgroundMusic(activeIndex: number) {
         audio.removeAttribute('src');
         audio.load();
       }
-      audio = new Audio(withVersion(desiredTrack, BGM_CONFIG.version));
+      audio = new Audio(resolveTrackUrl(desiredTrack, BGM_CONFIG.version));
       audio.loop = true;
       audio.preload = 'auto';
       audio.volume = 0;
@@ -111,6 +123,7 @@ export function useBackgroundMusic(activeIndex: number) {
       audio.addEventListener(
         'error',
         () => {
+          if (desiredTrack.startsWith('blob:')) return;
           if (desiredTrack === BGM_CONFIG.memorialTrack) {
             setMemorialFailed(true);
           } else {
@@ -149,7 +162,7 @@ export function useBackgroundMusic(activeIndex: number) {
         fadeRafRef.current = 0;
       }
     };
-  }, [desiredTrack, targetVolume, unlockRevision, reportAutoplayBlocked]);
+  }, [isBgmActive, desiredTrack, targetVolume, unlockRevision, reportAutoplayBlocked]);
 
   useEffect(() => {
     return () => {

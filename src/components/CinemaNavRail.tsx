@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAudioSettings } from '../context/AudioSettingsContext';
 import { CHAPTER_4_START_INDEX, TOTAL_SCENES } from '../hooks/useCinemaNavigation';
 
@@ -41,7 +41,15 @@ export function CinemaNavRail({ activeIndex, onSelectScene }: CinemaNavRailProps
   const progress = activeIndex / (TOTAL_SCENES - 1);
   const isChapter4 = activeIndex >= CHAPTER_4_START_INDEX;
   const [isTopNavVisible, setIsTopNavVisible] = useState(false);
-  const { isMuted, toggleMuted, isAutoplayBlocked, clearAutoplayBlocked } = useAudioSettings();
+  const {
+    isMuted,
+    toggleMuted,
+    isAutoplayBlocked,
+    clearAutoplayBlocked,
+    previewBgmName,
+    setPreviewBgmFile,
+  } = useAudioSettings();
+  const bgmInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     const onPointerMove = (event: PointerEvent) => {
@@ -140,20 +148,66 @@ export function CinemaNavRail({ activeIndex, onSelectScene }: CinemaNavRailProps
         </div>
       </header>
 
-      <button
-        type="button"
-        className={`audio-control-btn ${isAutoplayBlocked && !isMuted ? 'is-blocked' : ''} ${
-          isMuted ? 'is-muted' : ''
-        }`}
-        aria-pressed={!isMuted}
-        aria-label={audioLabel}
-        onClick={handleAudioClick}
-      >
-        <span className="audio-control-icon" aria-hidden="true">
-          {isMuted ? '🔇' : '🔊'}
-        </span>
-        <span className="audio-control-label">{audioLabel}</span>
-      </button>
+      <div className="audio-control-dock">
+        <button
+          type="button"
+          className={`audio-control-btn ${isAutoplayBlocked && !isMuted ? 'is-blocked' : ''} ${
+            isMuted ? 'is-muted' : ''
+          }`}
+          aria-pressed={!isMuted}
+          aria-label={audioLabel}
+          onClick={handleAudioClick}
+        >
+          <span className="audio-control-icon" aria-hidden="true">
+            {isMuted ? '🔇' : '🔊'}
+          </span>
+          <span className="audio-control-label">{audioLabel}</span>
+        </button>
+
+        {import.meta.env.DEV && (
+          <>
+            <input
+              ref={bgmInputRef}
+              type="file"
+              accept="audio/*"
+              className="sr-only"
+              onChange={(event) => {
+                const file = event.target.files?.[0] ?? null;
+                if (file) {
+                  setPreviewBgmFile(file);
+                }
+                event.target.value = '';
+              }}
+            />
+            <button
+              type="button"
+              className={`bgm-preview-btn ${previewBgmName ? 'is-active' : ''}`}
+              title={
+                previewBgmName
+                  ? `Đang nghe thử: ${previewBgmName} (bấm để chọn bài khác)`
+                  : 'Chọn file nhạc trên máy để nghe thử ngay (chỉ hiện ở bản local)'
+              }
+              onClick={() => bgmInputRef.current?.click()}
+            >
+              <span aria-hidden="true">🎵</span>
+              <span className="bgm-preview-label">
+                {previewBgmName ? previewBgmName : 'Thử nhạc'}
+              </span>
+            </button>
+            {previewBgmName && (
+              <button
+                type="button"
+                className="bgm-preview-reset"
+                aria-label="Quay lại nhạc mặc định"
+                title="Quay lại nhạc mặc định (bgm-main.mp3)"
+                onClick={() => setPreviewBgmFile(null)}
+              >
+                ×
+              </button>
+            )}
+          </>
+        )}
+      </div>
 
       <nav className="story-rail" aria-label="Điều hướng phân cảnh Chương 3 và Chương 4">
         {MILESTONES.map((item) => {
