@@ -1,6 +1,125 @@
 import type { TimedCue } from '../components/TimedTypewriterText';
 import type { TimelineStep } from '../hooks/useSyncedTimeline';
 
+/* ==================== Chương 1 ==================== */
+
+export const CH1_1_1_STEPS: readonly TimelineStep[] = [
+  {
+    src: 'assets/audio/ch1-1-1-sunlight.m4a',
+    clipStart: 1.2,
+    fallbackDuration: 13.8,
+  },
+];
+
+export const CH1_1_1_CUES: readonly TimedCue[] = [
+  {
+    text: 'Nắng Nghệ An bây giờ hiền lắm.',
+    startSec: 0.5,
+    endSec: 3.1,
+  },
+  {
+    text: 'Nắng rải vàng như mật trên những rặng thông xanh rì ở Truông Bồn,',
+    startSec: 3.2,
+    endSec: 7.9,
+  },
+  {
+    text: 'gió thổi qua nghe vi vu như tiếng sáo diều của lũ trẻ chăn trâu chiều\u00A0hè.',
+    startSec: 8.1,
+    endSec: 13.5,
+  },
+];
+
+export const CH1_1_2_STEPS: readonly TimelineStep[] = [
+  {
+    src: 'assets/audio/ch1-1-2-table.m4a',
+    clipStart: 0.8,
+    clipEnd: 28.8,
+    fallbackDuration: 28.0,
+  },
+  {
+    src: 'assets/audio/ch1-1-2-question.m4a',
+    clipStart: 0.8,
+    fallbackDuration: 12.2,
+  },
+];
+
+export const CH1_1_2_P1_CUES: readonly TimedCue[] = [
+  {
+    text: 'Trên chiếc bàn gỗ mộc, một bàn tay già nua, gân guốc lần giở từng trang cuốn sổ tay đã sờn rách cả bốn góc.',
+    startSec: 0.2,
+    endSec: 8.0,
+  },
+  {
+    text: 'Giấy ngả màu vàng úa như lá mít rụng.',
+    startSec: 8.2,
+    endSec: 11.2,
+  },
+  {
+    text: 'Bỗng từ kẽ trang sổ, mấy mẩu giấy nhỏ gấp tư gọn ghẽ rơi ra,',
+    startSec: 11.4,
+    endSec: 16.0,
+  },
+  {
+    text: 'kéo theo một cánh hoa đã khô quắt, mỏng tang như cánh chuồn chuồn, tưởng chừng chạm nhẹ là tan vụn.',
+    startSec: 16.2,
+    endSec: 22.8,
+  },
+  {
+    text: 'Không phong bì. Không con tem. Không một nét dấu bưu điện nào đóng lên\u00A0đó.',
+    startSec: 23.0,
+    endSec: 27.6,
+  },
+];
+
+export const CH1_1_2_P2_CUES: readonly TimedCue[] = [
+  {
+    text: 'Lạ thật!',
+    startSec: 0.2,
+    endSec: 1.2,
+  },
+  {
+    text: 'Giữa cái thời buổi mà người ta chỉ cần bấm ngón tay một cái là tiếng nói vượt ngàn dặm,',
+    startSec: 1.3,
+    endSec: 6.0,
+  },
+  {
+    text: 'mấy tờ giấy xé vội từ sổ tay học trò này làm sao đi được qua lửa đạn mà đến tay người\u00A0nhận?',
+    startSec: 6.2,
+    endSec: 11.8,
+  },
+];
+
+export const CH1_1_3_STEPS: readonly TimelineStep[] = [
+  {
+    src: 'assets/audio/ch1-1-3-notebook.m4a',
+    clipStart: 0.8,
+    fallbackDuration: 22.2,
+  },
+];
+
+export const CH1_1_3_CUES: readonly TimedCue[] = [
+  {
+    text: 'Lật giở một tờ, nét mực tím đã nhòe đi vì mồ hôi hay nước mưa rừng, nhưng hàng chữ nghiêng nghiêng vẫn còn đọc được:',
+    startSec: 0.2,
+    endSec: 8.1,
+  },
+  {
+    text: '"Anh Minh, dạo ni anh có khỏe không?"',
+    startSec: 8.5,
+    endSec: 11.3,
+  },
+  {
+    text: 'Người đàn ông khẽ nhắm mắt.',
+    startSec: 11.5,
+    endSec: 13.4,
+  },
+  {
+    text: 'Cứ thế, những con chữ như có phép màu, đưa ông ngược dòng thời gian, trở về với cái mùa hè đỏ lửa năm\u00A01968...',
+    startSec: 13.6,
+    endSec: 21.7,
+  },
+];
+
 /* ==================== Chương 2 ==================== */
 
 export const CH2_2_0_STEPS: readonly TimelineStep[] = [
@@ -1063,5 +1182,149 @@ export const CH4_MEMORIAL_LEAD_CUES: readonly TimedCue[] = [
     text: 'Ngày 31 tháng 10 năm 1968, 13 thanh niên xung phong thuộc Tiểu đội 2, Đại đội 317 đã hy sinh tại Truông Bồn. Tiểu đội trưởng Trần Thị Thông là người sống sót duy nhất của tiểu đội. Nhiều dự định trở về quê hương và những ước mơ tuổi trẻ đã mãi mãi dang dở.',
     startSec: 0.2,
     endSec: 4.3,
+  },
+];
+
+/* ==================== Chương 5 ==================== */
+
+export const CH5_5_1_STEPS: readonly TimelineStep[] = [
+  {
+    src: 'assets/audio/ch5-5-1-today.m4a',
+    clipStart: 0.8,
+    fallbackDuration: 19.2,
+  },
+];
+
+export const CH5_5_1_CUES: readonly TimedCue[] = [
+  {
+    text: 'Gió chiều lại thổi qua đồi thông Truông Bồn xanh ngát hôm nay.',
+    startSec: 0.4,
+    endSec: 4.5,
+  },
+  {
+    text: 'Những bụi hoa mua tím vẫn nở rộ dọc hai bên đường.',
+    startSec: 4.7,
+    endSec: 8.4,
+  },
+  {
+    text: 'Hơn nửa thế kỷ đã đi qua, cây cối đã phủ xanh những triền đồi,',
+    startSec: 8.6,
+    endSec: 12.7,
+  },
+  {
+    text: 'nhưng ký ức về những người trẻ từng sống và gửi gắm ước mơ trên mảnh đất này vẫn còn ở\u00A0lại.',
+    startSec: 12.8,
+    endSec: 18.8,
+  },
+];
+
+export const CH5_5_2_STEPS: readonly TimelineStep[] = [
+  {
+    src: 'assets/audio/ch5-5-2-minh-close.m4a',
+    clipStart: 0.8,
+    fallbackDuration: 33.2,
+  },
+  {
+    src: 'assets/audio/ch5-5-2-road-now.m4a',
+    clipStart: 0.8,
+    fallbackDuration: 18.2,
+  },
+  {
+    fallbackDuration: 3.2,
+  },
+];
+
+export const CH5_5_2_P1_CUES: readonly TimedCue[] = [
+  {
+    text: 'Bên chiếc bàn gỗ mộc, người đàn ông tóc bạc chậm rãi mở mắt.',
+    startSec: 0.4,
+    endSec: 4.7,
+  },
+  {
+    text: 'Ông là Minh, người lái xe trẻ tuổi của mùa hè năm 1968.',
+    startSec: 4.9,
+    endSec: 9.8,
+  },
+  {
+    text: 'Ông cẩn thận đặt những mẩu giấy gấp tư trở lại giữa những trang sổ, bên cạnh cánh hoa mua đã khô từ lâu.',
+    startSec: 10.0,
+    endSec: 17.4,
+  },
+  {
+    text: 'Người cựu chiến binh già khép cuốn sổ tay lại, đặt bàn tay lên bìa sổ như vỗ về một kỷ vật thiêng liêng.',
+    startSec: 17.7,
+    endSec: 24.5,
+  },
+  {
+    text: 'Suốt cả cuộc đời, ông giữ những lá thư không dấu bưu điện ấy bên mình như giữ cả một thời tuổi trẻ rực rỡ và bi\u00A0tráng.',
+    startSec: 24.8,
+    endSec: 32.6,
+  },
+];
+
+export const CH5_5_2_P2_CUES: readonly TimedCue[] = [
+  {
+    text: 'Con đường bây giờ đã trải nhựa phẳng lì, xe cộ nối đuôi nhau chạy giữa ban ngày rực nắng, chẳng còn phải tắt đèn pha dò dẫm trong đêm tối như lời hẹn năm xưa.',
+    startSec: 0.4,
+    endSec: 10.8,
+  },
+  {
+    text: 'Minh nhìn ra con đường trước mặt, nhìn những bụi hoa mua tím đang rung nhẹ ngoài nắng.',
+    startSec: 11.0,
+    endSec: 16.0,
+  },
+  {
+    text: 'Ông khẽ\u00A0nói:',
+    startSec: 16.2,
+    endSec: 17.7,
+  },
+];
+
+export const CH5_5_2_BUBBLE_CUES: readonly TimedCue[] = [
+  {
+    text: 'An à, đường bây giờ đẹp lắm\u00A0rồi',
+    startSec: 0.2,
+    endSec: 2.8,
+  },
+];
+
+export const CH5_5_3_STEPS: readonly TimelineStep[] = [
+  {
+    src: 'assets/audio/ch5-5-3-flower.m4a',
+    clipStart: 0.8,
+    fallbackDuration: 11.2,
+  },
+];
+
+export const CH5_5_3_CUES: readonly TimedCue[] = [
+  {
+    text: 'Chỉ có người con gái năm ấy đã hóa thành sắc hoa mua tím ven đồi,',
+    startSec: 0.4,
+    endSec: 4.7,
+  },
+  {
+    text: 'để lại một mối tình không địa chỉ nhưng vẫn vẹn nguyên hơi ấm,',
+    startSec: 4.8,
+    endSec: 8.8,
+  },
+  {
+    text: 'đi suốt cả một đời\u00A0người...',
+    startSec: 8.9,
+    endSec: 10.9,
+  },
+];
+
+export const CH5_5_4_STEPS: readonly TimelineStep[] = [{ fallbackDuration: 7.0 }];
+
+export const CH5_5_4_CUES: readonly TimedCue[] = [
+  {
+    text: 'Câu chuyện về An và Minh là sáng tác hư cấu được lấy cảm hứng từ những năm tháng chiến đấu kiên cường và sự hy sinh anh dũng của các chiến sĩ Thanh niên xung phong tại tọa độ lửa Truông Bồn (Đô Lương, Nghệ An) giai đoạn 1964–1968.',
+    startSec: 0.2,
+    endSec: 3.8,
+  },
+  {
+    text: 'Xin kính cẩn nghiêng mình tưởng nhớ 13 anh hùng liệt sĩ Tiểu đội 2, Đại đội 317 cùng biết bao người trẻ đã hóa thân vào dáng hình đất\u00A0nước.',
+    startSec: 4.0,
+    endSec: 6.8,
   },
 ];

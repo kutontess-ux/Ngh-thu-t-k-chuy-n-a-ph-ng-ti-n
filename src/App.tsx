@@ -62,13 +62,28 @@ import { SceneOpening } from './components/SceneOpening';
 import { SceneRockPostbox } from './components/SceneRockPostbox';
 import { AudioSettingsProvider } from './context/AudioSettingsContext';
 import { useBackgroundMusic } from './hooks/useBackgroundMusic';
-import { useCinemaNavigation } from './hooks/useCinemaNavigation';
+import { SCENE_INDEX_OFFSET, useCinemaNavigation } from './hooks/useCinemaNavigation';
+import {
+  SceneCh1Cover,
+  SceneCh1Notebook,
+  SceneCh1Sunlight,
+  SceneCh1Table,
+} from './components/SceneCh1Prologue';
+import {
+  SceneCh5Cover,
+  SceneCh5Flower,
+  SceneCh5OldMinh,
+  SceneCh5Today,
+  SceneCh5Tribute,
+} from './components/SceneCh5Epilogue';
 
-// Map 46 navigation states (0..45) to 44 stacked DOM layers (33..35 share the meal stage)
+// Map story states (-5..50) to stacked DOM layers (1.3/1.4 share -2, Ch4 meal 33..35 share 33)
+// Ch1 -5..-1 -> layers -5..-2, Ch5 46..50 -> layers 44..48
 function getLayerForScene(sceneIndex: number): number {
-  if (sceneIndex <= 32) return sceneIndex; // 0..18 Ch2, 19..31 Ch3, 32 Ch4 opening
+  if (sceneIndex === -1) return -2; // 1.3 & 1.4 share notebook stage
+  if (sceneIndex <= 32) return sceneIndex; // -5..-2 Ch1, 0..18 Ch2, 19..31 Ch3, 32 Ch4 opening
   if (sceneIndex <= 35) return 33; // 33, 34, 35 share Ch4 meal stage
-  return sceneIndex - 2; // 36->34 .. 45->43
+  return sceneIndex - 2; // 36->34 .. 50->48
 }
 
 function CinemaExperience() {
@@ -79,6 +94,7 @@ function CinemaExperience() {
   const ch3DocScrollRef = useRef<HTMLDivElement | null>(null);
   const openingScrollRef = useRef<HTMLDivElement | null>(null);
   const memorialScrollRef = useRef<HTMLDivElement | null>(null);
+  const ch5TodayScrollRef = useRef<HTMLDivElement | null>(null);
 
   const [isCh4LetterOpen, setIsCh4LetterOpen] = useState(false);
   const [ch3LettersState, setCh3LettersState] = useState<{
@@ -88,21 +104,31 @@ function CinemaExperience() {
 
   const scrollRefs = useMemo(
     () => ({
-      7: ch2Doc1ScrollRef,
-      12: ch2Doc2ScrollRef,
-      16: ch2ClotheslineScrollRef,
-      19: ch3HeroScrollRef,
-      21: ch3DocScrollRef,
-      32: openingScrollRef,
-      45: memorialScrollRef,
+      [7 + SCENE_INDEX_OFFSET]: ch2Doc1ScrollRef,
+      [12 + SCENE_INDEX_OFFSET]: ch2Doc2ScrollRef,
+      [16 + SCENE_INDEX_OFFSET]: ch2ClotheslineScrollRef,
+      [19 + SCENE_INDEX_OFFSET]: ch3HeroScrollRef,
+      [21 + SCENE_INDEX_OFFSET]: ch3DocScrollRef,
+      [32 + SCENE_INDEX_OFFSET]: openingScrollRef,
+      [45 + SCENE_INDEX_OFFSET]: memorialScrollRef,
+      [47 + SCENE_INDEX_OFFSET]: ch5TodayScrollRef,
     }),
     [],
   );
 
-  const { activeIndex, prevIndex, lastDirection, goTo } = useCinemaNavigation({
+  const nav = useCinemaNavigation({
     isBlocked: isCh4LetterOpen || ch3LettersState.isOpen,
     scrollRefs,
   });
+  // Story indices: Ch1 = -5..-1, Ch2..Ch4 = 0..45 (unchanged), Ch5 = 46..50
+  const activeIndex = nav.activeIndex - SCENE_INDEX_OFFSET;
+  const prevIndex = nav.prevIndex - SCENE_INDEX_OFFSET;
+  const lastDirection = nav.lastDirection;
+  const rawGoTo = nav.goTo;
+  const goTo = useCallback(
+    (storyIndex: number) => rawGoTo(storyIndex + SCENE_INDEX_OFFSET),
+    [rawGoTo],
+  );
 
   useBackgroundMusic(activeIndex);
 
@@ -112,8 +138,10 @@ function CinemaExperience() {
   useEffect(() => {
     const isCh2ToCh3 = activeIndex === 19 && prevIndex === 18 && lastDirection === 'forward';
     const isCh3ToCh4 = activeIndex === 32 && prevIndex === 31 && lastDirection === 'forward';
+    const isCh1ToCh2 = activeIndex === 0 && prevIndex === -1 && lastDirection === 'forward';
+    const isCh4ToCh5 = activeIndex === 46 && prevIndex === 45 && lastDirection === 'forward';
 
-    if (!isCh2ToCh3 && !isCh3ToCh4) {
+    if (!isCh2ToCh3 && !isCh3ToCh4 && !isCh1ToCh2 && !isCh4ToCh5) {
       setHeldLayer(null);
       setDipBlackActive(false);
       return;
@@ -126,7 +154,7 @@ function CinemaExperience() {
     }
 
     setDipBlackActive(true);
-    setHeldLayer(isCh2ToCh3 ? 18 : 31);
+    setHeldLayer(isCh2ToCh3 ? 18 : isCh3ToCh4 ? 31 : isCh1ToCh2 ? -2 : 43);
 
     const swapTimer = window.setTimeout(() => {
       setHeldLayer(null);
@@ -188,8 +216,42 @@ function CinemaExperience() {
 
       <main
         className="cinema-viewport"
-        aria-label="Những bức thư không dấu bưu điện — Chương 2, Chương 3 và Chương 4"
+        aria-label="Những bức thư không dấu bưu điện — Chương 1 đến Chương 5"
       >
+        {/* ==================== CHƯƠNG 1 (Indices -5..-1) ==================== */}
+        <div
+          className={layerClass(-5)}
+          style={{ '--scene-dur': '1.4s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          aria-hidden={visualLayer !== -5}
+        >
+          <SceneCh1Cover isActive={activeIndex === -5} />
+        </div>
+        <div
+          className={layerClass(-4)}
+          style={{ '--scene-dur': '1.2s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          aria-hidden={visualLayer !== -4}
+        >
+          <SceneCh1Sunlight isActive={activeIndex === -4} />
+        </div>
+        <div
+          className={layerClass(-3)}
+          style={{ '--scene-dur': '1.2s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          aria-hidden={visualLayer !== -3}
+        >
+          <SceneCh1Table isActive={activeIndex === -3} />
+        </div>
+        <div
+          className={layerClass(-2)}
+          style={{ '--scene-dur': '1.2s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          aria-hidden={visualLayer !== -2}
+        >
+          <SceneCh1Notebook
+            isActive={activeIndex === -2 || activeIndex === -1}
+            isOpen={activeIndex === -1}
+            onOpenLetter={() => goTo(-1)}
+          />
+        </div>
+
         {/* ==================== CHƯƠNG 2 (Indices 0..18) ==================== */}
 
         {/* Layer 0 (Index 0): 2.1 Clean Cover */}
@@ -625,6 +687,43 @@ function CinemaExperience() {
           aria-hidden={visualLayer !== 43}
         >
           <SceneMemorial scrollRef={memorialScrollRef} isActive={activeIndex === 45} />
+        </div>
+
+        {/* ==================== CHƯƠNG 5 (Indices 46..50) ==================== */}
+        <div
+          className={layerClass(44)}
+          style={{ '--scene-dur': '1.6s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          aria-hidden={visualLayer !== 44}
+        >
+          <SceneCh5Cover isActive={activeIndex === 46} />
+        </div>
+        <div
+          className={layerClass(45)}
+          style={{ '--scene-dur': '1.2s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          aria-hidden={visualLayer !== 45}
+        >
+          <SceneCh5Today scrollRef={ch5TodayScrollRef} isActive={activeIndex === 47} />
+        </div>
+        <div
+          className={layerClass(46)}
+          style={{ '--scene-dur': '1.2s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          aria-hidden={visualLayer !== 46}
+        >
+          <SceneCh5OldMinh isActive={activeIndex === 48} />
+        </div>
+        <div
+          className={layerClass(47)}
+          style={{ '--scene-dur': '1.6s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          aria-hidden={visualLayer !== 47}
+        >
+          <SceneCh5Flower isActive={activeIndex === 49} />
+        </div>
+        <div
+          className={layerClass(48)}
+          style={{ '--scene-dur': '1.4s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          aria-hidden={visualLayer !== 48}
+        >
+          <SceneCh5Tribute isActive={activeIndex === 50} />
         </div>
 
         <div

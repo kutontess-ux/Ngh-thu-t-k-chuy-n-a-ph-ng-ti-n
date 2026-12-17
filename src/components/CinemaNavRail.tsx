@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAudioSettings } from '../context/AudioSettingsContext';
 import {
+  CHAPTER_1_START_INDEX,
   CHAPTER_2_START_INDEX,
   CHAPTER_3_START_INDEX,
   CHAPTER_4_START_INDEX,
+  CHAPTER_5_START_INDEX,
+  SCENE_INDEX_OFFSET,
   TOTAL_SCENES,
 } from '../hooks/useCinemaNavigation';
 
@@ -15,6 +18,11 @@ interface NavMilestone {
 }
 
 const MILESTONES: NavMilestone[] = [
+  // Chương 1 (-5..-1)
+  { label: 'Chương 1 · Miền ký ức', sceneIndex: -5, matchRange: [-5, -5], chapterStart: true },
+  { label: 'Truông Bồn hôm nay', sceneIndex: -4, matchRange: [-4, -4] },
+  { label: 'Cuốn sổ trên bàn gỗ', sceneIndex: -3, matchRange: [-3, -3] },
+  { label: 'Lá thư gấp tư', sceneIndex: -2, matchRange: [-2, -1] },
   // Chương 2 (0..18)
   { label: 'Chương 2 · Mùa hè đỏ lửa', sceneIndex: 0, matchRange: [0, 0], chapterStart: true },
   { label: 'Đoàn xe qua Khe Giao', sceneIndex: 1, matchRange: [1, 1] },
@@ -45,6 +53,11 @@ const MILESTONES: NavMilestone[] = [
   { label: 'Minh trở lại', sceneIndex: 43, matchRange: [43, 43] },
   { label: 'Chiếc lược bạc', sceneIndex: 44, matchRange: [44, 44] },
   { label: 'Tưởng niệm 13 liệt sĩ', sceneIndex: 45, matchRange: [45, 45] },
+  // Chương 5 (46..50)
+  { label: 'Chương 5 · Mùa hoa nở', sceneIndex: 46, matchRange: [46, 46], chapterStart: true },
+  { label: 'Truông Bồn hôm nay', sceneIndex: 47, matchRange: [47, 47] },
+  { label: 'Minh khép cuốn sổ', sceneIndex: 48, matchRange: [48, 49] },
+  { label: 'Lời tri ân', sceneIndex: 50, matchRange: [50, 50] },
 ];
 
 interface CinemaNavRailProps {
@@ -53,11 +66,13 @@ interface CinemaNavRailProps {
 }
 
 export function CinemaNavRail({ activeIndex, onSelectScene }: CinemaNavRailProps) {
-  const progress = activeIndex / (TOTAL_SCENES - 1);
-  const isChapter2 = activeIndex < CHAPTER_3_START_INDEX;
+  const progress = (activeIndex + SCENE_INDEX_OFFSET) / (TOTAL_SCENES - 1);
+  const isChapter1 = activeIndex < CHAPTER_2_START_INDEX;
+  const isChapter2 = activeIndex >= CHAPTER_2_START_INDEX && activeIndex < CHAPTER_3_START_INDEX;
   const isChapter3 =
     activeIndex >= CHAPTER_3_START_INDEX && activeIndex < CHAPTER_4_START_INDEX;
-  const isChapter4 = activeIndex >= CHAPTER_4_START_INDEX;
+  const isChapter4 = activeIndex >= CHAPTER_4_START_INDEX && activeIndex < CHAPTER_5_START_INDEX;
+  const isChapter5 = activeIndex >= CHAPTER_5_START_INDEX;
   const [isTopNavVisible, setIsTopNavVisible] = useState(false);
   const {
     isMuted,
@@ -132,11 +147,11 @@ export function CinemaNavRail({ activeIndex, onSelectScene }: CinemaNavRailProps
           <nav className="top-chapter-links" aria-label="Chuyển giữa các chương">
             <button
               type="button"
-              className="top-chapter-btn"
-              disabled
-              title="Chương 1 đang được hoàn thiện"
+              className={`top-chapter-btn ${isChapter1 ? 'is-active' : ''}`}
+              aria-current={isChapter1 ? 'true' : undefined}
+              onClick={() => handleSelectChapter(CHAPTER_1_START_INDEX)}
             >
-              Chương 1
+              Chương 1 · Ký ức
             </button>
             <button
               type="button"
@@ -161,6 +176,14 @@ export function CinemaNavRail({ activeIndex, onSelectScene }: CinemaNavRailProps
               onClick={() => handleSelectChapter(CHAPTER_4_START_INDEX)}
             >
               Chương 4 · 30–31/10/1968
+            </button>
+            <button
+              type="button"
+              className={`top-chapter-btn ${isChapter5 ? 'is-active' : ''}`}
+              aria-current={isChapter5 ? 'true' : undefined}
+              onClick={() => handleSelectChapter(CHAPTER_5_START_INDEX)}
+            >
+              Chương 5 · Mùa hoa
             </button>
           </nav>
         </div>
@@ -227,7 +250,7 @@ export function CinemaNavRail({ activeIndex, onSelectScene }: CinemaNavRailProps
         )}
       </div>
 
-      <nav className="story-rail" aria-label="Điều hướng phân cảnh Chương 3 và Chương 4">
+      <nav className="story-rail" aria-label="Điều hướng phân cảnh">
         {MILESTONES.map((item) => {
           const isCurrent =
             activeIndex >= item.matchRange[0] && activeIndex <= item.matchRange[1];

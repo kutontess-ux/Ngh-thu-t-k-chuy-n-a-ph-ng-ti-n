@@ -1,10 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-// 0..18: Chương 2 (19 states), 19..31: Chương 3 (13 states), 32..45: Chương 4 (14 states)
-export const TOTAL_SCENES = 46;
+// Global navigation indices (0..55) used internally by this hook:
+//   0..4 Chương 1, 5..23 Chương 2, 24..36 Chương 3, 37..50 Chương 4, 51..55 Chương 5.
+// App.tsx works with "story" indices = global - SCENE_INDEX_OFFSET, so legacy Ch2–Ch4
+// indices stay 0..45; Chương 1 is -5..-1 and Chương 5 is 46..50.
+export const SCENE_INDEX_OFFSET = 5;
+export const TOTAL_SCENES = 56;
+export const CHAPTER_1_START_INDEX = -5;
 export const CHAPTER_2_START_INDEX = 0;
 export const CHAPTER_3_START_INDEX = 19;
 export const CHAPTER_4_START_INDEX = 32;
+export const CHAPTER_5_START_INDEX = 46;
 
 interface UseCinemaNavigationOptions {
   isBlocked: boolean;
@@ -87,7 +93,8 @@ export function useCinemaNavigation({ isBlocked, scrollRefs }: UseCinemaNavigati
     const current = activeIndexRef.current;
     if (current <= 0) return;
     // Skip auto-advancing bombing/smoke/black scenes when stepping backward from S10 (43)
-    const target = current === 43 ? 39 : current - 1;
+    const s10 = 43 + SCENE_INDEX_OFFSET;
+    const target = current === s10 ? 39 + SCENE_INDEX_OFFSET : current - 1;
     commitIndex(target, 'backward');
   }, [commitIndex]);
 
