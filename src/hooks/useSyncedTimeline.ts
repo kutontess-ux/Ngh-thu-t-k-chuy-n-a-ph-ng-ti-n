@@ -41,7 +41,13 @@ export function useSyncedTimeline(
     stepGapSec = DEFAULT_STEP_GAP_SEC,
   }: UseSyncedTimelineOptions,
 ) {
-  const { isMuted, isAutoplayBlocked, reportAutoplayBlocked, unlockRevision } = useAudioSettings();
+  const {
+    isMuted,
+    isAutoplayBlocked,
+    reportAutoplayBlocked,
+    unlockRevision,
+    registerVoiceoverActive,
+  } = useAudioSettings();
 
   const [state, setState] = useState<TimelineState>({
     stepIndex: 0,
@@ -300,6 +306,11 @@ export function useSyncedTimeline(
       isPlayingAudio: false,
     });
   }, [steps, clearDelayTimer, stopAudio]);
+
+  useEffect(() => {
+    if (!state.isPlayingAudio) return;
+    return registerVoiceoverActive();
+  }, [state.isPlayingAudio, registerVoiceoverActive]);
 
   let elapsedTotalSec = state.stepTimeSec;
   for (let i = 0; i < state.stepIndex; i++) {

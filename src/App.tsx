@@ -34,6 +34,7 @@ import {
 import { SceneOpening } from './components/SceneOpening';
 import { SceneRockPostbox } from './components/SceneRockPostbox';
 import { AudioSettingsProvider } from './context/AudioSettingsContext';
+import { useBackgroundMusic } from './hooks/useBackgroundMusic';
 import { useCinemaNavigation } from './hooks/useCinemaNavigation';
 
 // Map 27 navigation states (0..26) to 25 stacked DOM layers (14..16 share the meal stage)
@@ -69,6 +70,8 @@ function CinemaExperience() {
     isBlocked: isCh4LetterOpen || ch3LettersState.isOpen,
     scrollRefs,
   });
+
+  useBackgroundMusic(activeIndex);
 
   const [dipBlackActive, setDipBlackActive] = useState(false);
   const [heldLayer, setHeldLayer] = useState<number | null>(null);
