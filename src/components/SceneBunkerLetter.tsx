@@ -1,22 +1,37 @@
 import { useEffect, useRef, useState } from 'react';
+import {
+  CH4_4_2_1_CUES,
+  CH4_4_2_1_LETTER_CUES,
+  CH4_4_2_1_LETTER_STEPS,
+  CH4_4_2_1_STEPS,
+} from '../data/voiceoverCues';
+import { useSyncedTimeline } from '../hooks/useSyncedTimeline';
 import { closeTopLayer, installLightDismissFallback } from '../utils/dialogHelpers';
+import { TimedTypewriterText } from './TimedTypewriterText';
 
-export function SceneBunkerText() {
+interface SceneBunkerTextProps {
+  isActive: boolean;
+}
+
+export function SceneBunkerText({ isActive }: SceneBunkerTextProps) {
+  const { stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH4_4_2_1_STEPS, { isActive });
+
   return (
     <section
       className="scene-single-copy-wrap parchment-dark"
       aria-labelledby="heading-bunker-text"
+      onClick={skipToEnd}
     >
       <h2 id="heading-bunker-text" className="sr-only">
         Trong căn hầm trú ẩn đêm 30 tháng 10
       </h2>
 
-      <p className="scene-bunker-copy">
-        Trong căn hầm trú ẩn nồng mùi đất ẩm, An ngồi bó gối, bật chiếc đèn pin nhỏ xíu, nắn nót
-        viết thêm một lá thư cho Minh. An kể về những câu chuyện trong bữa ăn, về những người đồng
-        đội sắp trở về quê và cả mong muốn được đi học của mình. O còn kể rằng chiếc lược nhôm Minh
-        tặng vẫn được giữ cẩn thận, chỉ có một chiếc răng đã bị cong đi đôi chút.
-      </p>
+      <TimedTypewriterText
+        cues={CH4_4_2_1_CUES}
+        currentTimeSec={stepTimeSec}
+        isComplete={isDone}
+        className="scene-bunker-copy"
+      />
     </section>
   );
 }
@@ -38,6 +53,11 @@ export function SceneBunkerNotebook({
   const [spotPos, setSpotPos] = useState({ x: 50, y: 50 });
   const [letterSpot, setLetterSpot] = useState({ x: 50, y: 45 });
   const [isFullyLit, setIsFullyLit] = useState(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  const { stepTimeSec, isDone } = useSyncedTimeline(CH4_4_2_1_LETTER_STEPS, {
+    isActive: isDialogOpen,
+  });
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -46,6 +66,7 @@ export function SceneBunkerNotebook({
     const handleClose = () => {
       if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current);
       setIsFullyLit(false);
+      setIsDialogOpen(false);
       onLetterOpenChange(false);
       triggerBtnRef.current?.focus();
     };
@@ -76,6 +97,7 @@ export function SceneBunkerNotebook({
     if (dialog && !dialog.open) {
       setIsFullyLit(false);
       setLetterSpot({ x: 50, y: 45 });
+      setIsDialogOpen(true);
       onLetterOpenChange(true);
       dialog.showModal();
     }
@@ -211,6 +233,15 @@ export function SceneBunkerNotebook({
             }
             aria-hidden="true"
           />
+
+          <div className="ch4-letter-audio-caption">
+            <TimedTypewriterText
+              cues={CH4_4_2_1_LETTER_CUES}
+              currentTimeSec={stepTimeSec}
+              isComplete={isDone}
+              className="ch4-letter-audio-text"
+            />
+          </div>
         </div>
       </dialog>
     </>

@@ -1,6 +1,6 @@
 # HANDOFF.MD — TÓM TẮT DỰ ÁN ĐỂ CHUYỂN SANG MÁY KHÁC
 
-> **Tên dự án:** *Những bức thư không dấu bưu điện* — Website Storytelling (Chương 4: Ngày 30/10 & 31/10/1968 tại Truông Bồn)  
+> **Tên dự án:** *Những bức thư không dấu bưu điện* — Website Storytelling (**Chương 3** & **Chương 4**: Truông Bồn 1968)  
 > **Học phần:** Nghệ thuật kể chuyện đa phương tiện (`MUL1398-20261-03`) — Nhóm 1, PTIT  
 > **Tài liệu ngữ cảnh đầy đủ từ báo cáo giữa kỳ:** Xem [`context.md`](./context.md).
 
@@ -19,7 +19,7 @@
    npm install
    npm run dev
    ```
-3. Mở đường dẫn hiển thị trên terminal (mặc định `http://localhost:5173/`) để xem website.
+3. Mở đường dẫn hiển thị trên terminal (mặc định `http://localhost:5173/Ngh-thu-t-k-chuy-n-a-ph-ng-ti-n/`).
 4. Các lệnh kiểm tra khác:
    - Kiểm tra lỗi TypeScript: `npm run typecheck`
    - Build bản production (`dist/`): `npm run build`
@@ -29,28 +29,53 @@
 
 ## 2. Trạng thái hiện tại của Website
 
-### Kiến trúc trải nghiệm (Cinema Deck toàn màn hình)
+### Kiến trúc trải nghiệm (Cinema Deck toàn màn hình + Giọng đọc đồng bộ chữ)
 - Website chạy trong khung cố định `100vw × 100svh` theo kiểu **xem phim điện ảnh** (không phải trang web cuộn dọc thông thường).
-- **Thao tác cuộn chuột / vuốt màn hình / phím `↑` `↓` (`Space`, `PageUp`, `PageDown`)** dùng để **kích hoạt chuyển cảnh tại chỗ** (*Cross-dissolve*, *Smart Animate* tại chỗ, *Dissolve chậm 5s* về màn đen).
-- **Riêng 2 frame dài** (`0`: Mở đầu `Ngày 30/10/1968` và `13`: `Tưởng niệm 13 liệt sĩ & Bà Trần Thị Thông`) cho phép **cuộn nhẹ bên trong** để đọc hết nội dung và xem ảnh, chạm đáy/đỉnh rồi cuộn thêm 1 nhịp mới chuyển cảnh.
-- **Giao diện tối giản (ẩn hết nút bấm thừa):** Chỉ hiển thị **thanh tiến độ `3px` trên cùng** và **thanh chấm dọc bên phải** (`10` mốc điều hướng, hover hiện tên cảnh trên Desktop, click nhảy thẳng tới từng cảnh).
+- **Thao tác cuộn chuột / vuốt màn hình / phím `↑` `↓` (`Space`, `PageUp`, `PageDown`)** dùng để **kích hoạt chuyển cảnh tại chỗ** (*Cross-dissolve*, *Smart Animate* tại chỗ, *Scale in*, *Dissolve chậm 5s* về màn đen).
+- **4 frame cuộn nội bộ** (`0`: Mở đầu Chương 3 parallax lá thư bay, `2`: Tư liệu TNXP `3.1.2` xuất hiện lần lượt từng ảnh, `13`: Mở đầu Chương 4 `Ngày 30/10/1968`, `26`: `Tưởng niệm 13 liệt sĩ & Bà Trần Thị Thông`) cho phép cuộn hết nội dung bên trong rồi chạm đỉnh/đáy mới chuyển cảnh tiếp.
+- **Hiển thị chữ từng ký tự đồng bộ giọng đọc:** Mọi đoạn tự sự, lời thoại và trích dẫn thư đều dùng `TimedTypewriterText` + `useSyncedTimeline` để chữ hiện ra từng cụm ký tự tiếng Việt (`Intl.Segmenter`) khớp đồng hồ `audio.currentTime` mà **không xô lệch dòng** (click vào văn bản để hiện nhanh toàn bộ nếu cần).
+- **Giao diện tối giản:**
+  - **Thanh tiến độ `3px`** trên cùng.
+  - **Thanh điều hướng chuyển chương phía trên** (tự ẩn hoàn toàn, chỉ trượt xuống khi di chuột lên mép trên màn hình).
+  - **Nút bật/tắt giọng đọc** ở góc dưới trái (`Giọng đọc: Bật/Tắt`, tự mở khóa khi trình duyệt chặn autoplay).
+  - **Thanh chấm dọc bên phải** (`18` mốc điều hướng cho cả Chương 3 và Chương 4, hover hiện tên cảnh trên Desktop, click nhảy thẳng tới từng cảnh).
 
-### Bản đồ 14 trạng thái phân cảnh Chương 4 (`0..13`)
+### Bản đồ 27 trạng thái phân cảnh (`0..26`)
 
-| Index | Phân cảnh | Nguồn / File | Cơ chế & Hiệu ứng |
+#### Chương 3 — *Những lá thư dưới ánh đèn pin* (`0..12`)
+
+| Index | Phân cảnh | Nguồn / File | Cơ chế, Minh họa & Giọng đọc |
 | :---: | :--- | :--- | :--- |
-| `0` | **Ngày 30/10/1968** (`0:9`) | `src/components/SceneOpening.tsx` | Cuộn nhẹ bên trong: tiêu đề, đoạn văn, ảnh tư liệu TNXP (`mix-blend-mode: multiply`). |
-| `1, 2, 3` | **Bữa cơm trong lán nghỉ** (`4.1.1`) | `src/components/SceneMealDialogue.tsx` | Giữ cố định khung hình 1440:816; 3 nhịp cuộn đổi bóng thoại tại chỗ (*Smart Animate*). |
-| `4` | **Căn hầm trú ẩn — Tự sự** (`4.2.1`) | `src/components/SceneBunkerLetter.tsx` | Văn bản giới thiệu An viết thư cuối dưới ánh đèn pin. |
-| `5` | **Căn hầm tối & Thư tay** (`4.2.1` + `0:190`) | `src/components/SceneBunkerLetter.tsx` | Nền `#252F27` rọi đèn pin theo chuột. Bấm trang sổ nghiêng `-7.14deg` mở `<dialog>` **Thư tay** có **hiệu ứng Soi đèn pin** (kéo chuột/ngón tay để soi; **nhấp đúp** hoặc **nhấn giữ `420ms`** để bật/tắt sáng cả trang; **nhấn nền tối ngoài thư** hoặc **`Esc`** để đóng). Bấm nền hầm tối hoặc cuộn để sang cảnh `6`. |
-| `6` | **Hốc đá gửi thư** (`4.2.2`) | `src/components/SceneRockPostbox.tsx` | Tranh minh họa 16:9 `scene-4-2-postbox.jpg` + Ken Burns nhẹ + lời dẫn ở đáy. |
-| `7` | **Ngày 31/10/1968** (`4.3.1 → 4.3.2`) | `src/components/SceneOct31Sequence.tsx` | Hiện dần tiêu đề (`3s`) trên nền giấy sáng, giữ `1s` rồi **tự chuyển** sang `8`. |
-| `8` | **Trận bom B-52** (`4.3.3`) | `src/components/SceneOct31Sequence.tsx` | Phát `public/assets/video/video-nem-bom.mp4` **có âm thanh** (`preload="auto"`, tự bật tiếng khi có tương tác; có ảnh dự phòng `scene-4-3-bombing.png`). Hết video **tự chuyển** sang `9`. |
-| `9` | **Khói bụi nuốt chửng hốc đá** (`S08.5`) | `src/components/SceneOct31Sequence.tsx` | Tranh `scene-4-3-smoke-postbox.jpg` + rung nhẹ + khói trôi (`4.5s`) rồi **tự chuyển** sang `10`. |
-| `10` | **Màn hình đen im lặng** (`4.3.4`) | `src/components/SceneOct31Sequence.tsx` | Hòa tan chậm `5s ease-out` về `#000` + **đủ `3s` im lặng tuyệt đối** (`8000ms`) rồi **tự chuyển** sang `11`. |
-| `11` | **Minh quay lại bên gốc cây mua** (`S10`) | `src/components/SceneAftermath.tsx` | Tranh `scene-4-4-minh-returns.jpg` + lời dẫn khớp câu *"Em đợi anh."* |
-| `12` | **Chiếc lược bạc dưới đất đỏ** (`S11`) | `src/components/SceneAftermath.tsx` | Tranh `scene-4-5-comb-soil.jpg` (chiếc lược nhôm có 1 răng cong) + ánh lấp lánh dịu + 2 đoạn chữ hiện chậm nối tiếp. |
-| `13` | **Tưởng niệm 13 liệt sĩ & Bà Trần Thị Thông** (`0:199`) | `src/components/SceneMemorial.tsx` | Cuộn nhẹ bên trong: văn bản tưởng niệm, 2 ảnh tư liệu (`mix-blend-mode: multiply`), ghi chú ranh giới hư cấu/sự thật & nguồn tham khảo. |
+| `0` | **Mở đầu Chương 3** (`387:57`) | `src/components/SceneCh3Hero.tsx` | Đèn pin rọi tiêu đề + 4 mảnh thư bay đung đưa (`±11deg`) tách chéo parallax khi cuộn (Wix Hồi 4). |
+| `1` | **Bưu điện hốc đá** (`3.1.1`) | `src/components/SceneCh3DailyLife.tsx` | Dissolve + VO `ch3-3-1-1.m4a` (`35.m4a`), bỏ đoạn lặp. |
+| `2` | **Tư liệu TNXP** (`3.1.2`) | `src/components/SceneCh3DailyLife.tsx` | Cuộn parallax 4 ảnh VnExpress 2018 xuất hiện **lần lượt từng bức một** (`1/4 → 4/4`). |
+| `3` | **Cuộc sống trong lán** (`3.2.1`) | `src/components/SceneCh3DailyLife.tsx` | Dissolve + VO `ch3-3-2-1-and-3-2-3-lead.m4a` (`36.m4a`). |
+| `4` | **Sinh hoạt lán nghỉ** (`3.2.2`) | `src/components/SceneCh3DailyLife.tsx` | Tranh màu nước tối giản `ch3-3-2-2-barracks.jpg` + **Scale in** mở rộng khung hình. |
+| `5` | **Chiếc lược & Tiếng cười** (`3.2.3`) | `src/components/SceneCh3DailyLife.tsx` | Dissolve + 4 nhịp nối tiếp (dẫn `36.m4a` → bóng thoại trái → đáp `37.m4a` → kết `38.m4a`). |
+| `6` | **Thư liệt sĩ Võ Thị Tần** (`3.3`) | `src/components/SceneCh3DailyLife.tsx` | Dissolve + ảnh hiện vật Bảo tàng Ngã ba Đồng Lộc (ghi nhãn *Tư liệu lịch sử xác thực*). |
+| `7` | **Viết thư trong hầm** (`3.4.1`) | `src/components/SceneCh3Letters.tsx` | Tranh màu nước `ch3-3-4-1-bunker-writing.jpg` + dissolve + VO `39.m4a` + nút vàng **Đọc thư**. |
+| `8` | **Những chuyện kể trong thư** (`3.4.2`) | `src/components/SceneCh3Letters.tsx` | Tranh gốc Figma `ch3-scene-3-4-2-bg.png` + dissolve + VO `40.m4a` + nút vàng **Đọc thư** mở `<dialog>` đọc 2 lá thư An (`41.m4a`) & Minh kèm nút chuyển **Chữ in dễ đọc**. |
+| `9` | **Lời hẹn hòa bình** (`3.5.1`) | `src/components/SceneCh3Longing.tsx` | Tranh màu nước `ch3-3-5-1-letter-hoamua.jpg` + dissolve + câu đáp đồng bộ phần cuối `42.m4a`. |
+| `10` | **Ép cánh hoa mua** (`3.5.2`) | `src/components/SceneCh3Longing.tsx` | Dissolve + VO `42.m4a` (`0.4–12.1s`). |
+| `11` | **Những tuần mưa lũ** (`3.6.1`) | `src/components/SceneCh3Longing.tsx` | Dissolve + 2 đoạn nối tiếp đồng bộ `42.m4a` + `43.m4a`. |
+| `12` | **Hốc đá trống dưới mưa** (`3.6.2`) | `src/components/SceneCh3Longing.tsx` | Tranh màu nước `ch3-3-6-2-empty-postbox.jpg` + mưa mờ + dissolve + VO `43.m4a`. |
+
+#### Chương 4 — *Ngày 30/10 & 31/10/1968* (`13..26`)
+
+| Index | Phân cảnh | Nguồn / File | Cơ chế, Minh họa & Giọng đọc |
+| :---: | :--- | :--- | :--- |
+| `13` | **Ngày 30/10/1968** (`0:9`) | `src/components/SceneOpening.tsx` | Cuộn nội bộ + VO `ch4-4-0.m4a` (`44.m4a`) đồng bộ chữ + ảnh tư liệu TNXP (`mix-blend-mode: multiply`). |
+| `14, 15, 16` | **Bữa cơm trong lán nghỉ** (`4.1.1`) | `src/components/SceneMealDialogue.tsx` | Khung hình 1440:816 cố định; 3 nhịp cuộn đổi bóng thoại + VO `45.m4a` (beat 2) & `46.m4a` (beat 3). |
+| `17` | **Căn hầm trú ẩn — Tự sự** (`4.2.1`) | `src/components/SceneBunkerLetter.tsx` | Tự sự An viết thư cuối dưới ánh đèn pin + VO `ch4-4-2-1.m4a` (`47.m4a`). |
+| `18` | **Căn hầm tối & Thư tay** (`4.2.1` + `0:190`) | `src/components/SceneBunkerLetter.tsx` | Nền `#252F27` rọi đèn pin theo chuột. Bấm trang sổ nghiêng `-7.14deg` mở `<dialog>` **Thư tay** soi đèn pin + VO `ch4-4-2-1-letter.m4a` (`48.m4a`) kèm phụ đề chạy dưới đáy thư (**nhấp đúp** / **giữ `420ms`** bật sáng cả trang; **chạm ngoài** hoặc **`Esc`** đóng). |
+| `19` | **Hốc đá gửi thư** (`4.2.2`) | `src/components/SceneRockPostbox.tsx` | Tranh màu nước tối giản `scene-4-2-postbox.jpg` + Ken Burns nhẹ + lời dẫn đáy. |
+| `20` | **Ngày 31/10/1968** (`4.3.1 → 4.3.2`) | `src/components/SceneOct31Sequence.tsx` | Hiện dần tiêu đề (`3s`) trên nền giấy sáng, giữ `1s` rồi **tự chuyển** sang `21`. |
+| `21` | **Trận bom B-52** (`4.3.3`) | `src/components/SceneOct31Sequence.tsx` | Phát `public/assets/video/video-nem-bom.mp4` đồng bộ nút Tắt tiếng toàn cục (ảnh dự phòng `scene-4-3-bombing.png`). Hết video **tự chuyển** sang `22`. |
+| `22` | **Khói bụi nuốt chửng hốc đá** (`S08.5`) | `src/components/SceneOct31Sequence.tsx` | Tranh màu nước tối giản `scene-4-3-smoke-postbox.jpg` + rung nhẹ + khói trôi (`4.5s`) rồi **tự chuyển** sang `23`. |
+| `23` | **Màn hình đen im lặng** (`4.3.4`) | `src/components/SceneOct31Sequence.tsx` | Hòa tan chậm `5s ease-out` về `#000` + **đủ `3s` im lặng tuyệt đối** (`8000ms`) rồi **tự chuyển** sang `24`. |
+| `24` | **Minh quay lại bên gốc cây mua** (`S10`) | `src/components/SceneAftermath.tsx` | Tranh màu nước tối giản `scene-4-4-minh-returns.jpg` + VO `ch4-s10-s11.m4a` (`50.m4a`, phần đầu). |
+| `25` | **Chiếc lược bạc dưới đất đỏ** (`S11`) | `src/components/SceneAftermath.tsx` | Tranh màu nước tối giản `scene-4-5-comb-soil.jpg` + ánh lấp lánh dịu + VO `50.m4a` (phần 2) đồng bộ 2 đoạn chữ. |
+| `26` | **Tưởng niệm 13 liệt sĩ & Bà Trần Thị Thông** (`0:199`) | `src/components/SceneMemorial.tsx` | Cuộn nội bộ: tự sự, 2 ảnh tư liệu (`mix-blend-mode: multiply`), ghi chú ranh giới hư cấu/sự thật & nguồn tham khảo. |
 
 ---
 
@@ -59,61 +84,95 @@
 ```text
 ├── context.md                          # Ngữ cảnh đầy đủ từ báo cáo giữa kỳ (32 trang)
 ├── HANDOFF.md                          # File tóm tắt chuyển máy này
-├── index.html                          # Nhúng Google Fonts (Gelasio & Crimson Text)
+├── index.html                          # Nhúng Google Fonts (Gelasio, Crimson Text, Corinthia, Dancing Script)
 ├── package.json                        # React 19, Vite 6, TypeScript 5.7
-├── vite.config.ts
+├── vite.config.ts                      # base: '/Ngh-thu-t-k-chuy-n-a-ph-ng-ti-n/'
 ├── public/assets/
-│   ├── icons/                          # divider-line.svg, nut-bam.svg (icon gốc Figma)
+│   ├── audio/                          # 15 file giọng đọc .m4a (ch3-*, ch4-*)
+│   ├── icons/                          # divider-line.svg, nut-bam.svg, open-envelope.svg
 │   ├── images/
 │   │   ├── bg-parchment-dark.jpg       # Nền giấy cũ viền tối
 │   │   ├── bg-parchment-light.png      # Nền giấy sáng (31/10/1968)
+│   │   ├── ch3-hero-bg.png             # Nền mở đầu Chương 3 (Figma)
+│   │   ├── ch3-flying-letters.png      # Sprite 4 lá thư bay (Figma)
+│   │   ├── ch3-doc-*.png               # 4 ảnh tư liệu TNXP (VnExpress 2018)
+│   │   ├── ch3-letter-vo-thi-tan.png   # Lá thư liệt sĩ Võ Thị Tần (Tiền Phong)
+│   │   ├── ch3-scene-3-4-2-bg.png      # Nền 3.4.2 (Figma)
+│   │   ├── ch3-letter-paper-bg.png     # Nền giấy modal Đọc thư (Figma)
+│   │   ├── ch3-3-2-2-barracks.jpg      # Tranh màu nước tối giản (3.2.2)
+│   │   ├── ch3-3-4-1-bunker-writing.jpg# Tranh màu nước tối giản (3.4.1)
+│   │   ├── ch3-3-5-1-letter-hoamua.jpg # Tranh màu nước tối giản (3.5.1)
+│   │   ├── ch3-3-6-2-empty-postbox.jpg # Tranh màu nước tối giản (3.6.2)
 │   │   ├── scene-4-0-tnxp.png          # Ảnh tư liệu TNXP (4.0)
 │   │   ├── char-an.png, char-ban-cua-an.png, prop-bep-an.png, bubble-left.png, bubble-right.png
 │   │   ├── scene-4-2-bunker.png        # Ảnh căn hầm tối + cuốn sổ
 │   │   ├── letter-handwritten.png      # Ảnh thư tay gốc Figma
-│   │   ├── scene-4-2-postbox.jpg       # Tranh Nano Banana: An bỏ thư vào hốc đá (4.2.2)
+│   │   ├── scene-4-2-postbox.jpg       # Tranh màu nước tối giản: gửi thư vào hốc đá (4.2.2)
 │   │   ├── scene-4-3-bombing.png       # Ảnh dự phòng trận bom (4.3.3)
-│   │   ├── scene-4-3-smoke-postbox.jpg # Tranh Nano Banana: Khói bụi hốc đá (S08.5)
-│   │   ├── scene-4-4-minh-returns.jpg  # Tranh Nano Banana: Minh nhặt thư (S10)
-│   │   ├── scene-4-5-comb-soil.jpg     # Tranh Nano Banana: Chiếc lược dưới đất đỏ (S11)
+│   │   ├── scene-4-3-smoke-postbox.jpg # Tranh màu nước tối giản: khói bụi hốc đá (S08.5)
+│   │   ├── scene-4-4-minh-returns.jpg  # Tranh màu nước tối giản: Minh nhặt thư (S10)
+│   │   ├── scene-4-5-comb-soil.jpg     # Tranh màu nước tối giản: chiếc lược dưới đất đỏ (S11)
 │   │   ├── memorial-13-martyrs.png     # Bộ chân dung 13 liệt sĩ
 │   │   └── memorial-tran-thi-thong.png # Chân dung Bà Trần Thị Thông
 │   └── video/
-│       └── video-nem-bom.mp4           # Video trận bom thật (đang dùng ở 4.3.3)
+│       └── video-nem-bom.mp4           # Video trận bom thật (4.3.3)
 └── src/
-    ├── App.tsx                         # Ghép 12 lớp DOM cho 14 trạng thái + thời lượng dissolve
+    ├── App.tsx                         # AudioSettingsProvider + 25 lớp DOM cho 27 trạng thái
     ├── main.tsx
-    ├── hooks/useCinemaNavigation.ts    # Điều phối cuộn, chạm, phím và khóa chống trôi cảnh
-    ├── utils/dialogHelpers.ts          # Đóng/mở <dialog> top-layer chuẩn Safari/Firefox/Chrome
+    ├── context/
+    │   └── AudioSettingsContext.tsx    # Quản lý Mute toàn cục & mở khóa Autoplay
+    ├── data/
+    │   └── voiceoverCues.ts            # Mốc thời gian từng câu khớp 15 file .m4a + fallback
+    ├── hooks/
+    │   ├── useCinemaNavigation.ts      # Điều phối cuộn, chạm, phím cho 27 cảnh
+    │   ├── useElementScrollProgress.ts # Đo tiến độ cuộn [0..1] cho Parallax trong .cinema-scroll-layer
+    │   └── useSyncedTimeline.ts        # Đồng bộ đồng hồ audio.currentTime + fallback timer
+    ├── utils/
+    │   ├── assetUrl.ts                 # Helper xử lý BASE_URL cho GitHub Pages
+    │   └── dialogHelpers.ts            # Đóng/mở <dialog> top-layer chuẩn Safari/Firefox/Chrome
     ├── styles/
-    │   ├── tokens.css                  # Font, biến màu (--color-bunker-bg: #252f27), nền giấy
-    │   ├── motion.css                  # Animation <dialog> & keyframes (Ken Burns, khói, ánh lược)
-    │   └── scenes.css                  # Toàn bộ layout 100svh, crop ảnh Figma, rail, soi đèn pin
+    │   ├── tokens.css                  # Font, biến màu, nền giấy
+    │   ├── motion.css                  # Animation <dialog> & keyframes
+    │   └── scenes.css                  # Layout 100svh, Chương 3 & 4, nav tự ẩn, typewriter
     └── components/
-        ├── CinemaNavRail.tsx           # Thanh tiến độ trên cùng + 10 chấm điều hướng bên phải
-        ├── SceneOpening.tsx            # Cảnh 0
-        ├── SceneMealDialogue.tsx       # Cảnh 1..3
-        ├── SceneBunkerLetter.tsx       # Cảnh 4, 5 + Modal Thư tay soi đèn pin
-        ├── SceneRockPostbox.tsx        # Cảnh 6
-        ├── SceneOct31Sequence.tsx      # Cảnh 7, 8, 9, 10
-        ├── SceneAftermath.tsx          # Cảnh 11, 12
-        └── SceneMemorial.tsx           # Cảnh 13
+        ├── CinemaNavRail.tsx           # Thanh tiến độ, top-nav tự ẩn, nút loa, 18 mốc phải
+        ├── TimedTypewriterText.tsx     # Hiển thị chữ theo từng ký tự (Intl.Segmenter, không nhảy dòng)
+        ├── SceneCh3Hero.tsx            # Cảnh 0: Đèn pin + lá thư bay parallax
+        ├── SceneCh3DailyLife.tsx       # Cảnh 1..6 (3.1.1 – 3.3)
+        ├── SceneCh3Letters.tsx         # Cảnh 7..8 (3.4.1 – 3.4.2) + Modal 2 lá thư
+        ├── SceneCh3Longing.tsx         # Cảnh 9..12 (3.5.1 – 3.6.2)
+        ├── SceneOpening.tsx            # Cảnh 13 (4.0)
+        ├── SceneMealDialogue.tsx       # Cảnh 14..16 (4.1.1)
+        ├── SceneBunkerLetter.tsx       # Cảnh 17..18 (4.2.1) + Modal soi đèn pin
+        ├── SceneRockPostbox.tsx        # Cảnh 19 (4.2.2)
+        ├── SceneOct31Sequence.tsx      # Cảnh 20..23 (4.3.1 – 4.3.4)
+        ├── SceneAftermath.tsx          # Cảnh 24..25 (S10 – S11)
+        └── SceneMemorial.tsx           # Cảnh 26 (Tưởng niệm)
 ```
 
 ---
 
-## 4. Những việc chưa làm / Có thể làm tiếp trên máy mới
+## 4. Những việc đã xong & Việc có thể làm tiếp trên máy mới
 
-1. **Giọng đọc & Âm thanh đa lớp:**
-   - Hiện mới có âm thanh trong `video-nem-bom.mp4` ở cảnh `8` (`4.3.3`).
-   - Chưa chèn file giọng đọc (VO), lời thoại tiếng Nghệ cảnh Bữa cơm (`4.1.1`), tiếng sột soạt giấy/đọc thư (`4.2.1`) và nhạc nền piano.
-2. **Các chương còn lại của câu chuyện (ngoài Chương 4):**
-   - Trong `context.md` có tổng 12 phân cảnh (`S01–S12`); hiện website mới triển khai chi tiết **Chương 4** (tương ứng cao trào `30/10 – 31/10/1968` + `S10–S11` + phần Tưởng niệm `13 liệt sĩ`). Các phần đầu (`S01–S07`: cựu chiến binh mở sổ thời bình, tháng 7/1968 đẩy xe sa hố bom, tặng lược, hốc đá tháng 8–10, tuần mưa lũ) và phần kết (`S12`: khép sổ thời bình) chưa dựng giao diện.
+### Đã hoàn tất trong phiên làm việc này
+1. **Dựng toàn bộ Chương 3 (`0..12`)** nối liền trước Chương 4 theo trang **Nháp** trên Figma (`387:57` → `413:129`), thanh điều hướng chuyển chương phía trên tự ẩn khi không di chuột, hiệu ứng đèn pin + 4 lá thư bay parallax (Wix Hồi 4), 4 ảnh tư liệu TNXP `3.1.2` xuất hiện lần lượt từng bức, *Scale in* lán nghỉ, nút vàng **Đọc thư**, và *dissolve* cho các frame còn lại.
+2. **Thống nhất phong cách tranh màu nước tối giản:** Tạo lại toàn bộ **4 bức tranh Chương 3** (`3.2.2`, `3.4.1`, `3.5.1`, `3.6.2`) và **4 bức tranh kể chuyện chính của Chương 4** (`4.2.2`, `S08.5`, `S10`, `S11` kèm `?v=watercolor2`) theo cùng phong cách màu nước loang nhẹ, ít chi tiết của hai bức mẫu. *(Riêng ảnh nền `4.2.1` `scene-4-2-bunker.png` hiện giữ bản gốc Figma do model tạo ảnh gặp lỗi quá tải máy chủ `HTTP 503` khi thử tạo lại.)*
+3. **Giọng đọc & Chữ hiện từng ký tự đồng bộ:** Tích hợp **15 file giọng đọc `.m4a`** trong `public/assets/audio/` kèm engine `TimedTypewriterText` + `useSyncedTimeline` cho cả Chương 3 và Chương 4.
+
+### Việc còn lại (nếu triển khai tiếp toàn bộ dự án)
+1. **Dựng giao diện Chương 1, Chương 2 (`S01–S07`) và phần Kết (`S12`):**
+   - Trong bộ ghi âm gốc đã có sẵn **21 file `.m4a` chưa dùng tới** cho các phần này (chưa copy vào `public/assets/audio/` để giữ gọn repo):
+     - **Chương 1 (`S01`):** `Ngõ 67 Phùng Khoang.m4a`, `2.m4a`, `16.m4a`, `21.m4a`
+     - **Chương 1–2 (`S02–S04`):** `22.m4a` → `34.m4a` *(lưu ý file `30.m4a` bị vấp chữ `"Bỗng..."` ở cuối `~11.5s`, cần cắt ở `11.2s`)*
+     - **Phần kết thời bình (`S12`):** `51.m4a`, `52.m4a`, `53.m4a`, `54.m4a`
+2. **Âm thanh bổ sung (nhạc nền & SFX):** Có thể thêm lớp nhạc nền piano trầm ấm / tiếng mưa / gió đồi thông chạy nền dưới giọng đọc (có tự động hạ âm lượng *ducking* khi VO phát) và bổ sung giọng đọc riêng cho 2 lời thoại của Minh nếu muốn tách giọng nam – nữ ở `3.5.1` và `Ch3LettersModal`.
 
 ---
 
 ## 5. Lưu ý kỹ thuật khi chỉnh sửa tiếp
 
-- **6 ảnh đang crop từ file Figma gốc:** `char-an.png`, `char-ban-cua-an.png`, `prop-bep-an.png`, `bubble-left.png`, `bubble-right.png` và `letter-handwritten.png` có lề trống thừa trong ảnh gốc nên `src/styles/scenes.css` đang phóng to/dịch `%` để cắt đúng vùng nhìn. Nếu thay bằng ảnh mới đã cắt gọn sát viền, cần chỉnh lại CSS `img` của phần tử đó về `inset: 0; width: 100%; height: 100%; object-fit: contain;`.
-- **Trình duyệt chặn Autoplay có tiếng:** Trên các trình duyệt mới, nếu người dùng chỉ lăn chuột từ đầu đến cảnh `8` mà chưa từng click/chạm/nhấn phím nào trên trang, video `video-nem-bom.mp4` sẽ tự lùi về phát tắt tiếng và chỉ mở tiếng khi người dùng chạm/click. (Nếu người dùng đã click mở Thư tay ở cảnh `5` hoặc bấm chấm điều hướng, video ở cảnh `8` sẽ phát có tiếng bình thường.)
-- **Khi đổi tên/thêm cảnh mới:** Nhớ cập nhật đồng bộ `TOTAL_SCENES` trong `src/hooks/useCinemaNavigation.ts`, `MILESTONES` trong `src/components/CinemaNavRail.tsx` và hàm `getLayerForScene` trong `src/App.tsx`.
+- **6 ảnh đang crop từ file Figma gốc:** `char-an.png`, `char-ban-cua-an.png`, `prop-bep-an.png`, `bubble-left.png`, `bubble-right.png` và `letter-handwritten.png` có lề trống thừa trong ảnh gốc nên `src/styles/scenes.css` đang phóng to/dịch `%` để cắt đúng vùng nhìn (4 sprite lá thư bay Chương 3 cũng dùng sprite sheet `ch3-flying-letters.png` theo tỷ lệ Figma).
+- **`overflow-x: clip` trên `.cinema-scroll-layer`:** Giữ nguyên `overflow-x: clip` (không đổi về `overflow-x: hidden`) để `position: sticky` hoạt động trong `SceneCh3Hero`.
+- **Trình duyệt chặn Autoplay có tiếng:** Khi người dùng mở trang lần đầu chưa chạm/click, âm thanh VO chưa thể tự phát; `useSyncedTimeline` sẽ tự động chạy chữ theo đồng hồ dự phòng để không bao giờ kẹt chữ, và khi người dùng chạm màn hình hoặc bấm nút góc dưới trái, giọng đọc sẽ tự khớp tiếp tại đúng vị trí đang đọc.
+- **Thao tác nhanh với chữ đang chạy:** Người dùng có thể **click vào khối chữ** trên màn hình để hiện ngay phần văn bản còn lại mà không làm ngắt giọng đọc (trừ cảnh `18` Căn hầm tối vốn dùng click nền tối để chuyển cảnh).
+- **Khi đổi tên/thêm cảnh mới:** Cập nhật đồng bộ `TOTAL_SCENES` & `CHAPTER_4_START_INDEX` trong `src/hooks/useCinemaNavigation.ts`, `MILESTONES` trong `src/components/CinemaNavRail.tsx` và hàm `getLayerForScene` trong `src/App.tsx`.

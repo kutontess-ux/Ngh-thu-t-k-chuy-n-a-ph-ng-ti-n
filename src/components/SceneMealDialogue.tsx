@@ -1,18 +1,50 @@
+import {
+  CH4_MEAL_BEAT1_STEPS,
+  CH4_MEAL_BEAT2_STEPS,
+  CH4_MEAL_BEAT3_STEPS,
+  CH4_MEAL_LEFT_1_2_CUES,
+  CH4_MEAL_LEFT_3_CUES,
+  CH4_MEAL_RIGHT_2_CUES,
+  CH4_MEAL_RIGHT_3_CUES,
+} from '../data/voiceoverCues';
+import { useSyncedTimeline } from '../hooks/useSyncedTimeline';
+import { TimedTypewriterText } from './TimedTypewriterText';
+
 export type DialogueBeat = 1 | 2 | 3;
 
 interface SceneMealDialogueProps {
   beat: DialogueBeat;
+  isActive: boolean;
 }
 
-export function SceneMealDialogue({ beat }: SceneMealDialogueProps) {
-  const leftLine =
-    beat === 3 ? 'Rứa cí anh lái xe nớ của mi thì răng' : 'Sau ni về nhà mi định mần chi';
-  const rightLine = beat === 3 ? 'Thì để anh nớ chở e đi học' : 'Cò lẹ em đi học lại';
+export function SceneMealDialogue({ beat, isActive }: SceneMealDialogueProps) {
+  const steps =
+    beat === 1
+      ? CH4_MEAL_BEAT1_STEPS
+      : beat === 2
+        ? CH4_MEAL_BEAT2_STEPS
+        : CH4_MEAL_BEAT3_STEPS;
+
+  const { stepIndex, stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(steps, {
+    isActive,
+    resetKey: beat,
+  });
+
+  const leftCues = beat === 3 ? CH4_MEAL_LEFT_3_CUES : CH4_MEAL_LEFT_1_2_CUES;
+  const rightCues = beat === 3 ? CH4_MEAL_RIGHT_3_CUES : CH4_MEAL_RIGHT_2_CUES;
+
+  const leftTime = beat === 2 ? 999 : stepIndex === 0 ? stepTimeSec : 999;
+  const leftDone = beat === 2 || isDone || (beat === 3 && stepIndex > 0);
+
+  const rightShown = beat === 2 || (beat === 3 && (isDone || stepIndex >= 1));
+  const rightTime =
+    beat === 2 ? stepTimeSec : beat === 3 && stepIndex === 1 ? stepTimeSec : 0;
 
   return (
     <section
       className="cinema-centered-parchment parchment-dark"
       aria-labelledby="heading-meal-dialogue"
+      onClick={skipToEnd}
     >
       <h2 id="heading-meal-dialogue" className="sr-only">
         Cuộc trò chuyện trong bữa cơm ngày 30 tháng 10 năm 1968
@@ -26,21 +58,33 @@ export function SceneMealDialogue({ beat }: SceneMealDialogueProps) {
         <div className={`meal-bubble-left ${beat === 3 ? 'is-wide' : ''}`}>
           <img src="./assets/images/bubble-left.png" alt="" />
         </div>
-        <p className="meal-text-left" aria-live="polite">
-          {leftLine}
-        </p>
+        <div className="meal-text-left" aria-live="polite">
+          <TimedTypewriterText
+            as="span"
+            cues={leftCues}
+            currentTimeSec={leftTime}
+            isComplete={leftDone}
+          />
+        </div>
 
-        <div className={`meal-bubble-right ${beat >= 2 ? 'is-shown' : ''}`}>
+        <div className={`meal-bubble-right ${rightShown ? 'is-shown' : ''}`}>
           <img src="./assets/images/bubble-right.png" alt="" />
         </div>
-        <p
-          className={`meal-text-right ${beat >= 2 ? 'is-shown' : ''} ${
+        <div
+          className={`meal-text-right ${rightShown ? 'is-shown' : ''} ${
             beat === 3 ? 'is-beat-3' : ''
           }`}
           aria-live="polite"
         >
-          {rightLine}
-        </p>
+          {beat >= 2 ? (
+            <TimedTypewriterText
+              as="span"
+              cues={rightCues}
+              currentTimeSec={rightTime}
+              isComplete={isDone}
+            />
+          ) : null}
+        </div>
 
         <div className="meal-char-friend">
           <img

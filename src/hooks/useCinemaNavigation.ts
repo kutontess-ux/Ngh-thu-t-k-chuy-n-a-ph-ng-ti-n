@@ -1,20 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-export const TOTAL_SCENES = 14;
+// 0..12: Chương 3 (13 states), 13..26: Chương 4 (14 states)
+export const TOTAL_SCENES = 27;
+export const CHAPTER_4_START_INDEX = 13;
 
 interface UseCinemaNavigationOptions {
   isBlocked: boolean;
-  openingScrollRef: React.RefObject<HTMLDivElement | null>;
-  memorialScrollRef: React.RefObject<HTMLDivElement | null>;
+  scrollRefs: Partial<Record<number, React.RefObject<HTMLDivElement | null>>>;
 }
 
-export function useCinemaNavigation({
-  isBlocked,
-  openingScrollRef,
-  memorialScrollRef,
-}: UseCinemaNavigationOptions) {
+export function useCinemaNavigation({ isBlocked, scrollRefs }: UseCinemaNavigationOptions) {
   const [navState, setNavState] = useState({ activeIndex: 0, prevIndex: 0 });
   const { activeIndex, prevIndex } = navState;
+
+  const scrollRefsRef = useRef(scrollRefs);
+  scrollRefsRef.current = scrollRefs;
 
   const activeIndexRef = useRef(0);
   const lockUntilRef = useRef(0);
@@ -27,14 +27,9 @@ export function useCinemaNavigation({
     atBottom: boolean;
   } | null>(null);
 
-  const getActiveScrollContainer = useCallback(
-    (idx: number): HTMLDivElement | null => {
-      if (idx === 0) return openingScrollRef.current;
-      if (idx === 13) return memorialScrollRef.current;
-      return null;
-    },
-    [openingScrollRef, memorialScrollRef],
-  );
+  const getActiveScrollContainer = useCallback((idx: number): HTMLDivElement | null => {
+    return scrollRefsRef.current[idx]?.current ?? null;
+  }, []);
 
   const commitIndex = useCallback(
     (nextIndex: number, direction: 'forward' | 'backward' | 'jump') => {
@@ -47,17 +42,12 @@ export function useCinemaNavigation({
       boundaryHitTimeRef.current = now;
 
       // Sync scroll position on scrollable frames
-      if (clamped === 0) {
-        const el = openingScrollRef.current;
-        if (el) {
-          el.scrollTop =
-            direction === 'backward' ? Math.max(0, el.scrollHeight - el.clientHeight) : 0;
-        }
-      } else if (clamped === 13) {
-        const el = memorialScrollRef.current;
-        if (el) {
-          el.scrollTop = 0;
-        }
+      const targetScrollEl = getActiveScrollContainer(clamped);
+      if (targetScrollEl) {
+        targetScrollEl.scrollTop =
+          direction === 'backward'
+            ? Math.max(0, targetScrollEl.scrollHeight - targetScrollEl.clientHeight)
+            : 0;
       }
 
       activeIndexRef.current = clamped;
@@ -66,7 +56,7 @@ export function useCinemaNavigation({
         prevIndex: prev.activeIndex,
       }));
     },
-    [openingScrollRef, memorialScrollRef],
+    [getActiveScrollContainer],
   );
 
   const goTo = useCallback(
@@ -87,8 +77,8 @@ export function useCinemaNavigation({
   const goPrev = useCallback(() => {
     const current = activeIndexRef.current;
     if (current <= 0) return;
-    // Skip auto-advancing smoke/black scenes when stepping backward from S10 (11)
-    const target = current === 11 ? 7 : current - 1;
+    // Skip auto-advancing bombing/smoke/black scenes when stepping backward from S10 (24)
+    const target = current === 24 ? 20 : current - 1;
     commitIndex(target, 'backward');
   }, [commitIndex]);
 
@@ -132,12 +122,12 @@ export function useCinemaNavigation({
       const scrollEl = getActiveScrollContainer(idx);
       const now = performance.now();
 
-      // Scrollable frames (0: Opening, 13: Memorial)
+      // Scrollable frames (0: Ch3 Hero, 2: Ch3 Doc Parallax, 13: Ch4 Opening, 26: Ch4 Memorial)
       if (scrollEl) {
         const atTop = scrollEl.scrollTop <= 2;
         const atBottom = scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 2;
 
-        if (idx === 0 && event.deltaY > 0 && atBottom) {
+        if (event.deltaY > 0 && atBottom && idx < TOTAL_SCENES - 1) {
           event.preventDefault();
           if (now < lockUntilRef.current) return;
           if (now - boundaryHitTimeRef.current < 260) return;
@@ -149,7 +139,7 @@ export function useCinemaNavigation({
           return;
         }
 
-        if (idx === 13 && event.deltaY < 0 && atTop) {
+        if (event.deltaY < 0 && atTop && idx > 0) {
           event.preventDefault();
           if (now < lockUntilRef.current) return;
           if (now - boundaryHitTimeRef.current < 260) return;
@@ -165,7 +155,7 @@ export function useCinemaNavigation({
         return;
       }
 
-      // Fixed fullscreen cinema scenes (1..12): wheel triggers scene transitions only
+      // Fixed fullscreen cinema scenes: wheel triggers scene transitions only
       event.preventDefault();
       if (now < lockUntilRef.current) return;
       if (Math.abs(event.deltaY) < 2) return;
@@ -219,9 +209,9 @@ export function useCinemaNavigation({
       const scrollEl = getActiveScrollContainer(idx);
 
       if (scrollEl) {
-        if (idx === 0 && atBottom && dy > 48) {
+        if (atBottom && dy > 48 && idx < TOTAL_SCENES - 1) {
           goNext();
-        } else if (idx === 13 && atTop && dy < -48) {
+        } else if (atTop && dy < -48 && idx > 0) {
           goPrev();
         }
         return;
@@ -244,9 +234,14 @@ export function useCinemaNavigation({
       if (event.key === 'ArrowDown' || event.key === 'PageDown' || event.key === ' ') {
         if (scrollEl) {
           const atBottom = scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 2;
-          if (idx === 0 && atBottom) {
-            event.preventDefault();
+          event.preventDefault();
+          if (atBottom && idx < TOTAL_SCENES - 1) {
             goNext();
+          } else {
+            scrollEl.scrollBy({
+              top: Math.round(scrollEl.clientHeight * 0.9),
+              behavior: 'smooth',
+            });
           }
           return;
         }
@@ -255,9 +250,14 @@ export function useCinemaNavigation({
       } else if (event.key === 'ArrowUp' || event.key === 'PageUp') {
         if (scrollEl) {
           const atTop = scrollEl.scrollTop <= 2;
-          if (idx === 13 && atTop) {
-            event.preventDefault();
+          event.preventDefault();
+          if (atTop && idx > 0) {
             goPrev();
+          } else {
+            scrollEl.scrollBy({
+              top: -Math.round(scrollEl.clientHeight * 0.9),
+              behavior: 'smooth',
+            });
           }
           return;
         }

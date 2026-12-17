@@ -1,4 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { useAudioSettings } from '../context/AudioSettingsContext';
+import { CH4_S08_5_CUES, CH4_S08_5_STEPS } from '../data/voiceoverCues';
+import { useSyncedTimeline } from '../hooks/useSyncedTimeline';
+import { assetUrl } from '../utils/assetUrl';
+import { TimedTypewriterText } from './TimedTypewriterText';
 
 interface SceneOct31DateProps {
   isActive: boolean;
@@ -50,10 +55,11 @@ interface SceneOct31BombingProps {
 export function SceneOct31Bombing({ isActive, onComplete }: SceneOct31BombingProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [hasRealVideo, setHasRealVideo] = useState(false);
+  const { isMuted } = useAudioSettings();
 
   useEffect(() => {
     let cancelled = false;
-    fetch('./assets/video/video-nem-bom.mp4', { method: 'HEAD' })
+    fetch(assetUrl('assets/video/video-nem-bom.mp4'), { method: 'HEAD' })
       .then((res) => {
         if (cancelled) return;
         const type = res.headers.get('content-type') ?? '';
@@ -75,14 +81,14 @@ export function SceneOct31Bombing({ isActive, onComplete }: SceneOct31BombingPro
 
     if (isActive) {
       vid.currentTime = 0;
-      vid.muted = false;
+      vid.muted = isMuted;
       vid.volume = 1;
       void vid.play().catch(() => {
         vid.muted = true;
         void vid.play().catch(() => {});
 
         const unlockSound = () => {
-          vid.muted = false;
+          vid.muted = isMuted;
           vid.volume = 1;
           removeUnlockListeners?.();
           removeUnlockListeners = undefined;
@@ -102,7 +108,7 @@ export function SceneOct31Bombing({ isActive, onComplete }: SceneOct31BombingPro
     return () => {
       removeUnlockListeners?.();
     };
-  }, [isActive, hasRealVideo]);
+  }, [isActive, hasRealVideo, isMuted]);
 
   useEffect(() => {
     if (!isActive || hasRealVideo) return;
@@ -120,7 +126,7 @@ export function SceneOct31Bombing({ isActive, onComplete }: SceneOct31BombingPro
         <video
           ref={videoRef}
           className="oct31-bombing-media"
-          src="./assets/video/video-nem-bom.mp4"
+          src={assetUrl('assets/video/video-nem-bom.mp4')}
           preload="auto"
           playsInline
           onEnded={onComplete}
@@ -129,7 +135,7 @@ export function SceneOct31Bombing({ isActive, onComplete }: SceneOct31BombingPro
       ) : (
         <>
           <img
-            src="./assets/images/scene-4-3-bombing.png"
+            src={assetUrl('assets/images/scene-4-3-bombing.png')}
             alt="Bầu trời Truông Bồn rạng sáng 31 tháng 10 năm 1968 mịt mù khói bom B-52"
             className="oct31-bombing-media oct31-bombing-img"
           />
@@ -147,6 +153,8 @@ interface SceneOct31SmokeProps {
 }
 
 export function SceneOct31Smoke({ isActive, onComplete }: SceneOct31SmokeProps) {
+  const { stepTimeSec, isDone } = useSyncedTimeline(CH4_S08_5_STEPS, { isActive });
+
   useEffect(() => {
     if (!isActive) return;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -160,7 +168,7 @@ export function SceneOct31Smoke({ isActive, onComplete }: SceneOct31SmokeProps) 
       aria-label="Khói bụi trận bom B-52 nuốt chửng hốc đá chứa bức thư"
     >
       <img
-        src="./assets/images/scene-4-3-smoke-postbox.jpg"
+        src={assetUrl('assets/images/scene-4-3-smoke-postbox.jpg?v=watercolor2')}
         alt="Gốc cây mua già và hốc đá chứa bức thư rung chuyển trong khói bụi và ánh lửa bom B-52"
         className="cinema-artwork-bg oct31-smoke-tremor"
       />
@@ -168,10 +176,12 @@ export function SceneOct31Smoke({ isActive, onComplete }: SceneOct31SmokeProps) 
       <div className="cinema-bottom-scrim" aria-hidden="true" />
 
       <div className="cinema-caption-overlay">
-        <p className="cinema-caption-text">
-          Mặt đất rung chuyển, khói bụi mịt mù nuốt chửng tất cả... Chiếc hốc đá và bức thư dần mờ
-          đi trong màn bụi.
-        </p>
+        <TimedTypewriterText
+          cues={CH4_S08_5_CUES}
+          currentTimeSec={stepTimeSec}
+          isComplete={isDone}
+          className="cinema-caption-text"
+        />
       </div>
     </section>
   );

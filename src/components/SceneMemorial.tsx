@@ -1,24 +1,33 @@
+import { CH4_MEMORIAL_LEAD_CUES, CH4_MEMORIAL_STEPS } from '../data/voiceoverCues';
+import { useSyncedTimeline } from '../hooks/useSyncedTimeline';
+import { TimedTypewriterText } from './TimedTypewriterText';
+
 interface SceneMemorialProps {
   scrollRef: React.RefObject<HTMLDivElement | null>;
+  isActive: boolean;
 }
 
-export function SceneMemorial({ scrollRef }: SceneMemorialProps) {
+export function SceneMemorial({ scrollRef, isActive }: SceneMemorialProps) {
+  const { stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH4_MEMORIAL_STEPS, { isActive });
+
   return (
     <div ref={scrollRef} className="cinema-scroll-layer">
       <section
         className="cinema-scroll-inner parchment-dark"
         aria-labelledby="heading-memorial"
+        onClick={skipToEnd}
       >
         <div className="scene-memorial-inner">
           <h2 id="heading-memorial" className="sr-only">
             Tưởng niệm 13 liệt sĩ Truông Bồn và nhân chứng Bà Trần Thị Thông
           </h2>
 
-          <p className="memorial-lead">
-            Ngày 31 tháng 10 năm 1968, 13 thanh niên xung phong thuộc Tiểu đội 2, Đại đội 317 đã hy
-            sinh tại Truông Bồn. Tiểu đội trưởng Trần Thị Thông là người sống sót duy nhất của tiểu
-            đội. Nhiều dự định trở về quê hương và những ước mơ tuổi trẻ đã mãi mãi dang dở.
-          </p>
+          <TimedTypewriterText
+            cues={CH4_MEMORIAL_LEAD_CUES}
+            currentTimeSec={stepTimeSec}
+            isComplete={isDone}
+            className="memorial-lead"
+          />
 
           <figure className="memorial-figure">
             <img

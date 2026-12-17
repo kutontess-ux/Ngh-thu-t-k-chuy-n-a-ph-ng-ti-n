@@ -1,26 +1,33 @@
+import { CH4_4_0_CUES, CH4_4_0_STEPS } from '../data/voiceoverCues';
+import { useSyncedTimeline } from '../hooks/useSyncedTimeline';
+import { TimedTypewriterText } from './TimedTypewriterText';
+
 interface SceneOpeningProps {
   scrollRef: React.RefObject<HTMLDivElement | null>;
+  isActive: boolean;
 }
 
-export function SceneOpening({ scrollRef }: SceneOpeningProps) {
+export function SceneOpening({ scrollRef, isActive }: SceneOpeningProps) {
+  const { stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH4_4_0_STEPS, { isActive });
+
   return (
     <div ref={scrollRef} className="cinema-scroll-layer">
       <section
         className="cinema-scroll-inner parchment-dark"
         aria-labelledby="heading-oct-30"
+        onClick={skipToEnd}
       >
         <div className="scene-opening-inner">
           <h1 id="heading-oct-30" className="scene-title-display">
             Ngày 30/10/1968
           </h1>
 
-          <p className="scene-body-narrative">
-            Ngày 30 tháng 10 năm 1968. Ở Truông Bồn, những câu chuyện về ngày trở về bỗng được nhắc
-            đến nhiều hơn. Một số đội viên đã hết thời hạn phục vụ, chuẩn bị rời đơn vị để trở về
-            quê hương. Trong lán nghỉ, mọi người ríu rít kể cho nhau nghe những dự định còn dang dở.
-            Người muốn về giúp cha mẹ làm ruộng, người mong được tiếp tục đi học, có người đã tính
-            đến chuyện dựng vợ, gả chồng.
-          </p>
+          <TimedTypewriterText
+            cues={CH4_4_0_CUES}
+            currentTimeSec={stepTimeSec}
+            isComplete={isDone}
+            className="scene-body-narrative"
+          />
 
           <figure className="scene-opening-photo-wrap">
             <img
