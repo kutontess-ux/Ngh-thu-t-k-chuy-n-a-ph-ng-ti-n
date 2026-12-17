@@ -2886,10 +2886,14 @@
 .ch2-pair-card {
   position: relative;
   margin: 0;
-  padding: 1.15rem 1.15rem 1.35rem;
+  padding: 1.15rem 1.15rem 1.55rem;
   border-radius: 6px;
   box-shadow: 0 18px 40px rgba(20, 12, 5, 0.24);
   overflow: hidden;
+}
+
+.ch2-pair-card .ch2-polaroid-caption {
+  padding: 0.2rem 2rem 0;
 }
 
 .ch2-pair-card--left {
@@ -2983,15 +2987,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.ch2-wheel-ring-img {
-  position: absolute;
-  right: 8%;
-  top: 8%;
-  width: 34%;
-  height: auto;
-  pointer-events: none;
+  object-position: center 62%;
+  transform: scale(1.14);
 }
 
 /* Scene 6 & 7: Pushing Truck & Meeting Minh */
@@ -3040,33 +3037,27 @@
 }
 
 .ch2-bubble-wrap,
-.ch2-meet-bubble,
+.ch2-bubble-card,
 .ch2-comb-bubble,
 .ch2-postbox-bubble {
   position: relative;
-}
-
-.ch2-bubble-wrap img,
-.ch2-meet-bubble img,
-.ch2-comb-bubble img,
-.ch2-postbox-bubble img {
-  width: 100%;
-  height: 112px;
-  object-fit: fill;
-  display: block;
+  background: linear-gradient(180deg, rgba(248, 239, 212, 0.96) 0%, rgba(238, 224, 186, 0.96) 100%);
+  border: 2px solid #3c2b18;
+  border-radius: 16px 20px 14px 18px;
+  padding: 0.72rem 1.25rem;
+  box-shadow: 0 6px 18px rgba(15, 10, 5, 0.28);
 }
 
 .ch2-bubble-text {
-  position: absolute;
-  inset: 14px 28px 24px;
+  position: static;
   margin: 0;
   font-family: var(--font-handwriting);
   font-weight: 700;
-  font-size: clamp(1.25rem, 2.1vw, 1.85rem);
-  line-height: 1.08;
-  color: #0f0c08;
-  display: flex;
-  align-items: center;
+  font-size: clamp(1.35rem, 2.05vw, 1.82rem);
+  line-height: 1.22;
+  text-wrap: balance;
+  color: #120c06;
+  display: block;
 }
 
 .ch2-speaker-note {

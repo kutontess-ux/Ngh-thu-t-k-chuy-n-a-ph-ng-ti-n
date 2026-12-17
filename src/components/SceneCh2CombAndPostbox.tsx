@@ -68,7 +68,6 @@ export function SceneCh2CombGift({ isActive }: SceneCh2CombGiftProps) {
 
         <div className="ch2-comb-bubbles">
           <div className="ch2-comb-bubble ch2-comb-bubble--minh">
-            <img src={assetUrl('assets/images/bubble-right.png')} alt="" aria-hidden="true" />
             <TimedTypewriterText
               cues={CH2_2_5_MINH_CUES}
               currentTimeSec={stepIndex === 1 ? stepTimeSec : stepIndex > 1 ? 999 : 0}
@@ -78,7 +77,6 @@ export function SceneCh2CombGift({ isActive }: SceneCh2CombGiftProps) {
           </div>
 
           <div className="ch2-comb-bubble ch2-comb-bubble--an">
-            <img src={assetUrl('assets/images/bubble-right.png')} alt="" aria-hidden="true" />
             <TimedTypewriterText
               cues={CH2_2_5_AN_CUES}
               currentTimeSec={stepIndex === 2 ? stepTimeSec : stepIndex > 2 ? 999 : 0}
@@ -151,7 +149,6 @@ export function SceneCh2RockPostbox({ isActive }: SceneCh2RockPostboxProps) {
 
         <div className="ch2-postbox-bubbles">
           <div className="ch2-postbox-bubble ch2-postbox-bubble--1">
-            <img src={assetUrl('assets/images/bubble-right.png')} alt="" aria-hidden="true" />
             <TimedTypewriterText
               cues={CH2_2_6_AN_CUES}
               currentTimeSec={stepIndex === 1 ? stepTimeSec : stepIndex > 1 ? 999 : 0}
@@ -161,7 +158,6 @@ export function SceneCh2RockPostbox({ isActive }: SceneCh2RockPostboxProps) {
           </div>
 
           <div className="ch2-postbox-bubble ch2-postbox-bubble--2">
-            <img src={assetUrl('assets/images/bubble-right.png')} alt="" aria-hidden="true" />
             <TimedTypewriterText
               cues={CH2_2_6_MINH_CUES}
               currentTimeSec={stepIndex === 2 ? stepTimeSec : stepIndex > 2 ? 999 : 0}
@@ -171,7 +167,6 @@ export function SceneCh2RockPostbox({ isActive }: SceneCh2RockPostboxProps) {
           </div>
 
           <div className="ch2-postbox-bubble ch2-postbox-bubble--3">
-            <img src={assetUrl('assets/images/bubble-right.png')} alt="" aria-hidden="true" />
             <TimedTypewriterText
               cues={CH2_2_6_NO_STAMP_CUES}
               currentTimeSec={stepIndex === 3 ? stepTimeSec : 0}

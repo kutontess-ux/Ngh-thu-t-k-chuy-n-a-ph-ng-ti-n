@@ -248,7 +248,7 @@ function CinemaExperience() {
         {/* Layer 6 (Index 6): 2.3 Pushing the Truck ("MỘT - HAI - BA - DÔ!") */}
         <div
           className={layerClass(6)}
-          style={{ '--scene-dur': '1.25s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '0.65s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 6}
         >
           <SceneCh2PushTruck isActive={activeIndex === 6} />
@@ -257,7 +257,7 @@ function CinemaExperience() {
         {/* Layer 7 (Index 7): 2.4 Meeting Minh & Subsequent Trips */}
         <div
           className={layerClass(7)}
-          style={{ '--scene-dur': '1.25s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '0.65s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 7}
         >
           <SceneCh2MeetMinh isActive={activeIndex === 7} />
@@ -266,7 +266,7 @@ function CinemaExperience() {
         {/* Layer 8 (Index 8): 2.5 Aluminum Comb Gift */}
         <div
           className={layerClass(8)}
-          style={{ '--scene-dur': '1.25s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '0.65s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 8}
         >
           <SceneCh2CombGift isActive={activeIndex === 8} />
@@ -291,7 +291,7 @@ function CinemaExperience() {
         {/* Layer 10 (Index 10): 2.6 Rock Postbox & "BƯU ĐIỆN RIÊNG" */}
         <div
           className={layerClass(10)}
-          style={{ '--scene-dur': '1.25s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '0.65s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 10}
         >
           <SceneCh2RockPostbox isActive={activeIndex === 10} />

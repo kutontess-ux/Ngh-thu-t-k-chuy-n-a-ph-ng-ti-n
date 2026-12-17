@@ -95,12 +95,6 @@ export function SceneCh2TruckStuck({ isActive }: SceneCh2TruckStuckProps) {
           alt="Bánh sau xe tải lún xuống vũng bùn"
           className="ch2-wheel-mud-img"
         />
-        <img
-          src={assetUrl('assets/images/ch2-wheel-zoom.png')}
-          alt=""
-          aria-hidden="true"
-          className="ch2-wheel-ring-img"
-        />
       </div>
 
       <div className="ch2-left-scrim" aria-hidden="true" />
@@ -160,7 +154,6 @@ export function SceneCh2PushTruck({ isActive }: SceneCh2PushTruckProps) {
         <div className="ch2-push-bubbles">
           <div className="ch2-dialogue-card ch2-dialogue-card--left ch2-push-minh">
             <div className="ch2-bubble-wrap">
-              <img src={assetUrl('assets/images/bubble-right.png')} alt="" aria-hidden="true" />
               <TimedTypewriterText
                 cues={CH2_2_3_MINH_BUBBLE_CUES}
                 currentTimeSec={stepIndex === 0 ? stepTimeSec : 999}
@@ -173,7 +166,6 @@ export function SceneCh2PushTruck({ isActive }: SceneCh2PushTruckProps) {
 
           <div className="ch2-dialogue-card ch2-dialogue-card--right ch2-push-an">
             <div className="ch2-bubble-wrap">
-              <img src={assetUrl('assets/images/bubble-right.png')} alt="" aria-hidden="true" />
               <TimedTypewriterText
                 cues={CH2_2_3_AN_BUBBLE_CUES}
                 currentTimeSec={stepIndex === 1 ? stepTimeSec : stepIndex > 1 ? 999 : 0}
@@ -186,14 +178,19 @@ export function SceneCh2PushTruck({ isActive }: SceneCh2PushTruckProps) {
         </div>
 
         <div className="ch2-chant-banner" aria-hidden={chantCount === 0}>
-          {['MỘT', 'HAI', 'BA', 'DÔ!'].map((word, idx) => (
-            <span
-              key={word}
-              className={`ch2-chant-word ${chantCount > idx ? 'is-lit' : ''}`}
-            >
-              {word}
-            </span>
-          ))}
+          {['MỘT', '–', 'HAI', '–', 'BA', '–', 'DÔ!'].map((token, idx) => {
+            const threshold = Math.floor(idx / 2) + 1;
+            const isLit = chantCount >= threshold;
+            const isDash = token === '–';
+            return (
+              <span
+                key={`${token}-${idx}`}
+                className={`ch2-chant-word ${isDash ? 'ch2-chant-dash' : ''} ${isLit ? 'is-lit' : ''}`}
+              >
+                {token}
+              </span>
+            );
+          })}
         </div>
 
         <TimedTypewriterText
@@ -236,33 +233,36 @@ export function SceneCh2MeetMinh({ isActive }: SceneCh2MeetMinhProps) {
       <div className="ch2-meet-inner">
         <div className="ch2-meet-bubbles">
           <div className="ch2-meet-bubble ch2-meet-bubble--1">
-            <img src={assetUrl('assets/images/bubble-right.png')} alt="" aria-hidden="true" />
-            <TimedTypewriterText
-              cues={CH2_2_4_MINH_1_CUES}
-              currentTimeSec={stepIndex === 0 ? stepTimeSec : 999}
-              isComplete={isDone || stepIndex > 0}
-              className="ch2-bubble-text"
-            />
+            <div className="ch2-bubble-card">
+              <TimedTypewriterText
+                cues={CH2_2_4_MINH_1_CUES}
+                currentTimeSec={stepIndex === 0 ? stepTimeSec : 999}
+                isComplete={isDone || stepIndex > 0}
+                className="ch2-bubble-text"
+              />
+            </div>
           </div>
 
           <div className="ch2-meet-bubble ch2-meet-bubble--2">
-            <img src={assetUrl('assets/images/bubble-right.png')} alt="" aria-hidden="true" />
-            <TimedTypewriterText
-              cues={CH2_2_4_AN_CUES}
-              currentTimeSec={stepIndex === 1 ? stepTimeSec : stepIndex > 1 ? 999 : 0}
-              isComplete={isDone || stepIndex > 1}
-              className="ch2-bubble-text"
-            />
+            <div className="ch2-bubble-card">
+              <TimedTypewriterText
+                cues={CH2_2_4_AN_CUES}
+                currentTimeSec={stepIndex === 1 ? stepTimeSec : stepIndex > 1 ? 999 : 0}
+                isComplete={isDone || stepIndex > 1}
+                className="ch2-bubble-text"
+              />
+            </div>
           </div>
 
           <div className="ch2-meet-bubble ch2-meet-bubble--3">
-            <img src={assetUrl('assets/images/bubble-right.png')} alt="" aria-hidden="true" />
-            <TimedTypewriterText
-              cues={CH2_2_4_MINH_2_CUES}
-              currentTimeSec={stepIndex === 2 ? stepTimeSec : stepIndex > 2 ? 999 : 0}
-              isComplete={isDone || stepIndex > 2}
-              className="ch2-bubble-text"
-            />
+            <div className="ch2-bubble-card">
+              <TimedTypewriterText
+                cues={CH2_2_4_MINH_2_CUES}
+                currentTimeSec={stepIndex === 2 ? stepTimeSec : stepIndex > 2 ? 999 : 0}
+                isComplete={isDone || stepIndex > 2}
+                className="ch2-bubble-text"
+              />
+            </div>
             <span className="ch2-speaker-note">— Minh bật cười</span>
           </div>
         </div>
