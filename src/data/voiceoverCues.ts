@@ -103,9 +103,12 @@ export const CH2_2_2B_CUES: readonly TimedCue[] = [
   },
 ];
 
-export const CH2_2_3_STEPS: readonly TimelineStep[] = [
+export const CH2_2_5_1_STEPS: readonly TimelineStep[] = [
   { fallbackDuration: 3.4 },
   { fallbackDuration: 2.6 },
+];
+
+export const CH2_2_5_2_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch2-2-3-push-truck.m4a',
     clipStart: 0.8,
@@ -147,7 +150,7 @@ export const CH2_2_3_NARRATE_CUES: readonly TimedCue[] = [
   },
 ];
 
-export const CH2_2_4_STEPS: readonly TimelineStep[] = [
+export const CH2_2_5_3_STEPS: readonly TimelineStep[] = [
   { fallbackDuration: 3.2 },
   {
     src: 'assets/audio/ch2-2-4-an-name.m4a',
@@ -155,6 +158,9 @@ export const CH2_2_4_STEPS: readonly TimelineStep[] = [
     fallbackDuration: 5.7,
   },
   { fallbackDuration: 2.4 },
+];
+
+export const CH2_2_5_4_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch2-2-4-minh-kept-word.m4a',
     clipStart: 0.8,
@@ -209,12 +215,15 @@ export const CH2_2_4_NARRATE_CUES: readonly TimedCue[] = [
   },
 ];
 
-export const CH2_2_5_STEPS: readonly TimelineStep[] = [
+export const CH2_2_6_0_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch2-2-5-comb-intro.m4a',
     clipStart: 0.8,
     fallbackDuration: 11.2,
   },
+];
+
+export const CH2_2_6_2_STEPS: readonly TimelineStep[] = [
   { fallbackDuration: 2.2 },
   {
     src: 'assets/audio/ch2-2-5-an-tease.m4a',
@@ -271,12 +280,15 @@ export const CH2_2_5_OUTRO_CUES: readonly TimedCue[] = [
   },
 ];
 
-export const CH2_2_6_STEPS: readonly TimelineStep[] = [
+export const CH2_2_7_0_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch2-2-6-postbox-intro.m4a',
     clipStart: 0.8,
     fallbackDuration: 18.7,
   },
+];
+
+export const CH2_2_7_1_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch2-2-6-an-postbox.m4a',
     clipStart: 0.5,
@@ -287,6 +299,11 @@ export const CH2_2_6_STEPS: readonly TimelineStep[] = [
     src: 'assets/audio/ch2-2-6-no-stamp.m4a',
     clipStart: 0.5,
     fallbackDuration: 4.2,
+  },
+  {
+    src: 'assets/audio/ch2-2-7-closing.m4a',
+    clipStart: 0.8,
+    fallbackDuration: 8.2,
   },
 ];
 
@@ -337,13 +354,7 @@ export const CH2_2_6_NO_STAMP_CUES: readonly TimedCue[] = [
   },
 ];
 
-export const CH2_2_7_STEPS: readonly TimelineStep[] = [
-  {
-    src: 'assets/audio/ch2-2-7-closing.m4a',
-    clipStart: 0.8,
-    fallbackDuration: 8.2,
-  },
-];
+
 
 export const CH2_2_7_CUES: readonly TimedCue[] = [
   {

@@ -1189,9 +1189,10 @@
 
 .ch3-hero-title-wrap {
   position: absolute;
-  left: 36%;
-  top: 24%;
-  width: min(58vw, 860px);
+  left: 33%;
+  top: 28%;
+  width: max-content;
+  max-width: 64vw;
   z-index: 4;
   pointer-events: none;
   opacity: var(--title-p, 0);
@@ -1201,9 +1202,9 @@
 
 .ch3-hero-eyebrow {
   display: inline-block;
-  margin-bottom: 0.55rem;
+  margin-bottom: 1.25rem;
   font-family: var(--font-ui);
-  font-size: clamp(1.1rem, 1.58vw, 1.35rem);
+  font-size: clamp(0.95rem, 1.35vw, 1.18rem);
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1214,8 +1215,9 @@
   margin: 0;
   font-family: var(--font-title-signature);
   font-weight: 400;
-  font-size: clamp(3.75rem, 8.1vw, 7.35rem);
-  line-height: 1.22;
+  font-size: clamp(2.55rem, 4.95vw, 4.45rem);
+  line-height: 1.34;
+  white-space: nowrap;
   color: #130d07;
   text-shadow: 0 2px 18px rgba(255, 240, 198, 0.55);
 }
@@ -1415,6 +1417,7 @@
     right: 46px;
     top: 30%;
     width: auto;
+    max-width: none;
     padding: 1rem 1.15rem;
     border-radius: 14px;
     background: radial-gradient(
@@ -1422,6 +1425,10 @@
       rgba(244, 224, 168, 0.88),
       rgba(244, 224, 168, 0.58)
     );
+  }
+  .ch3-hero-title {
+    white-space: normal;
+    font-size: clamp(2.1rem, 8.2vw, 3.1rem);
   }
   .ch3-flying-letter--1 {
     width: 34%;
@@ -3403,5 +3410,774 @@
   .ch2-wheel-zoom-inset,
   .ch2-comb-zoom-focus {
     display: none;
+  }
+}
+
+/* ==================== Chapter 2 Restructured Split Frames (2.1 -> 2.7.1) ==================== */
+
+.ch2-hero-content--cover {
+  gap: 0.55rem;
+}
+
+/* 2.2 Khe Giao Convoy + Tilted Archival Photo */
+.ch2-khe-giao-scene {
+  background: #17120c;
+}
+
+.ch2-khe-giao-bg {
+  transform: scale(1.03);
+}
+
+.ch2-khe-giao-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 8, 5, 0.72) 0%,
+    rgba(10, 8, 5, 0.22) 48%,
+    rgba(10, 8, 5, 0.14) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ch2-khe-giao-photo-card {
+  position: absolute;
+  left: clamp(2rem, 8.5vw, 7.5rem);
+  bottom: clamp(1.5rem, 6vh, 3.6rem);
+  width: clamp(240px, 24vw, 350px);
+  margin: 0;
+  z-index: 4;
+  transform: rotate(5deg);
+  transition: transform 0.8s var(--ease-out-smooth);
+}
+
+.ch2-khe-giao-scene.is-scene-entered .ch2-khe-giao-photo-card {
+  transform: rotate(5deg) translateY(0);
+}
+
+.ch2-khe-giao-photo-frame {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid rgba(246, 237, 204, 0.45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.62);
+  aspect-ratio: 337 / 243;
+}
+
+.ch2-khe-giao-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ch2-khe-giao-caption {
+  margin-top: 0.55rem;
+  font-family: var(--font-ui);
+  font-style: italic;
+  font-size: clamp(0.75rem, 0.92vw, 0.84rem);
+  line-height: 1.38;
+  color: rgba(255, 250, 236, 0.95);
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.88);
+}
+
+/* 1.1 Interactive Route 15A Map */
+.ch2-map-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #e5d2a4;
+}
+
+.ch2-map-paper-bg,
+.ch2-map-base-img,
+.ch2-map-route-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ch2-map-paper-bg {
+  object-fit: cover;
+  opacity: 0.95;
+}
+
+.ch2-map-base-img {
+  object-fit: cover;
+  opacity: 0.84;
+}
+
+.ch2-map-route-overlay {
+  object-fit: contain;
+  object-position: center 58%;
+  padding: clamp(3rem, 7vh, 5rem) clamp(2rem, 4vw, 4rem) clamp(1rem, 3vh, 2rem);
+}
+
+.ch2-map-narrative-wrap {
+  position: absolute;
+  top: clamp(1.25rem, 3.6vh, 2.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(88vw, 660px);
+  padding: 0.85rem 1.35rem;
+  border-radius: 14px;
+  background: rgba(246, 238, 214, 0.86);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 10px 28px rgba(32, 22, 10, 0.16);
+  z-index: 4;
+}
+
+.ch2-map-narrative {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(0.96rem, 1.32vw, 1.14rem);
+  line-height: 1.48;
+  color: #16100a;
+  text-align: justify;
+}
+
+.ch2-map-pins-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.ch2-map-pin-anchor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.ch2-map-pin-btn {
+  position: relative;
+  width: clamp(66px, 6.2vw, 84px);
+  height: clamp(66px, 6.2vw, 84px);
+  border-radius: 50%;
+  border: 4px solid #fa473c;
+  background: radial-gradient(circle, rgba(250, 71, 60, 0.86) 0%, rgba(190, 32, 24, 0.92) 100%);
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: clamp(0.75rem, 0.95vw, 0.9rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.15;
+  padding: 6px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(150, 22, 16, 0.42);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ch2-map-pin-btn:hover,
+.ch2-map-pin-btn.is-selected {
+  transform: scale(1.08);
+  box-shadow: 0 10px 26px rgba(185, 28, 28, 0.56);
+}
+
+.ch2-map-pin-pulse {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 2px solid rgba(250, 71, 60, 0.65);
+  animation: ch2-pin-pulse 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ch2-pin-pulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+}
+
+.ch2-map-pin-label {
+  position: relative;
+  z-index: 1;
+}
+
+.ch2-map-tooltip {
+  position: absolute;
+  bottom: calc(100% - 14px);
+  width: clamp(270px, 26vw, 355px);
+  padding: 1rem 1.15rem 1.05rem;
+  border-radius: 22px;
+  background: rgba(236, 230, 214, 0.97);
+  border: 1px solid rgba(60, 43, 24, 0.22);
+  box-shadow: 0 18px 42px rgba(18, 12, 6, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px) scale(0.96);
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s var(--ease-out-smooth),
+    visibility 0.28s ease;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.ch2-map-pin-anchor--right .ch2-map-tooltip {
+  left: calc(100% + 10px);
+}
+
+.ch2-map-pin-anchor--left .ch2-map-tooltip {
+  right: calc(100% + 10px);
+}
+
+.ch2-map-pin-anchor--down .ch2-map-tooltip {
+  bottom: auto;
+  top: calc(100% - 14px);
+}
+
+.ch2-map-pin-anchor.is-open {
+  z-index: 9;
+}
+
+.ch2-map-pin-anchor.is-open .ch2-map-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.ch2-map-tooltip-num {
+  position: absolute;
+  top: -16px;
+  left: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #231a12;
+  color: #f6eedb;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.ch2-map-tooltip-title {
+  margin: 0.35rem 0 0.45rem 2.35rem;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  color: #16100a;
+}
+
+.ch2-map-tooltip-desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.9rem;
+  line-height: 1.42;
+  color: #1e160e;
+  text-align: justify;
+}
+
+.ch2-map-preview-frame {
+  position: absolute;
+  left: clamp(1.5rem, 4.2vw, 4rem);
+  bottom: clamp(1.25rem, 4vh, 2.75rem);
+  width: clamp(230px, 26vw, 390px);
+  margin: 0;
+  padding: 12px 12px 10px;
+  border-radius: 32px;
+  background: #60391c;
+  box-shadow: 0 18px 40px rgba(24, 14, 6, 0.35);
+  z-index: 4;
+}
+
+.ch2-map-preview-inner {
+  width: 100%;
+  aspect-ratio: 496 / 335;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #22160c;
+}
+
+.ch2-map-preview-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ch2-map-preview-caption {
+  margin-top: 0.45rem;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f6eedb;
+  text-align: center;
+}
+
+/* 2.3.1 Open Notebook Zoom */
+.ch2-notebook-scene {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vh, 4rem);
+}
+
+.ch2-notebook-stage {
+  width: min(82vw, 760px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+}
+
+.ch2-notebook-stage-img {
+  width: 100%;
+  height: auto;
+  max-height: 76svh;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 48px rgba(24, 16, 8, 0.28));
+  opacity: 0;
+  transform: scale(0.76) rotateX(10deg);
+  transition:
+    opacity 0.9s ease,
+    transform 1.15s var(--ease-out-smooth);
+}
+
+.ch2-notebook-scene.is-scene-entered .ch2-notebook-stage-img {
+  opacity: 1;
+  transform: scale(1) rotateX(0deg);
+}
+
+/* 2.4.1 & 2.5.4 Sequential Scroll Parallax Docs */
+.ch2-parallax-scroll-layer {
+  scroll-snap-type: y proximity;
+}
+
+.ch2-parallax-sequence {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.ch2-parallax-slide {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  padding: clamp(3rem, 5.5vh, 4rem) clamp(1.5rem, 6vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  scroll-snap-align: center;
+}
+
+.ch2-parallax-badge-row {
+  display: flex;
+  justify-content: center;
+}
+
+.ch2-parallax-polaroid {
+  position: relative;
+  margin: 0;
+  width: min(84vw, 620px);
+  padding: 1.1rem 1.1rem 1.45rem;
+  border-radius: 6px;
+  box-shadow: 0 22px 48px rgba(18, 12, 6, 0.28);
+  overflow: hidden;
+  will-change: transform, opacity;
+  opacity: calc(1 - var(--abs-offset, 0) * 0.88);
+  transform: translate3d(
+      calc(var(--offset, 0) * var(--drift-x, 42px)),
+      calc(var(--offset, 0) * -28px),
+      0
+    )
+    rotate(calc(var(--card-tilt, 0deg) + var(--offset, 0) * 3deg))
+    scale(calc(1 - var(--abs-offset, 0) * 0.08));
+}
+
+.ch2-parallax-polaroid--compact {
+  width: min(92%, 520px);
+}
+
+.ch2-convoy-split-scene {
+  width: 100%;
+  min-height: 200svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding: 0 clamp(2rem, 5.5vw, 5rem);
+}
+
+.ch2-convoy-cards-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.ch2-convoy-slide {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+}
+
+.ch2-convoy-sticky-col {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ch2-convoy-narrative-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.15rem;
+  max-width: 460px;
+}
+
+.ch2-convoy-narrative {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(1.08rem, 1.62vw, 1.38rem);
+  line-height: 1.56;
+  color: var(--color-ink);
+  text-align: justify;
+}
+
+/* 2.5 Wheel zoom overlay */
+.ch2-wheel-mud-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.48;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* 2.5.1 Callout Bubbles */
+.ch2-push-dialogue-scene {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vh, 4rem) clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.ch2-push-dialogue-stage {
+  width: min(100%, 1040px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 4vh, 2.75rem);
+}
+
+.ch2-push-minh--staggered {
+  align-self: flex-start;
+  max-width: min(88vw, 590px);
+}
+
+.ch2-push-an--staggered {
+  align-self: flex-end;
+  max-width: min(88vw, 540px);
+}
+
+.ch2-push-dialogue-scene.is-minh-shown .ch2-push-minh,
+.ch2-push-dialogue-scene.is-an-shown .ch2-push-an {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 2.5.2 Illustrated Pushing Scene */
+.ch2-push-action-scene {
+  background: #14100b;
+}
+
+.ch2-push-rig {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transition: transform 2.2s var(--ease-out-smooth);
+}
+
+.ch2-push-truck-art {
+  position: absolute;
+  left: 43%;
+  top: 24%;
+  width: min(48vw, 680px);
+  height: auto;
+  transition: transform 0.25s ease;
+}
+
+.ch2-push-squad-art {
+  position: absolute;
+  left: 15%;
+  top: 40%;
+  width: min(33vw, 460px);
+  height: auto;
+  opacity: 0;
+  transform: translate3d(-24px, 12px, 0);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s var(--ease-out-smooth);
+}
+
+.ch2-push-action-scene.is-squad-shown .ch2-push-squad-art {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ch2-push-action-scene.is-truck-shaking .ch2-push-truck-art {
+    animation: ch2-truck-shake 0.34s ease-in-out infinite;
+  }
+}
+
+@keyframes ch2-truck-shake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-3px, 2px, 0);
+  }
+  75% {
+    transform: translate3d(3px, -2px, 0);
+  }
+}
+
+.ch2-push-action-scene.is-moving-forward .ch2-push-rig {
+  transform: translate3d(-34px, -8px, 0);
+}
+
+.ch2-push-action-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 10, 7, 0.78) 0%,
+    rgba(12, 10, 7, 0.24) 44%,
+    rgba(12, 10, 7, 0.52) 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ch2-push-action-overlay {
+  position: absolute;
+  inset: 0;
+  padding: clamp(2.5rem, 6vh, 4.2rem) clamp(2rem, 5.5vw, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 4;
+}
+
+.ch2-push-action-narrative {
+  max-width: min(84vw, 440px);
+}
+
+.ch2-chant-banner--overlay {
+  align-self: center;
+  padding: 0.55rem 1.5rem;
+  border-radius: 999px;
+  background: rgba(246, 237, 212, 0.88);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* 2.5.3 Meeting Minh Staggered 3 Bubbles */
+.ch2-meet-staggered-stage {
+  width: min(100%, 1060px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.5vh, 1.85rem);
+}
+
+.ch2-meet-bubble--pos1 {
+  align-self: flex-start;
+  max-width: min(88vw, 660px);
+}
+
+.ch2-meet-bubble--pos2 {
+  align-self: flex-end;
+  max-width: min(88vw, 690px);
+}
+
+.ch2-meet-bubble--pos3 {
+  align-self: flex-start;
+  max-width: min(88vw, 610px);
+}
+
+/* 2.6.1 Comb Close-Up */
+.ch2-comb-closeup-scene {
+  background: #14100b;
+}
+
+.ch2-comb-closeup-crop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform: scale(0.92);
+  transition: transform 1.6s var(--ease-out-smooth);
+}
+
+.ch2-comb-closeup-scene.is-scene-entered .ch2-comb-closeup-crop {
+  transform: scale(1.03);
+}
+
+.ch2-comb-closeup-img {
+  position: absolute;
+  width: 245%;
+  height: 245%;
+  left: -120%;
+  top: -118%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* 2.6.2 Comb Dialogue & Pocket Outro */
+.ch2-comb-dialogue-scene {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vh, 4rem) clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.ch2-comb-dialogue-stage {
+  width: min(100%, 1040px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.4rem, 3.4vh, 2.5rem);
+}
+
+.ch2-comb-dialogue-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.2rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.ch2-comb-dialogue-scene.is-minh-shown .ch2-comb-bubble--minh,
+.ch2-comb-dialogue-scene.is-an-shown .ch2-comb-bubble--an {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ch2-comb-pocket-narrative {
+  margin: 0;
+  max-width: 780px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 1.68vw, 1.42rem);
+  line-height: 1.56;
+  color: var(--color-ink);
+  text-align: center;
+}
+
+/* 2.7.1 Rock Postbox Dialogue & Closing Quote */
+.ch2-postbox-final-scene {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 3.5vh, 2.75rem) clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.ch2-postbox-final-inner {
+  width: min(100%, 1040px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.75rem, 1.8vh, 1.35rem);
+}
+
+.ch2-postbox-final-bubbles {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.55rem, 1.4vh, 0.95rem);
+}
+
+.ch2-postbox-bubble--left {
+  align-self: flex-start;
+  max-width: min(86vw, 620px);
+}
+
+.ch2-postbox-right-group {
+  align-self: flex-end;
+  max-width: min(86vw, 520px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ch2-postbox-final-scene.is-b1-shown .ch2-postbox-bubble--1,
+.ch2-postbox-final-scene.is-b2-shown .ch2-postbox-bubble--2,
+.ch2-postbox-final-scene.is-b3-shown .ch2-postbox-bubble--3 {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ch2-closing-card--compact {
+  width: min(92vw, 940px);
+  padding: clamp(1.15rem, 2.4vh, 1.9rem) clamp(1.5rem, 4vw, 3rem);
+}
+
+.ch2-closing-quote--compact {
+  font-size: clamp(1.3rem, 2.35vw, 2.05rem);
+  line-height: 1.32;
+}
+
+.ch2-private-post-badge--center {
+  align-self: center;
+  margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  .ch2-convoy-split-scene,
+  .ch2-comb-dialogue-row {
+    grid-template-columns: 1fr;
+  }
+  .ch2-convoy-sticky-col {
+    position: relative;
+    height: auto;
+    padding-bottom: 2.5rem;
+  }
+  .ch2-map-tooltip {
+    display: none;
+  }
+  .ch2-map-preview-frame {
+    width: min(76vw, 280px);
+  }
+  .ch2-khe-giao-photo-card {
+    left: 1.25rem;
+    width: min(72vw, 260px);
   }
 }

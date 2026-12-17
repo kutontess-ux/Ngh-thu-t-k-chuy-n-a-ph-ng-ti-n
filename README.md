@@ -35,7 +35,7 @@ Website storytelling đa phương tiện (**Chương 3** & **Chương 4** — Tr
 Website đã dựng sẵn bộ phát nhạc nền tự động trong [`src/hooks/useBackgroundMusic.ts`](src/hooks/useBackgroundMusic.ts) và file cấu hình duy nhất [`src/data/bgmConfig.ts`](src/data/bgmConfig.ts):
 - **Chạy liên tục & lặp mượt (*loop*)** kể cả khi người xem dừng lại đọc chữ (không bị ngắt khi ngừng cuộn).
 - **Tự hạ âm lượng (*auto-ducking*)** xuống `11%` khi có giọng đọc, và tăng lại `28%` khi giọng đọc dứt.
-- **Tự tắt ở các cảnh cao trào:** cảnh Trận bom B-52 (`21`), Khói bụi (`22`), Màn hình đen im lặng (`23`), đồng bộ nút **Giọng đọc / Âm thanh** ở góc dưới trái và tự tạm dừng nếu người xem chuyển sang tab trình duyệt khác.
+- **Tự tắt ở các cảnh cao trào:** cảnh Trận bom B-52 (`40`), Khói bụi (`41`), Màn hình đen im lặng (`42`), đồng bộ nút **Giọng đọc / Âm thanh** ở góc dưới trái và tự tạm dừng nếu người xem chuyển sang tab trình duyệt khác.
 
 ### Cách bật / thay nhạc trong 3 bước:
 1. Chép file nhạc nền của bạn (khuyến nghị `.mp3` hoặc `.m4a`, dung lượng gọn) vào thư mục `public/assets/audio/` với tên:
@@ -53,16 +53,15 @@ Website đã dựng sẵn bộ phát nhạc nền tự động trong [`src/hooks
 
 Toàn bộ ảnh nằm trong **`public/assets/images/`**. Bạn có thể thay nhanh bằng cách **giữ đúng tên file và đuôi file** (`.jpg` hoặc `.png`), sau đó kiểm tra lại bằng `Ctrl + Shift + R`.
 
-### A0. Tranh minh họa & Tư liệu Chương 2 (tạm dùng ảnh từ Figma)
+### A0. Tranh minh họa & Tư liệu Chương 2 (đồng bộ theo cấu trúc 19 frame `2.1` → `2.7.1`)
 Toàn bộ ảnh Chương 2 được lưu với tiền tố `ch2-*` trong `public/assets/images/` để bạn thay dần bất kỳ lúc nào:
-- **Mở đầu đường 15A (`2.0`):** `ch2-hero-bg.png`, `ch2-smoke-deco.png`, `ch2-text-scroll-bg.png`.
-- **Dây ảnh 1 — Tuyến lửa 1968 (`2.0.2`):** `ch2-doc-a02-meeting.png`, `ch2-doc-a03-bomb-crater.png`, `ch2-doc-a08-dongloc-road.png`, `ch2-doc-15a-aerial.png` (khung `ch2-polaroid-frame.png`, kẹp `ch2-pin-a.png` / `ch2-pin-b.png`, dây `ch2-clothesline-rope.png`).
-- **Chân dung An & Cuốn vở (`2.1`):** `ch2-an-bg.png`, `ch2-an-portrait.png`, `ch2-mother-give.png`, `ch2-mother-hand.png`, `ch2-notebook-open.png`.
-- **Tư liệu đôi (`2.1.2`):** `ch2-doc-a04-stakes.png`, `ch2-doc-uniform.png`.
-- **Đêm sửa đường & Xe sa lầy (`2.2`):** `ch2-night-road.png`, `ch2-truck-bg.png`, `ch2-truck-obj1.png`, `ch2-truck-obj2.png`, `ch2-wheel-mud.png`, `ch2-wheel-zoom.png`.
-- **Đoàn xe & Gặp Minh (`2.4`):** `ch2-doc-a09-convoy.png`, `ch2-doc-a12-dongloc-truck.png`.
-- **Chiếc lược nhôm & Dây ảnh 2 (`2.5`):** `ch2-comb-scene.png`, `ch2-doc-comb-vothitan.png`, `ch2-doc-portrait-vothitan.png`, `ch2-doc-songbook-huong.png`, `ch2-doc-bicycle-truongbon.png`.
-- **Hốc đá "Bưu điện riêng" & Kết Chương 2 (`2.6`–`2.7`):** `ch2-rock-postbox.png`, `ch2-text-scroll-bg.png`.
+- **Mở đầu & Khe Giao (`2.1`–`2.2`):** `ch2-hero-bg.png`, `ch2-smoke-deco.png`, `ch2-khe-giao-bg.png`, `ch2-doc-khe-giao.png`, `ch2-text-scroll-bg.png`.
+- **Bản đồ tương tác Đường 15A (`1.1`):** `ch2-map-paper-bg.png`, `ch2-map-base.png`, `ch2-map-route.png`, `ch2-map-photo-km0.png`, `ch2-map-photo-ql15a.png`, `ch2-map-photo-truongbon.png`, `ch2-map-photo-gateway.png`.
+- **Chân dung An, Cuốn vở mở & Tư liệu đôi (`2.3`–`2.3.2`):** `ch2-an-bg.png`, `ch2-an-portrait.png`, `ch2-mother-give.png`, `ch2-mother-hand.png`, `ch2-notebook-open.png`, `ch2-doc-a04-stakes.png`, `ch2-doc-uniform.png`.
+- **Đêm sửa đường & Tư liệu parallax 1 (`2.4`–`2.4.1`):** `ch2-night-road.png`, `ch2-doc-a03-bomb-crater.png`, `ch2-doc-a02-meeting.png`.
+- **Xe sa lầy, Hợp sức đẩy xe & Tư liệu đoàn xe (`2.5`–`2.5.4`):** `ch2-truck-bg.png`, `ch2-truck-obj1.png`, `ch2-truck-obj2.png`, `ch2-wheel-mud.png`, `ch2-wheel-zoom.png`, `ch2-doc-a09-convoy.png`, `ch2-doc-a12-dongloc-truck.png`.
+- **Chiếc lược nhôm & Dây ảnh kỷ vật (`2.6`–`2.6.3`):** `ch2-comb-scene.png`, `ch2-doc-comb-vothitan.png`, `ch2-doc-portrait-vothitan.png`, `ch2-doc-songbook-huong.png`, `ch2-doc-bicycle-truongbon.png` (khung `ch2-polaroid-frame.png`, kẹp `ch2-pin-a.png`/`ch2-pin-b.png`, dây `ch2-clothesline-rope.png`).
+- **Hốc đá "Bưu điện riêng" & Kết Chương 2 (`2.7`–`2.7.1`):** `ch2-rock-postbox.png`, `ch2-text-scroll-bg.png`.
 
 ### A. Tranh minh họa Chương 3 (đang dùng bản vẽ màu nước)
 | Cảnh | Nội dung | Đường dẫn file | File code tham chiếu |

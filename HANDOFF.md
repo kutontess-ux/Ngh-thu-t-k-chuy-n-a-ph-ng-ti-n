@@ -40,12 +40,12 @@
   - **Nút bật/tắt giọng đọc** ở góc dưới trái (`Giọng đọc: Bật/Tắt`, tự mở khóa khi trình duyệt chặn autoplay).
   - **Thanh chấm dọc bên phải** (`18` mốc điều hướng cho cả Chương 3 và Chương 4, hover hiện tên cảnh trên Desktop, click nhảy thẳng tới từng cảnh).
 
-### Bản đồ 39 trạng thái phân cảnh (`0..38`)
+### Bản đồ 46 trạng thái phân cảnh (`0..45`)
 
-#### Chương 2 — *Đường 15A, Tháng 7/1968* (`0..11`)
-- `0` Đường 15A (`SceneCh2Hero`), `1` Dây ảnh tuyến lửa (`SceneCh2Clothesline`), `2` An & Cuốn vở (`SceneCh2AnPortrait`), `3` Tư liệu đôi (`SceneCh2ArchivalPair`), `4` Đêm sửa đường (`SceneCh2NightRoad`), `5` Xe sa lầy (`SceneCh2TruckStuck`), `6` Hò đẩy xe (`SceneCh2PushTruck`), `7` Gặp Minh (`SceneCh2MeetMinh`), `8` Chiếc lược nhôm (`SceneCh2CombGift`), `9` Dây ảnh kỷ vật (`SceneCh2Clothesline`), `10` Hốc đá "Bưu điện riêng" (`SceneCh2RockPostbox`), `11` Lời kết Chương 2 (`SceneCh2Closing` → *Dip to Black* sang Chương 3).
+#### Chương 2 — *Mùa hè đỏ lửa, Đường 15A* (`0..18`)
+- `0` Bìa mở đầu (`2.1` `SceneCh2Hero`), `1` Đoàn xe qua Khe Giao (`2.2` `SceneCh2KheGiao`), `2` Bản đồ tương tác Đường 15A (`1.1` `SceneCh2RouteMap`), `3` Chân dung An & Mẹ (`2.3` `SceneCh2AnPortrait`), `4` Cuốn vở mở phóng to (`2.3.1` `SceneCh2NotebookOpen`), `5` Tư liệu đôi (`2.3.2` `SceneCh2ArchivalPair`), `6` Đêm sửa đường (`2.4` `SceneCh2NightRoad`), `7` Tư liệu parallax san lấp hố bom & họp bàn (`2.4.1` `SceneCh2RoadDocsParallax`), `8` Xe tải sa lầy & zoom bánh xe (`2.5` `SceneCh2TruckStuck`), `9` Thoại kêu gọi (`2.5.1` `SceneCh2PushDialogue`), `10` Hợp sức đẩy xe *"MỘT – HAI – BA – DÔ!"* (`2.5.2` `SceneCh2PushAction`), `11` Thoại làm quen An & Minh (`2.5.3` `SceneCh2MeetDialogue`), `12` Những chuyến xe sau đó + tư liệu parallax (`2.5.4` `SceneCh2ConvoyDocsParallax`), `13` Minh trao chiếc lược nhôm (`2.6` `SceneCh2CombIntro`), `14` Cận cảnh chiếc lược (`2.6.1` `SceneCh2CombCloseup`), `15` Thoại trêu & cất lược vào túi áo (`2.6.2` `SceneCh2CombDialogue`), `16` Dây ảnh kỷ vật (`2.6.3` `SceneCh2Clothesline`), `17` Hốc đá bên bụi mua (`2.7` `SceneCh2RockPostbox`), `18` Thoại Bưu điện riêng & Lời kết Chương 2 (`2.7.1` `SceneCh2PostboxDialogueClosing` → *Dip to Black* sang Chương 3).
 
-#### Chương 3 — *Những lá thư dưới ánh đèn pin* (`12..24`, cộng `+12` vào index cũ)
+#### Chương 3 — *Những lá thư dưới ánh đèn pin* (`19..31`, cộng `+19` vào index cũ)
 
 | Index | Phân cảnh | Nguồn / File | Cơ chế, Minh họa & Giọng đọc |
 | :---: | :--- | :--- | :--- |
@@ -63,7 +63,7 @@
 | `11` | **Những tuần mưa lũ** (`3.6.1`) | `src/components/SceneCh3Longing.tsx` | Dissolve + 2 đoạn nối tiếp đồng bộ `42.m4a` + `43.m4a`. |
 | `12` | **Hốc đá trống dưới mưa** (`3.6.2`) | `src/components/SceneCh3Longing.tsx` | Tranh màu nước `ch3-3-6-2-empty-postbox.jpg` + mưa mờ + dissolve + VO `43.m4a`. |
 
-#### Chương 4 — *Ngày 30/10 & 31/10/1968* (`13..26`)
+#### Chương 4 — *Ngày 30/10 & 31/10/1968* (`32..45`, cộng `+19` vào bảng index bên dưới)
 
 | Index | Phân cảnh | Nguồn / File | Cơ chế, Minh họa & Giọng đọc |
 | :---: | :--- | :--- | :--- |
@@ -76,8 +76,8 @@
 | `21` | **Trận bom B-52** (`4.3.3`) | `src/components/SceneOct31Sequence.tsx` | Phát `public/assets/video/video-nem-bom.mp4` đồng bộ nút Tắt tiếng toàn cục (ảnh dự phòng `scene-4-3-bombing.png`). Hết video **tự chuyển** sang `22`. |
 | `22` | **Khói bụi nuốt chửng hốc đá** (`S08.5`) | `src/components/SceneOct31Sequence.tsx` | Tranh màu nước tối giản `scene-4-3-smoke-postbox.jpg` + rung nhẹ + khói trôi (`4.5s`) rồi **tự chuyển** sang `23`. |
 | `23` | **Màn hình đen im lặng** (`4.3.4`) | `src/components/SceneOct31Sequence.tsx` | Hòa tan chậm `5s ease-out` về `#000` + **đủ `3s` im lặng tuyệt đối** (`8000ms`) rồi **tự chuyển** sang `24`. |
-| `36` | **Minh quay lại bên gốc cây mua** (`S10`) | `src/components/SceneAftermath.tsx` | Tranh màu nước tối giản `scene-4-4-minh-returns.jpg` + VO `ch4-s10-s11.m4a` (`0.8–37.9s`), tự sự ở đáy & câu `“Em đợi anh.”` phóng to chính giữa màn hình. |
-| `37` | **Chiếc lược bạc dưới đất đỏ** (`S11`) | `src/components/SceneAftermath.tsx` | Tranh màu nước tối giản `scene-4-5-comb-soil.jpg` + ánh lấp lánh + VO `38.0–81.3s`, câu mở ở đáy & đoạn *"O An và đồng đội..."* phóng to chính giữa màn hình. |
+| `43` | **Minh quay lại bên gốc cây mua** (`S10`) | `src/components/SceneAftermath.tsx` | Tranh màu nước tối giản `scene-4-4-minh-returns.jpg` + VO `ch4-s10-s11.m4a` (`0.8–37.9s`), tự sự ở đáy & câu `“Em đợi anh.”` phóng to chính giữa màn hình. |
+| `44` | **Chiếc lược bạc dưới đất đỏ** (`S11`) | `src/components/SceneAftermath.tsx` | Tranh màu nước tối giản `scene-4-5-comb-soil.jpg` + ánh lấp lánh + VO `38.0–81.3s`, câu mở ở đáy & đoạn *"O An và đồng đội..."* phóng to chính giữa màn hình. |
 | `26` | **Tưởng niệm 13 liệt sĩ & Bà Trần Thị Thông** (`0:199`) | `src/components/SceneMemorial.tsx` | Cuộn nội bộ: tự sự, 2 ảnh tư liệu (`mix-blend-mode: multiply`), ghi chú ranh giới hư cấu/sự thật & nguồn tham khảo. |
 
 ---
