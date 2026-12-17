@@ -18,9 +18,8 @@ interface NavMilestone {
 }
 
 const MILESTONES: NavMilestone[] = [
-  // Chương 1 (-5..-1)
-  { label: 'Chương 1 · Miền ký ức', sceneIndex: -5, matchRange: [-5, -5], chapterStart: true },
-  { label: 'Truông Bồn hôm nay', sceneIndex: -4, matchRange: [-4, -4] },
+  // Chương 1 (-4..-1)
+  { label: 'Chương 1 · Miền ký ức', sceneIndex: -4, matchRange: [-4, -4], chapterStart: true },
   { label: 'Cuốn sổ trên bàn gỗ', sceneIndex: -3, matchRange: [-3, -3] },
   { label: 'Lá thư gấp tư', sceneIndex: -2, matchRange: [-2, -1] },
   // Chương 2 (0..18)

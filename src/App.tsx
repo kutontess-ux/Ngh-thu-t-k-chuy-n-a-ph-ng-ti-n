@@ -64,9 +64,8 @@ import { AudioSettingsProvider } from './context/AudioSettingsContext';
 import { useBackgroundMusic } from './hooks/useBackgroundMusic';
 import { SCENE_INDEX_OFFSET, useCinemaNavigation } from './hooks/useCinemaNavigation';
 import {
-  SceneCh1Cover,
   SceneCh1Notebook,
-  SceneCh1Sunlight,
+  SceneCh1Opening,
   SceneCh1Table,
 } from './components/SceneCh1Prologue';
 import {
@@ -77,16 +76,17 @@ import {
   SceneCh5Tribute,
 } from './components/SceneCh5Epilogue';
 
-// Map story states (-5..50) to stacked DOM layers (1.3/1.4 share -2, Ch4 meal 33..35 share 33)
-// Ch1 -5..-1 -> layers -5..-2, Ch5 46..50 -> layers 44..48
+// Map story states (-4..50) to stacked DOM layers (1.3/1.4 share -2, Ch4 meal 33..35 share 33)
+// Ch1 -4..-1 -> layers -4..-2, Ch5 46..50 -> layers 44..48
 function getLayerForScene(sceneIndex: number): number {
   if (sceneIndex === -1) return -2; // 1.3 & 1.4 share notebook stage
-  if (sceneIndex <= 32) return sceneIndex; // -5..-2 Ch1, 0..18 Ch2, 19..31 Ch3, 32 Ch4 opening
+  if (sceneIndex <= 32) return sceneIndex; // -4..-2 Ch1, 0..18 Ch2, 19..31 Ch3, 32 Ch4 opening
   if (sceneIndex <= 35) return 33; // 33, 34, 35 share Ch4 meal stage
   return sceneIndex - 2; // 36->34 .. 50->48
 }
 
 function CinemaExperience() {
+  const ch1OpeningScrollRef = useRef<HTMLDivElement | null>(null);
   const ch2Doc1ScrollRef = useRef<HTMLDivElement | null>(null);
   const ch2Doc2ScrollRef = useRef<HTMLDivElement | null>(null);
   const ch2ClotheslineScrollRef = useRef<HTMLDivElement | null>(null);
@@ -104,6 +104,7 @@ function CinemaExperience() {
 
   const scrollRefs = useMemo(
     () => ({
+      [-4 + SCENE_INDEX_OFFSET]: ch1OpeningScrollRef,
       [7 + SCENE_INDEX_OFFSET]: ch2Doc1ScrollRef,
       [12 + SCENE_INDEX_OFFSET]: ch2Doc2ScrollRef,
       [16 + SCENE_INDEX_OFFSET]: ch2ClotheslineScrollRef,
@@ -120,7 +121,7 @@ function CinemaExperience() {
     isBlocked: isCh4LetterOpen || ch3LettersState.isOpen,
     scrollRefs,
   });
-  // Story indices: Ch1 = -5..-1, Ch2..Ch4 = 0..45 (unchanged), Ch5 = 46..50
+  // Story indices: Ch1 = -4..-1, Ch2..Ch4 = 0..45 (unchanged), Ch5 = 46..50
   const activeIndex = nav.activeIndex - SCENE_INDEX_OFFSET;
   const prevIndex = nav.prevIndex - SCENE_INDEX_OFFSET;
   const lastDirection = nav.lastDirection;
@@ -218,20 +219,13 @@ function CinemaExperience() {
         className="cinema-viewport"
         aria-label="Những bức thư không dấu bưu điện — Chương 1 đến Chương 5"
       >
-        {/* ==================== CHƯƠNG 1 (Indices -5..-1) ==================== */}
-        <div
-          className={layerClass(-5)}
-          style={{ '--scene-dur': '1.4s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
-          aria-hidden={visualLayer !== -5}
-        >
-          <SceneCh1Cover isActive={activeIndex === -5} />
-        </div>
+        {/* ==================== CHƯƠNG 1 (Indices -4..-1) ==================== */}
         <div
           className={layerClass(-4)}
-          style={{ '--scene-dur': '1.2s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '1.35s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== -4}
         >
-          <SceneCh1Sunlight isActive={activeIndex === -4} />
+          <SceneCh1Opening scrollRef={ch1OpeningScrollRef} isActive={activeIndex === -4} />
         </div>
         <div
           className={layerClass(-3)}

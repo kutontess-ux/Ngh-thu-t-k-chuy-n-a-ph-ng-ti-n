@@ -4296,8 +4296,19 @@
 
 .fs-letter-btn:hover,
 .fs-letter-btn:focus-visible {
-  transform: translateY(-6px) scale(1.015);
-  filter: drop-shadow(0 12px 18px rgba(60, 35, 10, 0.25));
+  transform: translateY(-10px) scale(1.08);
+  filter: drop-shadow(0 18px 28px rgba(60, 35, 10, 0.34));
+}
+
+.ch1-letter-open-hover {
+  pointer-events: auto;
+  cursor: zoom-in;
+  transition: scale 0.4s var(--ease-out-smooth), filter 0.4s ease;
+}
+
+.ch1-letter-open-hover:hover {
+  scale: 1.09;
+  filter: drop-shadow(0 20px 30px rgba(60, 35, 10, 0.32));
 }
 
 .fs-click-hint {
@@ -4402,7 +4413,161 @@
   .fs-drift,
   .fs-kenburns,
   .fs-stamp-track,
-  .fs-click-hint {
+  .fs-click-hint,
+  .ch1-petal-wind,
+  .ch1-scroll-cue {
     animation: none;
   }
+}
+
+/* ==================== Chương 1 — Continuous Parallax Scroll Opening ==================== */
+.ch1-opening-scroll {
+  background-color: #efe2b4;
+}
+
+.ch1-paper-backdrop {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  margin-bottom: -100svh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ch1-cover-track {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 220svh;
+}
+
+.ch1-cover-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.ch1-hand-motion {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ch1-cover-title {
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+.ch1-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.5rem, 3.5vh, 2.5rem);
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(40, 28, 16, 0.65);
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+  animation: fs-hint-pulse 2.4s ease-in-out infinite;
+}
+
+.ch1-scroll-cue.is-hidden {
+  opacity: 0;
+}
+
+.ch1-sunlight-track {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 185svh;
+}
+
+.ch1-sunlight-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.ch1-photo-fall {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: 910px 580px;
+  will-change: transform, opacity;
+  z-index: 1;
+}
+
+.ch1-photo-zoom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: 910px 580px;
+  transition: transform 0.55s var(--ease-out-smooth), filter 0.55s ease;
+}
+
+.ch1-photo-zoom.is-hovered {
+  transform: scale(1.06);
+  filter: drop-shadow(0 22px 34px rgba(55, 34, 12, 0.28));
+}
+
+.ch1-photo-hitbox {
+  position: absolute;
+  pointer-events: auto;
+  cursor: zoom-in;
+  z-index: 2;
+}
+
+.ch1-petal-wind {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ch1-petal-wind--1 {
+  animation: ch1-wind-1 5.8s ease-in-out infinite;
+}
+
+.ch1-petal-wind--2 {
+  animation: ch1-wind-2 6.8s ease-in-out infinite;
+}
+
+.ch1-petal-wind--3 {
+  animation: ch1-wind-3 7.4s ease-in-out infinite;
+}
+
+@keyframes ch1-wind-1 {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  50% { transform: translate3d(10px, -7px, 0) rotate(5deg); }
+}
+
+@keyframes ch1-wind-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+  50% { transform: translate3d(-8px, -6px, 0) rotate(4deg); }
+}
+
+@keyframes ch1-wind-3 {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(3deg); }
+  50% { transform: translate3d(-12px, -9px, 0) rotate(-5deg); }
+}
+
+.ch1-hover-petal {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: scale 0.42s var(--ease-out-smooth), filter 0.42s ease;
+  will-change: scale;
+}
+
+.ch1-hover-petal:hover {
+  scale: 1.24;
+  filter: drop-shadow(0 14px 22px rgba(72, 28, 92, 0.28));
 }

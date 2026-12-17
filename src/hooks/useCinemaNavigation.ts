@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-// Global navigation indices (0..55) used internally by this hook:
-//   0..4 Chương 1, 5..23 Chương 2, 24..36 Chương 3, 37..50 Chương 4, 51..55 Chương 5.
+// Global navigation indices (0..54) used internally by this hook:
+//   0..3 Chương 1, 4..22 Chương 2, 23..35 Chương 3, 36..49 Chương 4, 50..54 Chương 5.
 // App.tsx works with "story" indices = global - SCENE_INDEX_OFFSET, so legacy Ch2–Ch4
-// indices stay 0..45; Chương 1 is -5..-1 and Chương 5 is 46..50.
-export const SCENE_INDEX_OFFSET = 5;
-export const TOTAL_SCENES = 56;
-export const CHAPTER_1_START_INDEX = -5;
+// indices stay 0..45; Chương 1 is -4..-1 and Chương 5 is 46..50.
+export const SCENE_INDEX_OFFSET = 4;
+export const TOTAL_SCENES = 55;
+export const CHAPTER_1_START_INDEX = -4;
 export const CHAPTER_2_START_INDEX = 0;
 export const CHAPTER_3_START_INDEX = 19;
 export const CHAPTER_4_START_INDEX = 32;
