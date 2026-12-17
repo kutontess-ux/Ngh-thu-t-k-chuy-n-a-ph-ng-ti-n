@@ -11,7 +11,7 @@ export const BGM_CONFIG = {
   enabled: true,
 
   /** Tăng số này mỗi khi bạn thay file nhạc mới cùng tên để tránh trình duyệt giữ cache cũ */
-  version: 2,
+  version: 3,
 
   /** Nhạc nền chính (chạy từ Chương 3 đến trước cảnh trận bom Chương 4) */
   mainTrack: 'assets/audio/bgm-main.mp3',
