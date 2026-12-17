@@ -1,6 +1,6 @@
 # HANDOFF.MD — TÓM TẮT DỰ ÁN ĐỂ CHUYỂN SANG MÁY KHÁC
 
-> **Tên dự án:** *Những bức thư không dấu bưu điện* — Website Storytelling (**Chương 3** & **Chương 4**: Truông Bồn 1968)  
+> **Tên dự án:** *Những bức thư không dấu bưu điện* — Website Storytelling (**Chương 2**, **Chương 3** & **Chương 4**: Truông Bồn 1968)  
 > **Học phần:** Nghệ thuật kể chuyện đa phương tiện (`MUL1398-20261-03`) — Nhóm 1, PTIT  
 > **Tài liệu ngữ cảnh đầy đủ từ báo cáo giữa kỳ:** Xem [`context.md`](./context.md).
 
@@ -40,9 +40,12 @@
   - **Nút bật/tắt giọng đọc** ở góc dưới trái (`Giọng đọc: Bật/Tắt`, tự mở khóa khi trình duyệt chặn autoplay).
   - **Thanh chấm dọc bên phải** (`18` mốc điều hướng cho cả Chương 3 và Chương 4, hover hiện tên cảnh trên Desktop, click nhảy thẳng tới từng cảnh).
 
-### Bản đồ 27 trạng thái phân cảnh (`0..26`)
+### Bản đồ 39 trạng thái phân cảnh (`0..38`)
 
-#### Chương 3 — *Những lá thư dưới ánh đèn pin* (`0..12`)
+#### Chương 2 — *Đường 15A, Tháng 7/1968* (`0..11`)
+- `0` Đường 15A (`SceneCh2Hero`), `1` Dây ảnh tuyến lửa (`SceneCh2Clothesline`), `2` An & Cuốn vở (`SceneCh2AnPortrait`), `3` Tư liệu đôi (`SceneCh2ArchivalPair`), `4` Đêm sửa đường (`SceneCh2NightRoad`), `5` Xe sa lầy (`SceneCh2TruckStuck`), `6` Hò đẩy xe (`SceneCh2PushTruck`), `7` Gặp Minh (`SceneCh2MeetMinh`), `8` Chiếc lược nhôm (`SceneCh2CombGift`), `9` Dây ảnh kỷ vật (`SceneCh2Clothesline`), `10` Hốc đá "Bưu điện riêng" (`SceneCh2RockPostbox`), `11` Lời kết Chương 2 (`SceneCh2Closing` → *Dip to Black* sang Chương 3).
+
+#### Chương 3 — *Những lá thư dưới ánh đèn pin* (`12..24`, cộng `+12` vào index cũ)
 
 | Index | Phân cảnh | Nguồn / File | Cơ chế, Minh họa & Giọng đọc |
 | :---: | :--- | :--- | :--- |

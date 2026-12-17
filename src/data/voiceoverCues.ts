@@ -1,6 +1,375 @@
 import type { TimedCue } from '../components/TimedTypewriterText';
 import type { TimelineStep } from '../hooks/useSyncedTimeline';
 
+/* ==================== Chương 2 ==================== */
+
+export const CH2_2_0_STEPS: readonly TimelineStep[] = [
+  {
+    src: 'assets/audio/ch2-2-0-road.m4a',
+    clipStart: 0.8,
+    clipEnd: 24.5,
+    fallbackDuration: 23.7,
+  },
+];
+
+export const CH2_2_0_CUES: readonly TimedCue[] = [
+  {
+    text: 'Tháng Bảy năm 1968. Truông Bồn vắt ngang con đường chiến lược 15A, nơi ngày đêm những đoàn xe từ hậu phương nối đuôi nhau chở hàng chi viện cho miền Nam.',
+    startSec: 0.1,
+    endSec: 10.6,
+  },
+  {
+    text: 'Ở đây hiếm có được một đêm ngủ yên.',
+    startSec: 10.8,
+    endSec: 13.8,
+  },
+  {
+    text: 'Mặt đường chằng chịt hố bom, cây cối hai bên xơ xác, mùi khói bom còn vương đặc trong không khí, đất đỏ bám dày trên những vạt lá.',
+    startSec: 14.0,
+    endSec: 23.5,
+  },
+];
+
+export const CH2_2_1_STEPS: readonly TimelineStep[] = [
+  {
+    src: 'assets/audio/ch2-2-1-an-notebook.m4a',
+    clipStart: 0.8,
+    clipEnd: 26.2,
+    fallbackDuration: 25.4,
+  },
+];
+
+export const CH2_2_1_CUES: readonly TimedCue[] = [
+  {
+    text: 'An vừa tròn hai mươi tuổi.',
+    startSec: 0.1,
+    endSec: 2.4,
+  },
+  {
+    text: 'Trước ngày khoác lên mình chiếc áo thanh niên xung phong, o vẫn là cô gái quen với những mùa gặt và những câu ví, câu giặm theo mẹ trên cánh đồng quê.',
+    startSec: 2.5,
+    endSec: 10.6,
+  },
+  {
+    text: 'Ngày rời nhà, mẹ dúi vào tay con gái một cuốn vở nhỏ, dặn có rảnh thì viết thư về.',
+    startSec: 10.8,
+    endSec: 18.0,
+  },
+  {
+    text: 'Cuốn vở ấy theo An đến Truông Bồn, nằm gọn trong chiếc túi vải đã bạc màu cùng mấy món đồ dùng ít ỏi.',
+    startSec: 18.2,
+    endSec: 25.2,
+  },
+];
+
+export const CH2_2_2A_STEPS: readonly TimelineStep[] = [
+  {
+    src: 'assets/audio/ch2-2-2-night-and-truck.m4a',
+    clipStart: 0.8,
+    clipEnd: 13.1,
+    fallbackDuration: 12.3,
+  },
+];
+
+export const CH2_2_2A_CUES: readonly TimedCue[] = [
+  {
+    text: 'Một đêm tháng Bảy, tiểu đội của o An đang hối hả sửa lại đoạn đường vừa bị bom cày xới.',
+    startSec: 0.1,
+    endSec: 6.0,
+  },
+  {
+    text: 'Cuốc, xẻng chuyền qua những bàn tay đã chai sần, đứa nào đứa nấy mặt mũi lấm lem đất đỏ.',
+    startSec: 6.2,
+    endSec: 12.1,
+  },
+];
+
+export const CH2_2_2B_STEPS: readonly TimelineStep[] = [
+  {
+    src: 'assets/audio/ch2-2-2-night-and-truck.m4a',
+    clipStart: 13.1,
+    clipEnd: 28.8,
+    fallbackDuration: 15.7,
+  },
+];
+
+export const CH2_2_2B_CUES: readonly TimedCue[] = [
+  {
+    text: 'Bỗng từ phía dốc cao, một chiếc xe tải quân sự phủ đầy lá ngụy trang trờ tới.',
+    startSec: 0.1,
+    endSec: 5.8,
+  },
+  {
+    text: 'Mặt đường còn lầy lội sau trận mưa, bánh sau chiếc xe bất chợt sa sụp xuống một vũng đất mềm, rú ga chật vật mãi vẫn không nhúc nhích được.',
+    startSec: 6.0,
+    endSec: 15.4,
+  },
+];
+
+export const CH2_2_3_STEPS: readonly TimelineStep[] = [
+  { fallbackDuration: 3.4 },
+  { fallbackDuration: 2.6 },
+  {
+    src: 'assets/audio/ch2-2-3-push-truck.m4a',
+    clipStart: 0.8,
+    clipEnd: 13.8,
+    fallbackDuration: 13.0,
+  },
+];
+
+export const CH2_2_3_MINH_BUBBLE_CUES: readonly TimedCue[] = [
+  {
+    text: '— Mấy o ơi, giúp tui một tay với, hàng vào mặt trận gấp lắm\u00A0rồi!',
+    startSec: 0.1,
+    endSec: 3.0,
+  },
+];
+
+export const CH2_2_3_AN_BUBBLE_CUES: readonly TimedCue[] = [
+  {
+    text: '— Chị em ơi, lại giúp anh lái xe một\u00A0tay!',
+    startSec: 0.1,
+    endSec: 2.2,
+  },
+];
+
+export const CH2_2_3_NARRATE_CUES: readonly TimedCue[] = [
+  {
+    text: 'Tiếng hô “Một, hai, ba… dô!” vang lên giữa đêm lầy lội.',
+    startSec: 0.1,
+    endSec: 5.2,
+  },
+  {
+    text: 'Sau một hồi chật vật, chiếc xe cũng trở lại được mặt đường.',
+    startSec: 5.3,
+    endSec: 9.1,
+  },
+  {
+    text: 'Người lái xe thở phào, lấy chiếc khăn vải lau vội mồ hôi trên trán:',
+    startSec: 9.2,
+    endSec: 12.8,
+  },
+];
+
+export const CH2_2_4_STEPS: readonly TimelineStep[] = [
+  { fallbackDuration: 3.2 },
+  {
+    src: 'assets/audio/ch2-2-4-an-name.m4a',
+    clipStart: 0.8,
+    clipEnd: 5.8,
+    fallbackDuration: 5.0,
+  },
+  { fallbackDuration: 2.4 },
+  {
+    src: 'assets/audio/ch2-2-4-minh-kept-word.m4a',
+    clipStart: 0.8,
+    clipEnd: 19.8,
+    fallbackDuration: 19.0,
+  },
+];
+
+export const CH2_2_4_MINH_1_CUES: readonly TimedCue[] = [
+  {
+    text: '— May có mấy o, không thì tui còn nằm đây dài dài! Tui tên Minh. Còn o tên\u00A0chi?',
+    startSec: 0.1,
+    endSec: 2.9,
+  },
+];
+
+export const CH2_2_4_AN_CUES: readonly TimedCue[] = [
+  {
+    text: '— Em tên An. Anh đi cẩn thận nghe. Lần sau mắc lại chỗ ni là bọn em bắt đền\u00A0đó!',
+    startSec: 0.1,
+    endSec: 4.8,
+  },
+];
+
+export const CH2_2_4_MINH_2_CUES: readonly TimedCue[] = [
+  {
+    text: '— Bữa mô quay ra, tui lại ghé thăm mấy\u00A0o!',
+    startSec: 0.1,
+    endSec: 2.1,
+  },
+];
+
+export const CH2_2_4_NARRATE_CUES: readonly TimedCue[] = [
+  {
+    text: 'Minh giữ lời.',
+    startSec: 0.1,
+    endSec: 1.4,
+  },
+  {
+    text: 'Trong những chuyến xe sau đó, mỗi khi có dịp gặp nhau, anh lại kể cho An nghe vài chuyện dọc đường.',
+    startSec: 1.5,
+    endSec: 8.0,
+  },
+  {
+    text: 'Có hôm An dành cho anh một củ khoai luộc, có hôm Minh mang đến mấy mẩu chuyện vui nghe được từ đồng đội.',
+    startSec: 8.1,
+    endSec: 15.1,
+  },
+  {
+    text: 'Những cuộc gặp tuy ngắn ngủi nhưng dần trở thành điều mà cả hai mong đợi.',
+    startSec: 15.2,
+    endSec: 18.8,
+  },
+];
+
+export const CH2_2_5_STEPS: readonly TimelineStep[] = [
+  {
+    src: 'assets/audio/ch2-2-5-comb-intro.m4a',
+    clipStart: 0.8,
+    clipEnd: 11.8,
+    fallbackDuration: 11.0,
+  },
+  { fallbackDuration: 2.2 },
+  {
+    src: 'assets/audio/ch2-2-5-an-tease.m4a',
+    clipStart: 0.7,
+    clipEnd: 2.8,
+    fallbackDuration: 2.1,
+  },
+  {
+    src: 'assets/audio/ch2-2-5-comb-pocket.m4a',
+    clipStart: 1.0,
+    clipEnd: 11.2,
+    fallbackDuration: 10.2,
+  },
+];
+
+export const CH2_2_5_INTRO_CUES: readonly TimedCue[] = [
+  {
+    text: 'Một lần trở lại Truông Bồn, Minh dúi vào tay An một chiếc lược nhôm nhỏ làm từ mảnh xác máy bay.',
+    startSec: 0.1,
+    endSec: 6.6,
+  },
+  {
+    text: 'Những chiếc răng lược được giũa bằng tay, có chỗ còn hơi lệch:',
+    startSec: 6.7,
+    endSec: 10.8,
+  },
+];
+
+export const CH2_2_5_MINH_CUES: readonly TimedCue[] = [
+  {
+    text: '— Tặng o, coi như có cái mà\u00A0nhớ.',
+    startSec: 0.1,
+    endSec: 1.9,
+  },
+];
+
+export const CH2_2_5_AN_CUES: readonly TimedCue[] = [
+  {
+    text: '— Ai mà thèm nhớ\u00A0anh!',
+    startSec: 0.1,
+    endSec: 1.9,
+  },
+];
+
+export const CH2_2_5_OUTRO_CUES: readonly TimedCue[] = [
+  {
+    text: 'An cầm chiếc lược còn ấm hơi tay, má bỗng dưng nóng bừng dù gió rừng thổi lạnh.',
+    startSec: 0.1,
+    endSec: 5.5,
+  },
+  {
+    text: 'Miệng nói vậy, nhưng o vẫn cẩn thận cất chiếc lược vào túi áo.',
+    startSec: 6.0,
+    endSec: 10.0,
+  },
+];
+
+export const CH2_2_6_STEPS: readonly TimelineStep[] = [
+  {
+    src: 'assets/audio/ch2-2-6-postbox-intro.m4a',
+    clipStart: 0.8,
+    clipEnd: 18.5,
+    fallbackDuration: 17.7,
+  },
+  {
+    src: 'assets/audio/ch2-2-6-an-postbox.m4a',
+    clipStart: 0.5,
+    clipEnd: 4.8,
+    fallbackDuration: 4.3,
+  },
+  { fallbackDuration: 2.3 },
+  {
+    src: 'assets/audio/ch2-2-6-no-stamp.m4a',
+    clipStart: 0.5,
+    clipEnd: 3.7,
+    fallbackDuration: 3.2,
+  },
+];
+
+export const CH2_2_6_INTRO_CUES: readonly TimedCue[] = [
+  {
+    text: 'Nhưng những chuyến xe của Minh chẳng có ngày giờ cố định.',
+    startSec: 0.1,
+    endSec: 3.5,
+  },
+  {
+    text: 'Có khi anh qua Truông Bồn mà An đang làm nhiệm vụ ở nơi khác.',
+    startSec: 3.7,
+    endSec: 8.5,
+  },
+  {
+    text: 'Có khi An đợi mãi đến hết ca vẫn chẳng thấy bóng anh.',
+    startSec: 8.7,
+    endSec: 12.8,
+  },
+  {
+    text: 'Một hôm, An chỉ cho Minh một hốc đá nhỏ nằm bên bụi mua ven đường:',
+    startSec: 13.0,
+    endSec: 17.5,
+  },
+];
+
+export const CH2_2_6_AN_CUES: readonly TimedCue[] = [
+  {
+    text: '— Khi mô anh qua mà nỏ thấy em, có thư thì cứ để ở hốc đá ni\u00A0nghe!',
+    startSec: 0.1,
+    endSec: 4.1,
+  },
+];
+
+export const CH2_2_6_MINH_CUES: readonly TimedCue[] = [
+  {
+    text: '— Rứa là bọn mình có bưu điện riêng rồi\u00A0hè?',
+    startSec: 0.1,
+    endSec: 2.0,
+  },
+];
+
+export const CH2_2_6_NO_STAMP_CUES: readonly TimedCue[] = [
+  {
+    text: '— Bưu điện chi mà nỏ có tem, có dấu hết\u00A0rứa!',
+    startSec: 0.1,
+    endSec: 3.0,
+  },
+];
+
+export const CH2_2_7_STEPS: readonly TimelineStep[] = [
+  {
+    src: 'assets/audio/ch2-2-7-closing.m4a',
+    clipStart: 0.8,
+    clipEnd: 8.5,
+    fallbackDuration: 7.7,
+  },
+];
+
+export const CH2_2_7_CUES: readonly TimedCue[] = [
+  {
+    text: 'Thế là giữa những tháng ngày Truông Bồn ngập trong khói bom,',
+    startSec: 0.1,
+    endSec: 3.7,
+  },
+  {
+    text: 'một “bưu điện” kỳ lạ của tuổi hai mươi đã ra đời như\u00A0thế.',
+    startSec: 3.8,
+    endSec: 7.5,
+  },
+];
+
 /* ==================== Chương 3 ==================== */
 
 export const CH3_3_1_1_STEPS: readonly TimelineStep[] = [

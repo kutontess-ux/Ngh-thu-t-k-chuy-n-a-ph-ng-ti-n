@@ -53,6 +53,17 @@ Website đã dựng sẵn bộ phát nhạc nền tự động trong [`src/hooks
 
 Toàn bộ ảnh nằm trong **`public/assets/images/`**. Bạn có thể thay nhanh bằng cách **giữ đúng tên file và đuôi file** (`.jpg` hoặc `.png`), sau đó kiểm tra lại bằng `Ctrl + Shift + R`.
 
+### A0. Tranh minh họa & Tư liệu Chương 2 (tạm dùng ảnh từ Figma)
+Toàn bộ ảnh Chương 2 được lưu với tiền tố `ch2-*` trong `public/assets/images/` để bạn thay dần bất kỳ lúc nào:
+- **Mở đầu đường 15A (`2.0`):** `ch2-hero-bg.png`, `ch2-smoke-deco.png`, `ch2-text-scroll-bg.png`.
+- **Dây ảnh 1 — Tuyến lửa 1968 (`2.0.2`):** `ch2-doc-a02-meeting.png`, `ch2-doc-a03-bomb-crater.png`, `ch2-doc-a08-dongloc-road.png`, `ch2-doc-15a-aerial.png` (khung `ch2-polaroid-frame.png`, kẹp `ch2-pin-a.png` / `ch2-pin-b.png`, dây `ch2-clothesline-rope.png`).
+- **Chân dung An & Cuốn vở (`2.1`):** `ch2-an-bg.png`, `ch2-an-portrait.png`, `ch2-mother-give.png`, `ch2-mother-hand.png`, `ch2-notebook-open.png`.
+- **Tư liệu đôi (`2.1.2`):** `ch2-doc-a04-stakes.png`, `ch2-doc-uniform.png`.
+- **Đêm sửa đường & Xe sa lầy (`2.2`):** `ch2-night-road.png`, `ch2-truck-bg.png`, `ch2-truck-obj1.png`, `ch2-truck-obj2.png`, `ch2-wheel-mud.png`, `ch2-wheel-zoom.png`.
+- **Đoàn xe & Gặp Minh (`2.4`):** `ch2-doc-a09-convoy.png`, `ch2-doc-a12-dongloc-truck.png`.
+- **Chiếc lược nhôm & Dây ảnh 2 (`2.5`):** `ch2-comb-scene.png`, `ch2-doc-comb-vothitan.png`, `ch2-doc-portrait-vothitan.png`, `ch2-doc-songbook-huong.png`, `ch2-doc-bicycle-truongbon.png`.
+- **Hốc đá "Bưu điện riêng" & Kết Chương 2 (`2.6`–`2.7`):** `ch2-rock-postbox.png`, `ch2-text-scroll-bg.png`.
+
 ### A. Tranh minh họa Chương 3 (đang dùng bản vẽ màu nước)
 | Cảnh | Nội dung | Đường dẫn file | File code tham chiếu |
 | :--- | :--- | :--- | :--- |

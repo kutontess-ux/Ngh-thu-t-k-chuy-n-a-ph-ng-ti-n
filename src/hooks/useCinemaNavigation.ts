@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-// 0..12: Chương 3 (13 states), 13..26: Chương 4 (14 states)
-export const TOTAL_SCENES = 27;
-export const CHAPTER_4_START_INDEX = 13;
+// 0..11: Chương 2 (12 states), 12..24: Chương 3 (13 states), 25..38: Chương 4 (14 states)
+export const TOTAL_SCENES = 39;
+export const CHAPTER_2_START_INDEX = 0;
+export const CHAPTER_3_START_INDEX = 12;
+export const CHAPTER_4_START_INDEX = 25;
 
 interface UseCinemaNavigationOptions {
   isBlocked: boolean;
@@ -84,8 +86,8 @@ export function useCinemaNavigation({ isBlocked, scrollRefs }: UseCinemaNavigati
   const goPrev = useCallback(() => {
     const current = activeIndexRef.current;
     if (current <= 0) return;
-    // Skip auto-advancing bombing/smoke/black scenes when stepping backward from S10 (24)
-    const target = current === 24 ? 20 : current - 1;
+    // Skip auto-advancing bombing/smoke/black scenes when stepping backward from S10 (36)
+    const target = current === 36 ? 32 : current - 1;
     commitIndex(target, 'backward');
   }, [commitIndex]);
 
