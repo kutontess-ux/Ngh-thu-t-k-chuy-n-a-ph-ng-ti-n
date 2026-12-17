@@ -13,7 +13,7 @@ export function SceneOpening({ scrollRef, isActive }: SceneOpeningProps) {
   return (
     <div ref={scrollRef} className="cinema-scroll-layer">
       <section
-        className="cinema-scroll-inner parchment-dark"
+        className="cinema-scroll-inner parchment-ch3"
         aria-labelledby="heading-oct-30"
         onClick={skipToEnd}
       >

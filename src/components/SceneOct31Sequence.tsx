@@ -36,7 +36,7 @@ export function SceneOct31Date({ isActive, onComplete }: SceneOct31DateProps) {
   }, [isActive, onComplete]);
 
   return (
-    <section className="oct31-date-stage parchment-light" aria-labelledby="heading-oct-31">
+    <section className="oct31-date-stage parchment-ch3" aria-labelledby="heading-oct-31">
       <h2
         id="heading-oct-31"
         className={`oct31-date-title ${titleVisible ? 'is-visible' : ''}`}

@@ -18,7 +18,7 @@ export function SceneBunkerText({ isActive }: SceneBunkerTextProps) {
 
   return (
     <section
-      className="scene-single-copy-wrap parchment-dark"
+      className="scene-single-copy-wrap parchment-ch3"
       aria-labelledby="heading-bunker-text"
       onClick={skipToEnd}
     >

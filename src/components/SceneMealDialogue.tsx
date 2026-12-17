@@ -42,7 +42,7 @@ export function SceneMealDialogue({ beat, isActive }: SceneMealDialogueProps) {
 
   return (
     <section
-      className="cinema-centered-parchment parchment-dark"
+      className="cinema-centered-parchment parchment-ch3"
       aria-labelledby="heading-meal-dialogue"
       onClick={skipToEnd}
     >

@@ -93,7 +93,7 @@
 │   ├── images/
 │   │   ├── bg-parchment-dark.jpg       # Nền giấy cũ viền tối (Chương 4)
 │   │   ├── bg-parchment-light.png      # Nền giấy sáng (31/10/1968)
-│   │   ├── ch3-parchment-bg.jpg        # Nền giấy vàng kem màu nước (các cảnh Chương 3: .parchment-ch3)
+│   │   ├── ch3-parchment-bg.jpg        # Nền giấy vàng kem màu nước (dùng chung Chương 3 & Chương 4: .parchment-ch3)
 │   │   ├── ch3-hero-bg.png             # Nền mở đầu Chương 3 (Figma)
 │   │   ├── ch3-flying-letters.png      # Sprite 4 lá thư bay (Figma)
 │   │   ├── ch3-doc-*.png               # 4 ảnh tư liệu TNXP (VnExpress 2018)

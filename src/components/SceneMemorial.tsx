@@ -13,7 +13,7 @@ export function SceneMemorial({ scrollRef, isActive }: SceneMemorialProps) {
   return (
     <div ref={scrollRef} className="cinema-scroll-layer">
       <section
-        className="cinema-scroll-inner parchment-dark"
+        className="cinema-scroll-inner parchment-ch3"
         aria-labelledby="heading-memorial"
         onClick={skipToEnd}
       >
