@@ -9,9 +9,11 @@ import {
   CH3_LETTER_MINH_CUES,
   CH3_LETTER_MINH_STEPS,
 } from '../data/voiceoverCues';
+import { useAudioSettings } from '../context/AudioSettingsContext';
 import { useSyncedTimeline } from '../hooks/useSyncedTimeline';
 import { assetUrl } from '../utils/assetUrl';
 import { closeTopLayer, installLightDismissFallback } from '../utils/dialogHelpers';
+import { playLetterRustleSfx } from '../utils/playSfx';
 import { TimedTypewriterText } from './TimedTypewriterText';
 
 export type Ch3LetterTab = 'an' | 'minh';
@@ -31,6 +33,8 @@ const LETTER_HEADINGS: Record<Ch3LetterTab, { label: string; heading: string; si
   };
 
 function ReadLetterButton({ onClick, isVisible }: { onClick: () => void; isVisible: boolean }) {
+  const { isMuted } = useAudioSettings();
+
   return (
     <button
       type="button"
@@ -40,6 +44,7 @@ function ReadLetterButton({ onClick, isVisible }: { onClick: () => void; isVisib
       aria-hidden={!isVisible}
       onClick={(e) => {
         e.stopPropagation();
+        playLetterRustleSfx(isMuted);
         onClick();
       }}
     >

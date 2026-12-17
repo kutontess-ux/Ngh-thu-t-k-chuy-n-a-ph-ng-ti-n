@@ -76,8 +76,8 @@
 | `21` | **Trận bom B-52** (`4.3.3`) | `src/components/SceneOct31Sequence.tsx` | Phát `public/assets/video/video-nem-bom.mp4` đồng bộ nút Tắt tiếng toàn cục (ảnh dự phòng `scene-4-3-bombing.png`). Hết video **tự chuyển** sang `22`. |
 | `22` | **Khói bụi nuốt chửng hốc đá** (`S08.5`) | `src/components/SceneOct31Sequence.tsx` | Tranh màu nước tối giản `scene-4-3-smoke-postbox.jpg` + rung nhẹ + khói trôi (`4.5s`) rồi **tự chuyển** sang `23`. |
 | `23` | **Màn hình đen im lặng** (`4.3.4`) | `src/components/SceneOct31Sequence.tsx` | Hòa tan chậm `5s ease-out` về `#000` + **đủ `3s` im lặng tuyệt đối** (`8000ms`) rồi **tự chuyển** sang `24`. |
-| `24` | **Minh quay lại bên gốc cây mua** (`S10`) | `src/components/SceneAftermath.tsx` | Tranh màu nước tối giản `scene-4-4-minh-returns.jpg` + VO `ch4-s10-s11.m4a` (`50.m4a`, phần đầu). |
-| `25` | **Chiếc lược bạc dưới đất đỏ** (`S11`) | `src/components/SceneAftermath.tsx` | Tranh màu nước tối giản `scene-4-5-comb-soil.jpg` + ánh lấp lánh dịu + VO `50.m4a` (phần 2) đồng bộ 2 đoạn chữ. |
+| `36` | **Minh quay lại bên gốc cây mua** (`S10`) | `src/components/SceneAftermath.tsx` | Tranh màu nước tối giản `scene-4-4-minh-returns.jpg` + VO `ch4-s10-s11.m4a` (`0.8–37.9s`), tự sự ở đáy & câu `“Em đợi anh.”` phóng to chính giữa màn hình. |
+| `37` | **Chiếc lược bạc dưới đất đỏ** (`S11`) | `src/components/SceneAftermath.tsx` | Tranh màu nước tối giản `scene-4-5-comb-soil.jpg` + ánh lấp lánh + VO `38.0–81.3s`, câu mở ở đáy & đoạn *"O An và đồng đội..."* phóng to chính giữa màn hình. |
 | `26` | **Tưởng niệm 13 liệt sĩ & Bà Trần Thị Thông** (`0:199`) | `src/components/SceneMemorial.tsx` | Cuộn nội bộ: tự sự, 2 ảnh tư liệu (`mix-blend-mode: multiply`), ghi chú ranh giới hư cấu/sự thật & nguồn tham khảo. |
 
 ---

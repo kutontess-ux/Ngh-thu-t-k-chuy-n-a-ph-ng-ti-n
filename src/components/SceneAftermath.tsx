@@ -1,5 +1,6 @@
 import {
-  CH4_S10_CUES,
+  CH4_S10_EM_DOI_ANH_CUES,
+  CH4_S10_LEAD_CUES,
   CH4_S10_STEPS,
   CH4_S11_LINE1_CUES,
   CH4_S11_LINE2_CUES,
@@ -15,6 +16,7 @@ interface SceneMinhReturnsProps {
 
 export function SceneMinhReturns({ isActive }: SceneMinhReturnsProps) {
   const { stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH4_S10_STEPS, { isActive });
+  const showEmDoiAnh = isDone || stepTimeSec >= 30.8;
 
   return (
     <section
@@ -34,9 +36,18 @@ export function SceneMinhReturns({ isActive }: SceneMinhReturnsProps) {
 
       <div className="cinema-bottom-scrim cinema-bottom-scrim-tall" aria-hidden="true" />
 
+      <div className={`aftermath-center-layer ${showEmDoiAnh ? 'is-shown' : ''}`}>
+        <TimedTypewriterText
+          cues={CH4_S10_EM_DOI_ANH_CUES}
+          currentTimeSec={stepTimeSec}
+          isComplete={isDone}
+          className="aftermath-center-quote"
+        />
+      </div>
+
       <div className="cinema-caption-overlay">
         <TimedTypewriterText
-          cues={CH4_S10_CUES}
+          cues={CH4_S10_LEAD_CUES}
           currentTimeSec={stepTimeSec}
           isComplete={isDone}
           className="cinema-caption-text"
@@ -73,18 +84,21 @@ export function SceneCombInSoil({ isActive }: SceneCombInSoilProps) {
       <div className="comb-silver-glint" aria-hidden="true" />
       <div className="cinema-bottom-scrim cinema-bottom-scrim-tall" aria-hidden="true" />
 
+      <div className={`aftermath-center-layer ${showSecondLine ? 'is-shown' : ''}`}>
+        <TimedTypewriterText
+          cues={CH4_S11_LINE2_CUES}
+          currentTimeSec={stepTimeSec}
+          isComplete={isDone}
+          className="aftermath-center-narrative"
+        />
+      </div>
+
       <div className="cinema-caption-overlay">
         <TimedTypewriterText
           cues={CH4_S11_LINE1_CUES}
           currentTimeSec={stepTimeSec}
           isComplete={isDone}
           className="cinema-caption-text"
-        />
-        <TimedTypewriterText
-          cues={CH4_S11_LINE2_CUES}
-          currentTimeSec={stepTimeSec}
-          isComplete={isDone}
-          className={`cinema-caption-text cinema-caption-followup ${showSecondLine ? 'is-shown' : ''}`}
         />
       </div>
     </section>

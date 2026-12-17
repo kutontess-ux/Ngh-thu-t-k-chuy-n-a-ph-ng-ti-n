@@ -114,7 +114,7 @@ Nếu bạn thay mới 6 ảnh này bằng ảnh **không có lề trống thừ
 
 ## 5. Thay Giọng đọc & Chỉnh lời thoại / chữ chạy từng ký tự
 
-Toàn bộ lời thoại, mốc thời gian giọng đọc và nội dung chữ hiển thị nằm tập trung trong **`src/data/voiceoverCues.ts`**; file âm thanh nằm trong **`public/assets/audio/*.m4a`**.
+Toàn bộ lời thoại, mốc thời gian giọng đọc và nội dung chữ hiển thị nằm tập trung trong **`src/data/voiceoverCues.ts`**; file âm thanh nằm trong **`public/assets/audio/*.m4a`** (kèm hiệu ứng sột soạt mở thư `public/assets/audio/sfx-letter-open.mp3`).
 
 1. **Thay file giọng đọc:**
    - Giữ đúng tên file `.m4a` trong `public/assets/audio/` (ví dụ `ch3-3-1-1.m4a`, `ch4-4-0.m4a`...).

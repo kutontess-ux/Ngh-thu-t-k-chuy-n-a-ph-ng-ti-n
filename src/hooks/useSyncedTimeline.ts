@@ -169,14 +169,10 @@ export function useSyncedTimeline(
       const relTime = Math.max(0, audio.currentTime - clipStart);
       stepTimeRef.current = relTime;
 
-      const targetDuration =
-        step.clipEnd !== undefined
-          ? Math.max(0.1, step.clipEnd - clipStart)
-          : Number.isFinite(audio.duration) && audio.duration > clipStart
-            ? audio.duration - clipStart
-            : step.fallbackDuration;
+      const reachedClipEnd =
+        step.clipEnd !== undefined && audio.currentTime >= step.clipEnd;
 
-      if (audio.ended || relTime >= targetDuration) {
+      if (audio.ended || reachedClipEnd) {
         advanceStep();
         return;
       }

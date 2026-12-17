@@ -5,8 +5,10 @@ import {
   CH4_4_2_1_LETTER_STEPS,
   CH4_4_2_1_STEPS,
 } from '../data/voiceoverCues';
+import { useAudioSettings } from '../context/AudioSettingsContext';
 import { useSyncedTimeline } from '../hooks/useSyncedTimeline';
 import { closeTopLayer, installLightDismissFallback } from '../utils/dialogHelpers';
+import { playLetterRustleSfx } from '../utils/playSfx';
 import { TimedTypewriterText } from './TimedTypewriterText';
 
 interface SceneBunkerTextProps {
@@ -45,6 +47,7 @@ export function SceneBunkerNotebook({
   onAdvanceScene,
   onLetterOpenChange,
 }: SceneBunkerNotebookProps) {
+  const { isMuted } = useAudioSettings();
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const triggerBtnRef = useRef<HTMLButtonElement | null>(null);
   const holdTimerRef = useRef<number>(0);
@@ -94,6 +97,7 @@ export function SceneBunkerNotebook({
 
   const handleOpenLetter = (event: React.MouseEvent) => {
     event.stopPropagation();
+    playLetterRustleSfx(isMuted);
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) {
       setIsFullyLit(false);

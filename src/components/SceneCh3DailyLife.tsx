@@ -310,24 +310,28 @@ export function SceneCh3CombTease({ isActive }: SceneCh3CombTeaseProps) {
           aria-label="Lời trêu đùa của bạn cùng lán và câu đáp lại của An"
         >
           <div className="ch3-tease-bubble-left">
-            <img src={assetUrl('assets/images/bubble-left.png')} alt="" />
+            <div className="ch3-tease-bubble-art ch3-tease-bubble-art--left" aria-hidden="true">
+              <img src={assetUrl('assets/images/bubble-left.png')} alt="" />
+            </div>
+            <TimedTypewriterText
+              cues={CH3_3_2_3_LEFT_BUBBLE_CUES}
+              currentTimeSec={leftTime}
+              isComplete={isDone || stepIndex > 1}
+              className="ch3-tease-text-left"
+            />
           </div>
-          <TimedTypewriterText
-            cues={CH3_3_2_3_LEFT_BUBBLE_CUES}
-            currentTimeSec={leftTime}
-            isComplete={isDone || stepIndex > 1}
-            className="ch3-tease-text-left"
-          />
 
           <div className="ch3-tease-bubble-right">
-            <img src={assetUrl('assets/images/bubble-right.png')} alt="" />
+            <div className="ch3-tease-bubble-art ch3-tease-bubble-art--right" aria-hidden="true">
+              <img src={assetUrl('assets/images/bubble-right.png')} alt="" />
+            </div>
+            <TimedTypewriterText
+              cues={CH3_3_2_3_RIGHT_BUBBLE_CUES}
+              currentTimeSec={rightTime}
+              isComplete={isDone || stepIndex > 2}
+              className="ch3-tease-text-right"
+            />
           </div>
-          <TimedTypewriterText
-            cues={CH3_3_2_3_RIGHT_BUBBLE_CUES}
-            currentTimeSec={rightTime}
-            isComplete={isDone || stepIndex > 2}
-            className="ch3-tease-text-right"
-          />
         </div>
 
         <TimedTypewriterText

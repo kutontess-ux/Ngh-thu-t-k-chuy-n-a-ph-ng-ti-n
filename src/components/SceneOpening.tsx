@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { CH4_4_0_CUES, CH4_4_0_STEPS } from '../data/voiceoverCues';
 import { useElementScrollProgress } from '../hooks/useElementScrollProgress';
 import { useSyncedTimeline } from '../hooks/useSyncedTimeline';
@@ -18,31 +18,19 @@ export function SceneOpening({ scrollRef, isActive, isPaused = false }: SceneOpe
     isPaused,
   });
 
-  const isDoneRef = useRef(isDone);
-  isDoneRef.current = isDone;
+  const scrollProgress = useElementScrollProgress(sectionRef, scrollRef, `${isActive}-${isDone}`);
 
-  const scrollProgress = useElementScrollProgress(sectionRef, scrollRef, isActive);
-
-  // If the viewer scrolls down before text finishes, immediately reveal all text first
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!isActive || !el) return;
-
-    const handleScroll = () => {
-      if (el.scrollTop > 12 && !isDoneRef.current) {
-        skipToEnd();
-      }
-    };
-
-    el.addEventListener('scroll', handleScroll, { passive: true });
-    return () => el.removeEventListener('scroll', handleScroll);
-  }, [isActive, scrollRef, skipToEnd]);
-
+  // Keep photo locked & hidden until all text finishes (`isDone === true`), then reveal via scroll parallax
   const photoProgress =
-    scrollProgress <= 0.04 ? 0 : Math.min(1, Math.max(0, (scrollProgress - 0.06) / 0.72));
+    !isDone || scrollProgress <= 0.04
+      ? 0
+      : Math.min(1, Math.max(0, (scrollProgress - 0.06) / 0.72));
 
   return (
-    <div ref={scrollRef} className="cinema-scroll-layer">
+    <div
+      ref={scrollRef}
+      className={`cinema-scroll-layer scene-opening-scroll-layer ${!isDone ? 'is-text-pending' : ''}`}
+    >
       <section
         ref={sectionRef}
         className="cinema-scroll-inner parchment-ch3 scene-opening-section"
@@ -67,7 +55,7 @@ export function SceneOpening({ scrollRef, isActive, isPaused = false }: SceneOpe
             </p>
           </div>
 
-          <div className="scene-opening-photo-stage">
+          <div className={`scene-opening-photo-stage ${!isDone ? 'is-locked' : ''}`}>
             <figure
               className="scene-opening-photo-wrap"
               style={{ '--opening-photo-p': photoProgress } as React.CSSProperties}

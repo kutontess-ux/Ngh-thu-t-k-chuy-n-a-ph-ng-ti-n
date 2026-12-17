@@ -7,8 +7,7 @@ export const CH2_2_0_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch2-2-0-road.m4a',
     clipStart: 0.8,
-    clipEnd: 24.5,
-    fallbackDuration: 23.7,
+    fallbackDuration: 24.3,
   },
 ];
 
@@ -34,8 +33,7 @@ export const CH2_2_1_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch2-2-1-an-notebook.m4a',
     clipStart: 0.8,
-    clipEnd: 26.2,
-    fallbackDuration: 25.4,
+    fallbackDuration: 27.0,
   },
 ];
 
@@ -66,8 +64,8 @@ export const CH2_2_2A_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch2-2-2-night-and-truck.m4a',
     clipStart: 0.8,
-    clipEnd: 13.1,
-    fallbackDuration: 12.3,
+    clipEnd: 13.15,
+    fallbackDuration: 12.35,
   },
 ];
 
@@ -87,9 +85,8 @@ export const CH2_2_2A_CUES: readonly TimedCue[] = [
 export const CH2_2_2B_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch2-2-2-night-and-truck.m4a',
-    clipStart: 13.1,
-    clipEnd: 28.8,
-    fallbackDuration: 15.7,
+    clipStart: 13.15,
+    fallbackDuration: 16.3,
   },
 ];
 
@@ -112,8 +109,7 @@ export const CH2_2_3_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch2-2-3-push-truck.m4a',
     clipStart: 0.8,
-    clipEnd: 13.8,
-    fallbackDuration: 13.0,
+    fallbackDuration: 13.9,
   },
 ];
 
@@ -156,15 +152,13 @@ export const CH2_2_4_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch2-2-4-an-name.m4a',
     clipStart: 0.8,
-    clipEnd: 5.8,
-    fallbackDuration: 5.0,
+    fallbackDuration: 5.7,
   },
   { fallbackDuration: 2.4 },
   {
     src: 'assets/audio/ch2-2-4-minh-kept-word.m4a',
     clipStart: 0.8,
-    clipEnd: 19.8,
-    fallbackDuration: 19.0,
+    fallbackDuration: 20.2,
   },
 ];
 
@@ -219,21 +213,19 @@ export const CH2_2_5_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch2-2-5-comb-intro.m4a',
     clipStart: 0.8,
-    clipEnd: 11.8,
-    fallbackDuration: 11.0,
+    fallbackDuration: 11.2,
   },
   { fallbackDuration: 2.2 },
   {
     src: 'assets/audio/ch2-2-5-an-tease.m4a',
     clipStart: 0.7,
-    clipEnd: 2.8,
-    fallbackDuration: 2.1,
+    fallbackDuration: 2.4,
   },
   {
     src: 'assets/audio/ch2-2-5-comb-pocket.m4a',
     clipStart: 1.0,
-    clipEnd: 11.2,
-    fallbackDuration: 10.2,
+    clipEnd: 11.4,
+    fallbackDuration: 10.4,
   },
 ];
 
@@ -283,21 +275,18 @@ export const CH2_2_6_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch2-2-6-postbox-intro.m4a',
     clipStart: 0.8,
-    clipEnd: 18.5,
-    fallbackDuration: 17.7,
+    fallbackDuration: 18.7,
   },
   {
     src: 'assets/audio/ch2-2-6-an-postbox.m4a',
     clipStart: 0.5,
-    clipEnd: 4.8,
-    fallbackDuration: 4.3,
+    fallbackDuration: 5.0,
   },
   { fallbackDuration: 2.3 },
   {
     src: 'assets/audio/ch2-2-6-no-stamp.m4a',
     clipStart: 0.5,
-    clipEnd: 3.7,
-    fallbackDuration: 3.2,
+    fallbackDuration: 4.2,
   },
 ];
 
@@ -352,8 +341,7 @@ export const CH2_2_7_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch2-2-7-closing.m4a',
     clipStart: 0.8,
-    clipEnd: 8.5,
-    fallbackDuration: 7.7,
+    fallbackDuration: 8.2,
   },
 ];
 
@@ -376,8 +364,7 @@ export const CH3_3_1_1_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch3-3-1-1.m4a',
     clipStart: 0.5,
-    clipEnd: 33.6,
-    fallbackDuration: 33.1,
+    fallbackDuration: 34.4,
   },
 ];
 
@@ -423,8 +410,8 @@ export const CH3_3_2_1_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch3-3-2-1-and-3-2-3-lead.m4a',
     clipStart: 0.8,
-    clipEnd: 27.7,
-    fallbackDuration: 26.9,
+    clipEnd: 27.65,
+    fallbackDuration: 26.85,
   },
 ];
 
@@ -472,9 +459,8 @@ export const CH3_3_2_2_CUES: readonly TimedCue[] = [
 export const CH3_3_2_3_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch3-3-2-1-and-3-2-3-lead.m4a',
-    clipStart: 27.9,
-    clipEnd: 35.0,
-    fallbackDuration: 7.1,
+    clipStart: 27.8,
+    fallbackDuration: 7.7,
   },
   {
     fallbackDuration: 2.4,
@@ -482,14 +468,12 @@ export const CH3_3_2_3_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch3-3-2-3-an-reply.m4a',
     clipStart: 0.4,
-    clipEnd: 2.1,
-    fallbackDuration: 1.7,
+    fallbackDuration: 2.5,
   },
   {
     src: 'assets/audio/ch3-3-2-3-outro.m4a',
     clipStart: 0.6,
-    clipEnd: 11.8,
-    fallbackDuration: 11.2,
+    fallbackDuration: 12.0,
   },
 ];
 
@@ -549,8 +533,7 @@ export const CH3_3_4_1_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch3-3-4-1.m4a',
     clipStart: 0.8,
-    clipEnd: 31.8,
-    fallbackDuration: 31.0,
+    fallbackDuration: 31.8,
   },
 ];
 
@@ -586,8 +569,7 @@ export const CH3_3_4_2_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch3-3-4-2.m4a',
     clipStart: 0.8,
-    clipEnd: 24.8,
-    fallbackDuration: 24.0,
+    fallbackDuration: 25.0,
   },
 ];
 
@@ -613,8 +595,7 @@ export const CH3_LETTER_AN_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch3-letter-an.m4a',
     clipStart: 0.8,
-    clipEnd: 19.8,
-    fallbackDuration: 19.0,
+    fallbackDuration: 19.6,
   },
 ];
 
@@ -681,8 +662,8 @@ export const CH3_3_5_1_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch3-3-5-2-and-3-6-1a.m4a',
     clipStart: 11.8,
-    clipEnd: 14.7,
-    fallbackDuration: 2.9,
+    clipEnd: 14.8,
+    fallbackDuration: 3.0,
   },
 ];
 
@@ -733,8 +714,8 @@ export const CH3_3_6_1_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch3-3-5-2-and-3-6-1a.m4a',
     clipStart: 14.9,
-    clipEnd: 38.4,
-    fallbackDuration: 23.5,
+    clipEnd: 39.1,
+    fallbackDuration: 24.2,
   },
   {
     src: 'assets/audio/ch3-3-6-1b-and-3-6-2.m4a',
@@ -799,8 +780,7 @@ export const CH3_3_6_2_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch3-3-6-1b-and-3-6-2.m4a',
     clipStart: 21.4,
-    clipEnd: 27.8,
-    fallbackDuration: 6.4,
+    fallbackDuration: 7.0,
   },
 ];
 
@@ -828,8 +808,7 @@ export const CH4_4_0_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch4-4-0.m4a',
     clipStart: 0.6,
-    clipEnd: 30.6,
-    fallbackDuration: 30.0,
+    fallbackDuration: 33.3,
   },
 ];
 
@@ -871,8 +850,7 @@ export const CH4_MEAL_BEAT2_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch4-4-1-beat2.m4a',
     clipStart: 0.4,
-    clipEnd: 3.9,
-    fallbackDuration: 3.5,
+    fallbackDuration: 4.5,
   },
 ];
 export const CH4_MEAL_BEAT3_STEPS: readonly TimelineStep[] = [
@@ -880,8 +858,7 @@ export const CH4_MEAL_BEAT3_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch4-4-1-beat3.m4a',
     clipStart: 0.4,
-    clipEnd: 2.8,
-    fallbackDuration: 2.4,
+    fallbackDuration: 4.4,
   },
 ];
 
@@ -918,8 +895,7 @@ export const CH4_4_2_1_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch4-4-2-1.m4a',
     clipStart: 8.4,
-    clipEnd: 32.5,
-    fallbackDuration: 24.1,
+    fallbackDuration: 25.6,
   },
 ];
 
@@ -955,7 +931,6 @@ export const CH4_4_2_1_LETTER_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch4-4-2-1-letter.m4a',
     clipStart: 0.8,
-    clipEnd: 16.3,
     fallbackDuration: 15.5,
   },
 ];
@@ -1015,12 +990,12 @@ export const CH4_S10_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch4-s10-s11.m4a',
     clipStart: 0.8,
-    clipEnd: 37.5,
-    fallbackDuration: 36.7,
+    clipEnd: 37.9,
+    fallbackDuration: 37.1,
   },
 ];
 
-export const CH4_S10_CUES: readonly TimedCue[] = [
+export const CH4_S10_LEAD_CUES: readonly TimedCue[] = [
   {
     text: 'Chiều 31/10/1968. Trời đã quang mây, nắng chiều hắt xuống cung đường Truông Bồn tan hoang cày xới.',
     startSec: 0.2,
@@ -1031,19 +1006,22 @@ export const CH4_S10_CUES: readonly TimedCue[] = [
     startSec: 12.2,
     endSec: 31.2,
   },
+];
+
+export const CH4_S10_EM_DOI_ANH_CUES: readonly TimedCue[] = [
   {
     text: '“Em đợi anh.”',
     startSec: 31.2,
-    endSec: 36.2,
+    endSec: 36.8,
   },
 ];
 
 export const CH4_S11_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch4-s10-s11.m4a',
-    clipStart: 37.8,
-    clipEnd: 64.5,
-    fallbackDuration: 26.7,
+    clipStart: 38.0,
+    clipEnd: 81.3,
+    fallbackDuration: 43.3,
   },
 ];
 
