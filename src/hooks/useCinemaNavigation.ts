@@ -9,9 +9,15 @@ interface UseCinemaNavigationOptions {
   scrollRefs: Partial<Record<number, React.RefObject<HTMLDivElement | null>>>;
 }
 
+export type NavDirection = 'forward' | 'backward' | 'jump';
+
 export function useCinemaNavigation({ isBlocked, scrollRefs }: UseCinemaNavigationOptions) {
-  const [navState, setNavState] = useState({ activeIndex: 0, prevIndex: 0 });
-  const { activeIndex, prevIndex } = navState;
+  const [navState, setNavState] = useState<{
+    activeIndex: number;
+    prevIndex: number;
+    lastDirection: NavDirection;
+  }>({ activeIndex: 0, prevIndex: 0, lastDirection: 'jump' });
+  const { activeIndex, prevIndex, lastDirection } = navState;
 
   const scrollRefsRef = useRef(scrollRefs);
   scrollRefsRef.current = scrollRefs;
@@ -54,6 +60,7 @@ export function useCinemaNavigation({ isBlocked, scrollRefs }: UseCinemaNavigati
       setNavState((prev) => ({
         activeIndex: clamped,
         prevIndex: prev.activeIndex,
+        lastDirection: direction,
       }));
     },
     [getActiveScrollContainer],
@@ -283,6 +290,7 @@ export function useCinemaNavigation({ isBlocked, scrollRefs }: UseCinemaNavigati
   return {
     activeIndex,
     prevIndex,
+    lastDirection,
     goNext,
     goPrev,
     goTo,

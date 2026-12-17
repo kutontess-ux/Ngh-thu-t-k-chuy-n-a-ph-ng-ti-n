@@ -13,13 +13,15 @@ export interface TimelineStep {
   fallbackDuration: number;
 }
 
-const DEFAULT_START_DELAY_SEC = 3;
+const DEFAULT_START_DELAY_SEC = 1;
+const DEFAULT_STEP_GAP_SEC = 0.5;
 
 interface UseSyncedTimelineOptions {
   isActive: boolean;
   isPaused?: boolean;
   resetKey?: string | number;
   startDelaySec?: number;
+  stepGapSec?: number;
 }
 
 interface TimelineState {
@@ -36,6 +38,7 @@ export function useSyncedTimeline(
     isPaused = false,
     resetKey,
     startDelaySec = DEFAULT_START_DELAY_SEC,
+    stepGapSec = DEFAULT_STEP_GAP_SEC,
   }: UseSyncedTimelineOptions,
 ) {
   const { isMuted, isAutoplayBlocked, reportAutoplayBlocked, unlockRevision } = useAudioSettings();
@@ -103,6 +106,7 @@ export function useSyncedTimeline(
     } else {
       stepIndexRef.current = nextIdx;
       stepTimeRef.current = 0;
+      hasCompletedStartDelayRef.current = false;
       setState({
         stepIndex: nextIdx,
         stepTimeSec: 0,
@@ -239,10 +243,10 @@ export function useSyncedTimeline(
       }
     };
 
+    const activeDelaySec = state.stepIndex === 0 ? startDelaySec : stepGapSec;
     const shouldDelayStart =
-      state.stepIndex === 0 &&
       stepTimeRef.current === 0 &&
-      startDelaySec > 0 &&
+      activeDelaySec > 0 &&
       !hasCompletedStartDelayRef.current;
 
     if (shouldDelayStart) {
@@ -252,7 +256,7 @@ export function useSyncedTimeline(
         hasCompletedStartDelayRef.current = true;
         fallbackAnchor = performance.now();
         startStepPlayback();
-      }, startDelaySec * 1000);
+      }, activeDelaySec * 1000);
     } else {
       hasCompletedStartDelayRef.current = true;
       startStepPlayback();
@@ -270,6 +274,7 @@ export function useSyncedTimeline(
     state.stepIndex,
     steps,
     startDelaySec,
+    stepGapSec,
     isMuted,
     isAutoplayBlocked,
     unlockRevision,

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CinemaNavRail } from './components/CinemaNavRail';
 import { SceneCombInSoil, SceneMinhReturns } from './components/SceneAftermath';
 import { SceneBunkerNotebook, SceneBunkerText } from './components/SceneBunkerLetter';
@@ -65,17 +65,53 @@ function CinemaExperience() {
     [],
   );
 
-  const { activeIndex, prevIndex, goTo } = useCinemaNavigation({
+  const { activeIndex, prevIndex, lastDirection, goTo } = useCinemaNavigation({
     isBlocked: isCh4LetterOpen || ch3LettersState.isOpen,
     scrollRefs,
   });
 
+  const [dipBlackActive, setDipBlackActive] = useState(false);
+  const [heldLayer, setHeldLayer] = useState<number | null>(null);
+
+  useEffect(() => {
+    const isSequentialCh3ToCh4 =
+      activeIndex === 13 && prevIndex === 12 && lastDirection === 'forward';
+    if (!isSequentialCh3ToCh4) {
+      setHeldLayer(null);
+      setDipBlackActive(false);
+      return;
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setHeldLayer(null);
+      setDipBlackActive(false);
+      return;
+    }
+
+    setDipBlackActive(true);
+    setHeldLayer(12);
+
+    const swapTimer = window.setTimeout(() => {
+      setHeldLayer(null);
+    }, 1050);
+
+    const endTimer = window.setTimeout(() => {
+      setDipBlackActive(false);
+    }, 2250);
+
+    return () => {
+      window.clearTimeout(swapTimer);
+      window.clearTimeout(endTimer);
+    };
+  }, [activeIndex, prevIndex, lastDirection]);
+
   const activeLayer = getLayerForScene(activeIndex);
   const prevLayer = getLayerForScene(prevIndex);
+  const visualLayer = heldLayer ?? activeLayer;
 
   const layerClass = (layerIdx: number) => {
-    if (layerIdx === activeLayer) return 'cinema-layer is-active';
-    if (layerIdx === prevLayer && prevLayer !== activeLayer) return 'cinema-layer is-prev';
+    if (layerIdx === visualLayer) return 'cinema-layer is-active';
+    if (layerIdx === prevLayer && prevLayer !== visualLayer) return 'cinema-layer is-prev';
     return 'cinema-layer';
   };
 
@@ -249,10 +285,19 @@ function CinemaExperience() {
         {/* Layer 13 (Index 13): 4.0 Ngày 30/10/1968 — scrollable */}
         <div
           className={layerClass(13)}
-          style={{ '--scene-dur': '1.3s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
-          aria-hidden={activeLayer !== 13}
+          style={
+            {
+              '--scene-dur': dipBlackActive ? '0s' : '1.3s',
+              '--scene-ease': 'ease-in-out',
+            } as React.CSSProperties
+          }
+          aria-hidden={visualLayer !== 13}
         >
-          <SceneOpening scrollRef={openingScrollRef} isActive={activeIndex === 13} />
+          <SceneOpening
+            scrollRef={openingScrollRef}
+            isActive={activeIndex === 13}
+            isPaused={heldLayer !== null}
+          />
         </div>
 
         {/* Layer 14 (Indices 14, 15, 16): 4.1.1 Bữa cơm — fixed stage with 3 in-place dialogue beats */}
@@ -359,6 +404,10 @@ function CinemaExperience() {
         >
           <SceneMemorial scrollRef={memorialScrollRef} isActive={activeIndex === 26} />
         </div>
+        <div
+          className={`chapter-dip-curtain ${dipBlackActive ? 'is-active' : ''}`}
+          aria-hidden="true"
+        />
       </main>
 
       <Ch3LettersModal

@@ -28,6 +28,7 @@ export function SceneMealDialogue({ beat, isActive }: SceneMealDialogueProps) {
   const { stepIndex, stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(steps, {
     isActive,
     resetKey: beat,
+    startDelaySec: beat === 1 ? 1 : 0.5,
   });
 
   const leftCues = beat === 3 ? CH4_MEAL_LEFT_3_CUES : CH4_MEAL_LEFT_1_2_CUES;

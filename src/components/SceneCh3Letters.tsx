@@ -174,7 +174,7 @@ export function Ch3LettersModal({ isOpen, activeTab, onClose }: Ch3LettersModalP
   const { stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(steps, {
     isActive: isOpen,
     resetKey: activeTab,
-    startDelaySec: 0,
+    startDelaySec: 0.5,
   });
 
   useEffect(() => {

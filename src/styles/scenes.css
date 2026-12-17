@@ -181,13 +181,27 @@
 }
 
 /* ==================== Scene 0: 4.0 Opening (0:9) ==================== */
+.scene-opening-section {
+  padding-top: 0;
+  padding-bottom: clamp(4rem, 8vh, 6.5rem);
+}
+
 .scene-opening-inner {
   width: 100%;
-  padding: clamp(3.5rem, 6.5vw, 5.75rem) clamp(1.25rem, 5vw, 4rem) clamp(4rem, 7vw, 6.5rem);
+  padding: 0 clamp(1.25rem, 5vw, 4rem) clamp(4rem, 7vw, 6.5rem);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+}
+
+.scene-opening-hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.5rem, 6vh, 4.5rem) 0;
 }
 
 .scene-title-display {
@@ -210,15 +224,74 @@
   text-align: center;
 }
 
+.scene-opening-scroll-cue {
+  margin: clamp(1.75rem, 4vh, 2.75rem) auto 0;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  color: rgba(15, 12, 8, 0.62);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s var(--ease-out-smooth);
+  pointer-events: none;
+}
+
+.scene-opening-scroll-cue.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scene-opening-photo-stage {
+  min-height: 76svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vh, 3rem) 0;
+}
+
 .scene-opening-photo-wrap {
-  margin: clamp(2.5rem, 5vw, 4.5rem) auto 0;
+  margin: 0 auto;
   width: min(100%, 953px);
+  opacity: var(--opening-photo-p, 0);
+  transform: translate3d(0, calc((1 - var(--opening-photo-p, 0)) * 56px), 0)
+    scale(calc(0.94 + var(--opening-photo-p, 0) * 0.06));
+  will-change: transform, opacity;
 }
 
 .scene-opening-photo {
   width: 100%;
   height: auto;
   mix-blend-mode: multiply;
+}
+
+.chapter-dip-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chapter-dip-curtain.is-active {
+  animation: chapter-dip-to-black 2.2s ease-in-out forwards;
+}
+
+@keyframes chapter-dip-to-black {
+  0% {
+    opacity: 0;
+  }
+  42% {
+    opacity: 1;
+  }
+  56% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 /* ==================== Scene 1..3: 4.1.1 Meal Dialogue (0:155 -> 2:11 -> 2:45) ==================== */
@@ -2252,6 +2325,11 @@
   .ch3-doc-card-img-wrap img,
   .ch3-doc-card-caption {
     transform: none;
+  }
+  .scene-opening-photo-wrap {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
   }
   .tw-pending {
     color: inherit;

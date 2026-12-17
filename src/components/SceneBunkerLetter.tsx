@@ -57,7 +57,7 @@ export function SceneBunkerNotebook({
 
   const { stepTimeSec, isDone } = useSyncedTimeline(CH4_4_2_1_LETTER_STEPS, {
     isActive: isDialogOpen,
-    startDelaySec: 0,
+    startDelaySec: 0.5,
   });
 
   useEffect(() => {

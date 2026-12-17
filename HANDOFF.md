@@ -64,7 +64,7 @@
 
 | Index | Phân cảnh | Nguồn / File | Cơ chế, Minh họa & Giọng đọc |
 | :---: | :--- | :--- | :--- |
-| `13` | **Ngày 30/10/1968** (`0:9`) | `src/components/SceneOpening.tsx` | Cuộn nội bộ + VO `ch4-4-0.m4a` (`44.m4a`) đồng bộ chữ + ảnh tư liệu TNXP (`mix-blend-mode: multiply`). |
+| `13` | **Ngày 30/10/1968** (`0:9`) | `src/components/SceneOpening.tsx` | Cuộn từ `3.6.2` sang có *Dip to Black*; hiện chữ trước, cuộn mới parallax hiện ảnh tư liệu TNXP (cuộn sớm sẽ hiện hết chữ ngay). |
 | `14, 15, 16` | **Bữa cơm trong lán nghỉ** (`4.1.1`) | `src/components/SceneMealDialogue.tsx` | Khung hình 1440:816 cố định; 3 nhịp cuộn đổi bóng thoại + VO `45.m4a` (beat 2) & `46.m4a` (beat 3). |
 | `17` | **Căn hầm trú ẩn — Tự sự** (`4.2.1`) | `src/components/SceneBunkerLetter.tsx` | Tự sự An viết thư cuối dưới ánh đèn pin + VO `ch4-4-2-1.m4a` (`47.m4a`). |
 | `18` | **Căn hầm tối & Thư tay** (`4.2.1` + `0:190`) | `src/components/SceneBunkerLetter.tsx` | Nền `#252F27` rọi đèn pin theo chuột. Bấm trang sổ nghiêng `-7.14deg` mở `<dialog>` **Thư tay** soi đèn pin + VO `ch4-4-2-1-letter.m4a` (`48.m4a`) kèm phụ đề chạy dưới đáy thư (**nhấp đúp** / **giữ `420ms`** bật sáng cả trang; **chạm ngoài** hoặc **`Esc`** đóng). |
@@ -158,7 +158,7 @@
 ### Đã hoàn tất trong phiên làm việc này
 1. **Dựng toàn bộ Chương 3 (`0..12`)** nối liền trước Chương 4 theo trang **Nháp** trên Figma (`387:57` → `413:129`), thanh điều hướng chuyển chương phía trên tự ẩn khi không di chuột, hiệu ứng đèn pin + 4 lá thư bay parallax (Wix Hồi 4), 4 ảnh tư liệu TNXP `3.1.2` xuất hiện lần lượt từng bức, *Scale in* lán nghỉ, nút vàng **Đọc thư**, và *dissolve* cho các frame còn lại.
 2. **Thống nhất phong cách tranh màu nước tối giản:** Tạo lại toàn bộ **4 bức tranh Chương 3** (`3.2.2`, `3.4.1`, `3.5.1`, `3.6.2`), **nền giấy vàng kem `.parchment-ch3`** (`ch3-parchment-bg.jpg?v=1`) cho các cảnh Chương 3 (`3.1.1`, `3.1.2`, `3.2.1`, `3.2.3`, `3.3`, `3.5.2`, `3.6.1`), và **4 bức tranh kể chuyện chính của Chương 4** (`4.2.2`, `S08.5`, `S10`, `S11` kèm `?v=watercolor2`) theo cùng phong cách màu nước loang nhẹ, ít chi tiết của hai bức mẫu. *(Riêng ảnh nền `4.2.1` `scene-4-2-bunker.png` hiện giữ bản gốc Figma do model tạo ảnh gặp lỗi quá tải máy chủ `HTTP 503` khi thử tạo lại.)*
-3. **Giọng đọc & Chữ hiện từng ký tự đồng bộ:** Tích hợp **15 file giọng đọc `.m4a`** trong `public/assets/audio/` kèm engine `TimedTypewriterText` + `useSyncedTimeline` (chờ `3s` sau khi chuyển frame mới bắt đầu phát VO & chạy chữ; không trễ ở popup *Đọc thư* hay nhịp nối tiếp trong cùng frame).
+3. **Giọng đọc & Chữ hiện từng ký tự đồng bộ:** Tích hợp **15 file giọng đọc `.m4a`** trong `public/assets/audio/` kèm engine `TimedTypewriterText` + `useSyncedTimeline` (chờ `1s` sau khi chuyển frame chính mới bắt đầu phát VO & chạy chữ; `0.5s` cho nhịp thoại con, frame con và popup *Đọc thư*).
 
 ### Việc còn lại (nếu triển khai tiếp toàn bộ dự án)
 1. **Dựng giao diện Chương 1, Chương 2 (`S01–S07`) và phần Kết (`S12`):**
