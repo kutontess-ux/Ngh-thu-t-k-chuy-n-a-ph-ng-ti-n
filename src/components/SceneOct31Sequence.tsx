@@ -153,7 +153,10 @@ interface SceneOct31SmokeProps {
 }
 
 export function SceneOct31Smoke({ isActive, onComplete }: SceneOct31SmokeProps) {
-  const { stepTimeSec, isDone } = useSyncedTimeline(CH4_S08_5_STEPS, { isActive });
+  const { stepTimeSec, isDone } = useSyncedTimeline(CH4_S08_5_STEPS, {
+    isActive,
+    startDelaySec: 0,
+  });
 
   useEffect(() => {
     if (!isActive) return;

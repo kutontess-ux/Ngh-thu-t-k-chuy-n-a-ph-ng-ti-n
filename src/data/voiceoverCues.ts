@@ -139,7 +139,7 @@ export const CH3_3_2_3_LEAD_CUES: readonly TimedCue[] = [
 
 export const CH3_3_2_3_LEFT_BUBBLE_CUES: readonly TimedCue[] = [
   {
-    text: 'Dạo ni có người thương rồi hay răng mà chăm chải tóc rứa?',
+    text: 'Dạo ni có người thương rồi hay răng mà chăm chải tóc\u00A0rứa?',
     startSec: 0.1,
     endSec: 2.2,
   },
@@ -447,7 +447,7 @@ export const CH3_3_6_2_CUES: readonly TimedCue[] = [
     endSec: 3.4,
   },
   {
-    text: 'Khi mô có dịp thì về, em vẫn đợi.”',
+    text: 'Khi mô có dịp thì về, em\u00A0vẫn\u00A0đợi.”',
     startSec: 3.4,
     endSec: 6.1,
   },

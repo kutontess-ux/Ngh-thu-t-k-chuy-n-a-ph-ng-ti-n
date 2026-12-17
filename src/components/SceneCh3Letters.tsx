@@ -30,11 +30,14 @@ const LETTER_HEADINGS: Record<Ch3LetterTab, { label: string; heading: string; si
     },
   };
 
-function ReadLetterButton({ onClick }: { onClick: () => void }) {
+function ReadLetterButton({ onClick, isVisible }: { onClick: () => void; isVisible: boolean }) {
   return (
     <button
       type="button"
-      className="ch3-read-letter-btn"
+      className={`ch3-read-letter-btn ${isVisible ? 'is-visible' : ''}`}
+      disabled={!isVisible}
+      tabIndex={isVisible ? 0 : -1}
+      aria-hidden={!isVisible}
       onClick={(e) => {
         e.stopPropagation();
         onClick();
@@ -95,7 +98,7 @@ export function SceneCh3BunkerWrite({
           className="ch3-bunker-narrative"
         />
 
-        <ReadLetterButton onClick={() => onOpenLetters('an')} />
+        <ReadLetterButton onClick={() => onOpenLetters('an')} isVisible={isDone} />
       </div>
     </section>
   );
@@ -144,7 +147,7 @@ export function SceneCh3WritingDetail({
           className="ch3-writing-narrative"
         />
 
-        <ReadLetterButton onClick={() => onOpenLetters('minh')} />
+        <ReadLetterButton onClick={() => onOpenLetters('minh')} isVisible={isDone} />
       </div>
     </section>
   );
@@ -154,16 +157,10 @@ export function SceneCh3WritingDetail({
 interface Ch3LettersModalProps {
   isOpen: boolean;
   activeTab: Ch3LetterTab;
-  onTabChange: (tab: Ch3LetterTab) => void;
   onClose: () => void;
 }
 
-export function Ch3LettersModal({
-  isOpen,
-  activeTab,
-  onTabChange,
-  onClose,
-}: Ch3LettersModalProps) {
+export function Ch3LettersModal({ isOpen, activeTab, onClose }: Ch3LettersModalProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
   const onCloseRef = useRef(onClose);
@@ -177,6 +174,7 @@ export function Ch3LettersModal({
   const { stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(steps, {
     isActive: isOpen,
     resetKey: activeTab,
+    startDelaySec: 0,
   });
 
   useEffect(() => {
@@ -249,20 +247,7 @@ export function Ch3LettersModal({
         </div>
 
         <div className="ch3-letter-toolbar">
-          <div className="ch3-letter-tabs" role="tablist" aria-label="Chọn lá thư">
-            {(['an', 'minh'] as const).map((tabKey) => (
-              <button
-                key={tabKey}
-                type="button"
-                role="tab"
-                aria-selected={activeTab === tabKey}
-                className={`ch3-letter-tab ${activeTab === tabKey ? 'is-selected' : ''}`}
-                onClick={() => onTabChange(tabKey)}
-              >
-                {LETTER_HEADINGS[tabKey].label}
-              </button>
-            ))}
-          </div>
+          <p className="ch3-letter-title">{meta.label}</p>
 
           <div className="ch3-letter-actions">
             <button
@@ -289,7 +274,6 @@ export function Ch3LettersModal({
 
         <div
           className="ch3-letter-body"
-          role="tabpanel"
           aria-label={meta.heading}
           onClick={skipToEnd}
         >

@@ -280,6 +280,7 @@ export function SceneCh3CombTease({ isActive }: SceneCh3CombTeaseProps) {
   });
 
   const leadDone = isDone || stepIndex > 0;
+  const leftShown = isDone || stepIndex >= 1;
   const leftTime = isDone || stepIndex > 1 ? 999 : stepIndex === 1 ? stepTimeSec : 0;
   const rightShown = isDone || stepIndex >= 2;
   const rightTime = isDone || stepIndex > 2 ? 999 : stepIndex === 2 ? stepTimeSec : 0;
@@ -287,7 +288,7 @@ export function SceneCh3CombTease({ isActive }: SceneCh3CombTeaseProps) {
 
   return (
     <section
-      className={`ch3-tease-scene parchment-ch3 ${rightShown ? 'is-scene-entered' : ''}`}
+      className={`ch3-tease-scene parchment-ch3 ${leftShown ? 'is-left-shown' : ''} ${rightShown ? 'is-right-shown' : ''}`}
       aria-labelledby="heading-ch3-3-2-3"
       onClick={skipToEnd}
     >

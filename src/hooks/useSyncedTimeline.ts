@@ -13,10 +13,13 @@ export interface TimelineStep {
   fallbackDuration: number;
 }
 
+const DEFAULT_START_DELAY_SEC = 3;
+
 interface UseSyncedTimelineOptions {
   isActive: boolean;
   isPaused?: boolean;
   resetKey?: string | number;
+  startDelaySec?: number;
 }
 
 interface TimelineState {
@@ -28,7 +31,12 @@ interface TimelineState {
 
 export function useSyncedTimeline(
   steps: readonly TimelineStep[],
-  { isActive, isPaused = false, resetKey }: UseSyncedTimelineOptions,
+  {
+    isActive,
+    isPaused = false,
+    resetKey,
+    startDelaySec = DEFAULT_START_DELAY_SEC,
+  }: UseSyncedTimelineOptions,
 ) {
   const { isMuted, isAutoplayBlocked, reportAutoplayBlocked, unlockRevision } = useAudioSettings();
 
@@ -42,7 +50,16 @@ export function useSyncedTimeline(
   const stepIndexRef = useRef(0);
   const stepTimeRef = useRef(0);
   const isDoneRef = useRef(false);
+  const hasCompletedStartDelayRef = useRef(false);
+  const delayTimerRef = useRef<number | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  const clearDelayTimer = useCallback(() => {
+    if (delayTimerRef.current !== null) {
+      window.clearTimeout(delayTimerRef.current);
+      delayTimerRef.current = null;
+    }
+  }, []);
 
   const stopAudio = useCallback(() => {
     const audio = audioRef.current;
@@ -56,9 +73,11 @@ export function useSyncedTimeline(
 
   // Reset timeline whenever scene becomes inactive or resetKey changes
   useEffect(() => {
+    clearDelayTimer();
     stepIndexRef.current = 0;
     stepTimeRef.current = 0;
     isDoneRef.current = false;
+    hasCompletedStartDelayRef.current = false;
     stopAudio();
     setState({
       stepIndex: 0,
@@ -66,7 +85,7 @@ export function useSyncedTimeline(
       isDone: false,
       isPlayingAudio: false,
     });
-  }, [isActive, resetKey, stopAudio]);
+  }, [isActive, resetKey, clearDelayTimer, stopAudio]);
 
   const advanceStep = useCallback(() => {
     stopAudio();
@@ -160,65 +179,88 @@ export function useSyncedTimeline(
       rafId = window.requestAnimationFrame(tickAudio);
     };
 
-    const shouldPlayAudio = Boolean(step.src) && !isMuted && !isAutoplayBlocked;
+    const startStepPlayback = () => {
+      if (cancelled) return;
+      const shouldPlayAudio = Boolean(step.src) && !isMuted && !isAutoplayBlocked;
 
-    if (shouldPlayAudio && step.src) {
-      const audio = new Audio(assetUrl(step.src));
-      audio.preload = 'auto';
-      audioRef.current = audio;
+      if (shouldPlayAudio && step.src) {
+        const audio = new Audio(assetUrl(step.src));
+        audio.preload = 'auto';
+        audioRef.current = audio;
 
-      const startFromCurrentOffset = () => {
-        if (cancelled) return;
-        const seekTarget = clipStart + stepTimeRef.current;
-        try {
-          if (Math.abs(audio.currentTime - seekTarget) > 0.08) {
-            audio.currentTime = seekTarget;
-          }
-        } catch {
-          // Ignore seek errors before metadata completes
-        }
-        void audio
-          .play()
-          .then(() => {
-            if (cancelled) {
-              audio.pause();
-              return;
+        const startFromCurrentOffset = () => {
+          if (cancelled) return;
+          const seekTarget = clipStart + stepTimeRef.current;
+          try {
+            if (Math.abs(audio.currentTime - seekTarget) > 0.08) {
+              audio.currentTime = seekTarget;
             }
-            usingAudio = true;
-            if (rafId) window.cancelAnimationFrame(rafId);
-            rafId = window.requestAnimationFrame(tickAudio);
-          })
-          .catch(() => {
-            if (cancelled) return;
-            usingAudio = false;
-            reportAutoplayBlocked();
-            fallbackAnchor = performance.now() - stepTimeRef.current * 1000;
-            if (rafId) window.cancelAnimationFrame(rafId);
-            rafId = window.requestAnimationFrame(tickFallback);
-          });
-      };
+          } catch {
+            // Ignore seek errors before metadata completes
+          }
+          void audio
+            .play()
+            .then(() => {
+              if (cancelled) {
+                audio.pause();
+                return;
+              }
+              usingAudio = true;
+              if (rafId) window.cancelAnimationFrame(rafId);
+              rafId = window.requestAnimationFrame(tickAudio);
+            })
+            .catch(() => {
+              if (cancelled) return;
+              usingAudio = false;
+              reportAutoplayBlocked();
+              fallbackAnchor = performance.now() - stepTimeRef.current * 1000;
+              if (rafId) window.cancelAnimationFrame(rafId);
+              rafId = window.requestAnimationFrame(tickFallback);
+            });
+        };
 
-      const onError = () => {
-        if (cancelled) return;
-        usingAudio = false;
-        fallbackAnchor = performance.now() - stepTimeRef.current * 1000;
-        if (rafId) window.cancelAnimationFrame(rafId);
-        rafId = window.requestAnimationFrame(tickFallback);
-      };
+        const onError = () => {
+          if (cancelled) return;
+          usingAudio = false;
+          fallbackAnchor = performance.now() - stepTimeRef.current * 1000;
+          if (rafId) window.cancelAnimationFrame(rafId);
+          rafId = window.requestAnimationFrame(tickFallback);
+        };
 
-      audio.addEventListener('error', onError, { once: true });
+        audio.addEventListener('error', onError, { once: true });
 
-      if (audio.readyState >= 1) {
-        startFromCurrentOffset();
+        if (audio.readyState >= 1) {
+          startFromCurrentOffset();
+        } else {
+          audio.addEventListener('loadedmetadata', startFromCurrentOffset, { once: true });
+        }
       } else {
-        audio.addEventListener('loadedmetadata', startFromCurrentOffset, { once: true });
+        rafId = window.requestAnimationFrame(tickFallback);
       }
+    };
+
+    const shouldDelayStart =
+      state.stepIndex === 0 &&
+      stepTimeRef.current === 0 &&
+      startDelaySec > 0 &&
+      !hasCompletedStartDelayRef.current;
+
+    if (shouldDelayStart) {
+      delayTimerRef.current = window.setTimeout(() => {
+        delayTimerRef.current = null;
+        if (cancelled || isDoneRef.current) return;
+        hasCompletedStartDelayRef.current = true;
+        fallbackAnchor = performance.now();
+        startStepPlayback();
+      }, startDelaySec * 1000);
     } else {
-      rafId = window.requestAnimationFrame(tickFallback);
+      hasCompletedStartDelayRef.current = true;
+      startStepPlayback();
     }
 
     return () => {
       cancelled = true;
+      clearDelayTimer();
       if (rafId) window.cancelAnimationFrame(rafId);
       stopAudio();
     };
@@ -227,17 +269,21 @@ export function useSyncedTimeline(
     isPaused,
     state.stepIndex,
     steps,
+    startDelaySec,
     isMuted,
     isAutoplayBlocked,
     unlockRevision,
     advanceStep,
+    clearDelayTimer,
     stopAudio,
     reportAutoplayBlocked,
   ]);
 
   const skipToEnd = useCallback(() => {
+    clearDelayTimer();
     stopAudio();
     isDoneRef.current = true;
+    hasCompletedStartDelayRef.current = true;
     const lastIdx = Math.max(0, steps.length - 1);
     const lastDur = steps[lastIdx]?.fallbackDuration ?? 0;
     stepIndexRef.current = lastIdx;
@@ -248,7 +294,7 @@ export function useSyncedTimeline(
       isDone: true,
       isPlayingAudio: false,
     });
-  }, [steps, stopAudio]);
+  }, [steps, clearDelayTimer, stopAudio]);
 
   let elapsedTotalSec = state.stepTimeSec;
   for (let i = 0; i < state.stepIndex; i++) {

@@ -87,10 +87,6 @@ function CinemaExperience() {
     setCh3LettersState((prev) => ({ ...prev, isOpen: false }));
   }, []);
 
-  const setCh3LetterTab = useCallback((tab: Ch3LetterTab) => {
-    setCh3LettersState((prev) => ({ ...prev, tab }));
-  }, []);
-
   const advanceFromNotebook = useCallback(() => {
     goTo(19);
   }, [goTo]);
@@ -368,7 +364,6 @@ function CinemaExperience() {
       <Ch3LettersModal
         isOpen={ch3LettersState.isOpen}
         activeTab={ch3LettersState.tab}
-        onTabChange={setCh3LetterTab}
         onClose={closeCh3Letters}
       />
     </>

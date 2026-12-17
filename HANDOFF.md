@@ -51,10 +51,10 @@
 | `2` | **Tư liệu TNXP** (`3.1.2`) | `src/components/SceneCh3DailyLife.tsx` | Cuộn parallax 4 ảnh VnExpress 2018 xuất hiện **lần lượt từng bức một** (`1/4 → 4/4`). |
 | `3` | **Cuộc sống trong lán** (`3.2.1`) | `src/components/SceneCh3DailyLife.tsx` | Dissolve + VO `ch3-3-2-1-and-3-2-3-lead.m4a` (`36.m4a`). |
 | `4` | **Sinh hoạt lán nghỉ** (`3.2.2`) | `src/components/SceneCh3DailyLife.tsx` | Tranh màu nước tối giản `ch3-3-2-2-barracks.jpg` + **Scale in** mở rộng khung hình. |
-| `5` | **Chiếc lược & Tiếng cười** (`3.2.3`) | `src/components/SceneCh3DailyLife.tsx` | Dissolve + 4 nhịp nối tiếp (dẫn `36.m4a` → bóng thoại trái → đáp `37.m4a` → kết `38.m4a`). |
+| `5` | **Chiếc lược & Tiếng cười** (`3.2.3`) | `src/components/SceneCh3DailyLife.tsx` | Dissolve + 4 nhịp nối tiếp (chờ `3s` mới đọc dẫn `36.m4a` → hiện bóng thoại trái → đáp `37.m4a` → kết `38.m4a`). |
 | `6` | **Thư liệt sĩ Võ Thị Tần** (`3.3`) | `src/components/SceneCh3DailyLife.tsx` | Dissolve + ảnh hiện vật Bảo tàng Ngã ba Đồng Lộc (ghi nhãn *Tư liệu lịch sử xác thực*). |
-| `7` | **Viết thư trong hầm** (`3.4.1`) | `src/components/SceneCh3Letters.tsx` | Tranh màu nước `ch3-3-4-1-bunker-writing.jpg` + dissolve + VO `39.m4a` + nút vàng **Đọc thư**. |
-| `8` | **Những chuyện kể trong thư** (`3.4.2`) | `src/components/SceneCh3Letters.tsx` | Tranh gốc Figma `ch3-scene-3-4-2-bg.png` + dissolve + VO `40.m4a` + nút vàng **Đọc thư** mở `<dialog>` đọc 2 lá thư An (`41.m4a`) & Minh kèm nút chuyển **Chữ in dễ đọc**. |
+| `7` | **Viết thư trong hầm** (`3.4.1`) | `src/components/SceneCh3Letters.tsx` | Tranh màu nước `ch3-3-4-1-bunker-writing.jpg` + dissolve + VO `39.m4a`; hiện hết chữ mới hiện nút **Đọc thư** mở thẳng thư An (không tab). |
+| `8` | **Những chuyện kể trong thư** (`3.4.2`) | `src/components/SceneCh3Letters.tsx` | Tranh gốc Figma `ch3-scene-3-4-2-bg.png` + dissolve + VO `40.m4a`; hiện hết chữ mới hiện nút **Đọc thư** mở thẳng thư Minh (`41.m4a` / nút **Chữ in dễ đọc**, không tab). |
 | `9` | **Lời hẹn hòa bình** (`3.5.1`) | `src/components/SceneCh3Longing.tsx` | Tranh màu nước `ch3-3-5-1-letter-hoamua.jpg` + dissolve + câu đáp đồng bộ phần cuối `42.m4a`. |
 | `10` | **Ép cánh hoa mua** (`3.5.2`) | `src/components/SceneCh3Longing.tsx` | Dissolve + VO `42.m4a` (`0.4–12.1s`). |
 | `11` | **Những tuần mưa lũ** (`3.6.1`) | `src/components/SceneCh3Longing.tsx` | Dissolve + 2 đoạn nối tiếp đồng bộ `42.m4a` + `43.m4a`. |
@@ -158,7 +158,7 @@
 ### Đã hoàn tất trong phiên làm việc này
 1. **Dựng toàn bộ Chương 3 (`0..12`)** nối liền trước Chương 4 theo trang **Nháp** trên Figma (`387:57` → `413:129`), thanh điều hướng chuyển chương phía trên tự ẩn khi không di chuột, hiệu ứng đèn pin + 4 lá thư bay parallax (Wix Hồi 4), 4 ảnh tư liệu TNXP `3.1.2` xuất hiện lần lượt từng bức, *Scale in* lán nghỉ, nút vàng **Đọc thư**, và *dissolve* cho các frame còn lại.
 2. **Thống nhất phong cách tranh màu nước tối giản:** Tạo lại toàn bộ **4 bức tranh Chương 3** (`3.2.2`, `3.4.1`, `3.5.1`, `3.6.2`), **nền giấy vàng kem `.parchment-ch3`** (`ch3-parchment-bg.jpg?v=1`) cho các cảnh Chương 3 (`3.1.1`, `3.1.2`, `3.2.1`, `3.2.3`, `3.3`, `3.5.2`, `3.6.1`), và **4 bức tranh kể chuyện chính của Chương 4** (`4.2.2`, `S08.5`, `S10`, `S11` kèm `?v=watercolor2`) theo cùng phong cách màu nước loang nhẹ, ít chi tiết của hai bức mẫu. *(Riêng ảnh nền `4.2.1` `scene-4-2-bunker.png` hiện giữ bản gốc Figma do model tạo ảnh gặp lỗi quá tải máy chủ `HTTP 503` khi thử tạo lại.)*
-3. **Giọng đọc & Chữ hiện từng ký tự đồng bộ:** Tích hợp **15 file giọng đọc `.m4a`** trong `public/assets/audio/` kèm engine `TimedTypewriterText` + `useSyncedTimeline` cho cả Chương 3 và Chương 4.
+3. **Giọng đọc & Chữ hiện từng ký tự đồng bộ:** Tích hợp **15 file giọng đọc `.m4a`** trong `public/assets/audio/` kèm engine `TimedTypewriterText` + `useSyncedTimeline` (chờ `3s` sau khi chuyển frame mới bắt đầu phát VO & chạy chữ; không trễ ở popup *Đọc thư* hay nhịp nối tiếp trong cùng frame).
 
 ### Việc còn lại (nếu triển khai tiếp toàn bộ dự án)
 1. **Dựng giao diện Chương 1, Chương 2 (`S01–S07`) và phần Kết (`S12`):**
