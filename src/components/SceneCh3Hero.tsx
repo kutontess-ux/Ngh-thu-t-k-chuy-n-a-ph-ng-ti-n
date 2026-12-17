@@ -9,8 +9,11 @@ interface SceneCh3HeroProps {
 
 export function SceneCh3Hero({ scrollRef, isActive }: SceneCh3HeroProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
-  const progress = useElementScrollProgress(trackRef, scrollRef);
+  const progress = useElementScrollProgress(trackRef, scrollRef, isActive);
   const [beamFocus, setBeamFocus] = useState({ x: 64, y: 46 });
+
+  const rawTitleP = Math.min(1, Math.max(0, (progress - 0.12) / 0.56));
+  const titleProgress = 1 - (1 - rawTitleP) ** 3;
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -37,6 +40,7 @@ export function SceneCh3Hero({ scrollRef, isActive }: SceneCh3HeroProps) {
             style={
               {
                 '--p': progress,
+                '--title-p': titleProgress,
                 '--beam-x': `${beamFocus.x}%`,
                 '--beam-y': `${beamFocus.y}%`,
               } as React.CSSProperties
@@ -105,7 +109,7 @@ export function SceneCh3Hero({ scrollRef, isActive }: SceneCh3HeroProps) {
               className={`ch3-scroll-cue ${progress > 0.14 ? 'is-hidden' : ''}`}
               aria-hidden="true"
             >
-              Cuộn để thả bay những trang thư
+              Cuộn để mở những lá thư
             </p>
           </div>
         </section>

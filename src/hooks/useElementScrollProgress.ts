@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 export function useElementScrollProgress(
   targetRef: React.RefObject<HTMLElement | null>,
   scrollRootRef: React.RefObject<HTMLElement | null>,
+  refreshKey?: unknown,
 ): number {
   const [progress, setProgress] = useState(0);
 
@@ -57,7 +58,7 @@ export function useElementScrollProgress(
       root.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [targetRef, scrollRootRef]);
+  }, [targetRef, scrollRootRef, refreshKey]);
 
   return progress;
 }

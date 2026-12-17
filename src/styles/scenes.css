@@ -1111,16 +1111,9 @@
   width: min(49%, 700px);
   z-index: 4;
   pointer-events: none;
-  opacity: 0;
-  transform: translate3d(0, 14px, 0);
-  transition:
-    opacity 1.2s ease 0.25s,
-    transform 1.2s var(--ease-out-smooth) 0.25s;
-}
-
-.ch3-hero-sticky.is-beam-lit .ch3-hero-title-wrap {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
+  opacity: var(--title-p, 0);
+  transform: translate3d(0, calc((1 - var(--title-p, 0)) * 88px), 0);
+  will-change: transform, opacity;
 }
 
 .ch3-hero-eyebrow {
@@ -1144,12 +1137,20 @@
   text-shadow: 0 2px 18px rgba(255, 240, 198, 0.55);
 }
 
-/* 4 Flying letter sprites scattering diagonally upward like Wix Hồi 4 */
+/* 4 Flying letter sprites: clustered in the center at p=0, scattering outward on scroll */
 .ch3-flying-letter {
   position: absolute;
+  left: 50%;
+  top: 50%;
   z-index: 3;
   pointer-events: none;
   will-change: transform;
+  transform: translate3d(
+      calc(-50% + var(--start-x, 0px) + var(--p, 0) * var(--spread-x, 0vw)),
+      calc(-50% + var(--start-y, 0px) + var(--p, 0) * var(--spread-y, 0vh)),
+      0
+    )
+    rotate(calc(var(--p, 0) * var(--spread-rot, 0deg)));
 }
 
 .ch3-flying-swing {
@@ -1191,18 +1192,15 @@
   pointer-events: none;
 }
 
-/* 1: Top-left scrap (163:51) — drifts up-and-left */
+/* 1: Top-left scrap (163:51) — starts center-left, disperses top-left */
 .ch3-flying-letter--1 {
-  left: 14.5%;
-  top: -8.5%;
-  width: 26%;
-  height: 52%;
-  transform: translate3d(
-      calc(var(--p, 0) * -130px),
-      calc(var(--p, 0) * -190px),
-      0
-    )
-    rotate(calc(var(--p, 0) * -12deg));
+  width: 24%;
+  height: 46%;
+  --start-x: -54px;
+  --start-y: -44px;
+  --spread-x: -36vw;
+  --spread-y: -36vh;
+  --spread-rot: -20deg;
 }
 
 .ch3-flying-inner--1 {
@@ -1221,18 +1219,15 @@
   top: -0.22%;
 }
 
-/* 2: Mid-left scrap (163:53) — drifts farther left & up */
+/* 2: Mid-left scrap (163:53) — starts center-lower-left, disperses outward-left */
 .ch3-flying-letter--2 {
-  left: 4.5%;
-  top: 30%;
-  width: 18.5%;
-  height: 31%;
-  transform: translate3d(
-      calc(var(--p, 0) * -175px),
-      calc(var(--p, 0) * -125px),
-      0
-    )
-    rotate(calc(var(--p, 0) * -10deg));
+  width: 17.5%;
+  height: 29%;
+  --start-x: -52px;
+  --start-y: 42px;
+  --spread-x: -40vw;
+  --spread-y: 12vh;
+  --spread-rot: -16deg;
 }
 
 .ch3-flying-inner--2 {
@@ -1251,18 +1246,15 @@
   top: -126.32%;
 }
 
-/* 3: Top-right scrap (380:39) — drifts up-and-right */
+/* 3: Top-right scrap (380:39) — starts center-upper-right, disperses top-right */
 .ch3-flying-letter--3 {
-  left: 75.5%;
-  top: -3.5%;
-  width: 19.5%;
-  height: 38%;
-  transform: translate3d(
-      calc(var(--p, 0) * 145px),
-      calc(var(--p, 0) * -205px),
-      0
-    )
-    rotate(calc(var(--p, 0) * 14deg));
+  width: 18.5%;
+  height: 35%;
+  --start-x: 54px;
+  --start-y: -40px;
+  --spread-x: 38vw;
+  --spread-y: -36vh;
+  --spread-rot: 22deg;
 }
 
 .ch3-flying-inner--3 {
@@ -1281,18 +1273,15 @@
   top: -83.77%;
 }
 
-/* 4: Bottom-right scrap (163:54) — drifts right & up */
+/* 4: Bottom-right scrap (163:54) — starts center-lower-right, disperses bottom-right */
 .ch3-flying-letter--4 {
-  left: 72.5%;
-  top: 50.5%;
-  width: 29.5%;
-  height: 54%;
-  transform: translate3d(
-      calc(var(--p, 0) * 165px),
-      calc(var(--p, 0) * -145px),
-      0
-    )
-    rotate(calc(var(--p, 0) * 11deg));
+  width: 27%;
+  height: 48%;
+  --start-x: 48px;
+  --start-y: 44px;
+  --spread-x: 38vw;
+  --spread-y: 30vh;
+  --spread-rot: 18deg;
 }
 
 .ch3-flying-inner--4 {
@@ -1352,28 +1341,36 @@
     );
   }
   .ch3-flying-letter--1 {
-    left: 2%;
-    top: 2%;
-    width: 33%;
-    height: 28%;
+    width: 34%;
+    height: 26%;
+    --start-x: -26px;
+    --start-y: -26px;
+    --spread-x: -34vw;
+    --spread-y: -36vh;
   }
   .ch3-flying-letter--2 {
-    left: 1%;
-    top: 63%;
-    width: 26%;
-    height: 21%;
+    width: 28%;
+    height: 20%;
+    --start-x: -26px;
+    --start-y: 26px;
+    --spread-x: -36vw;
+    --spread-y: 34vh;
   }
   .ch3-flying-letter--3 {
-    left: 65%;
-    top: 4%;
-    width: 29%;
-    height: 24%;
+    width: 30%;
+    height: 23%;
+    --start-x: 26px;
+    --start-y: -24px;
+    --spread-x: 34vw;
+    --spread-y: -34vh;
   }
   .ch3-flying-letter--4 {
-    left: 60%;
-    top: 64%;
-    width: 35%;
-    height: 28%;
+    width: 36%;
+    height: 26%;
+    --start-x: 24px;
+    --start-y: 28px;
+    --spread-x: 34vw;
+    --spread-y: 35vh;
   }
 }
 
@@ -2226,7 +2223,14 @@
     opacity: 1;
     transition: none;
   }
-  .ch3-flying-letter,
+  .ch3-flying-letter {
+    transform: translate3d(
+      calc(-50% + var(--start-x, 0px) + var(--spread-x, 0vw)),
+      calc(-50% + var(--start-y, 0px) + var(--spread-y, 0vh)),
+      0
+    );
+    will-change: auto;
+  }
   .ch3-doc-card,
   .ch3-doc-card-img-wrap img,
   .ch3-doc-card-caption {

@@ -46,7 +46,7 @@
 
 | Index | Phân cảnh | Nguồn / File | Cơ chế, Minh họa & Giọng đọc |
 | :---: | :--- | :--- | :--- |
-| `0` | **Mở đầu Chương 3** (`387:57`) | `src/components/SceneCh3Hero.tsx` | Đèn pin rọi tiêu đề + 4 mảnh thư bay đung đưa (`±11deg`) tách chéo parallax khi cuộn (Wix Hồi 4). |
+| `0` | **Mở đầu Chương 3** (`387:57`) | `src/components/SceneCh3Hero.tsx` | 4 mảnh thư chụm giữa màn hình ở đầu cảnh rồi bung dạt ra bốn phía khi cuộn, đồng thời tiêu đề *"Chương 3 / Những lá thư dưới ánh đèn pin"* trồi từ dưới lên trong luồng sáng đèn pin. |
 | `1` | **Bưu điện hốc đá** (`3.1.1`) | `src/components/SceneCh3DailyLife.tsx` | Dissolve + VO `ch3-3-1-1.m4a` (`35.m4a`), bỏ đoạn lặp. |
 | `2` | **Tư liệu TNXP** (`3.1.2`) | `src/components/SceneCh3DailyLife.tsx` | Cuộn parallax 4 ảnh VnExpress 2018 xuất hiện **lần lượt từng bức một** (`1/4 → 4/4`). |
 | `3` | **Cuộc sống trong lán** (`3.2.1`) | `src/components/SceneCh3DailyLife.tsx` | Dissolve + VO `ch3-3-2-1-and-3-2-3-lead.m4a` (`36.m4a`). |
