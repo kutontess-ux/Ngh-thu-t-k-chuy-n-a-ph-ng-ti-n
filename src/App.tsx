@@ -32,6 +32,7 @@ import {
   SceneCh2NightRoadDocs,
 } from './components/SceneCh2ParallaxDocs';
 import {
+  SceneCh3ArtifactsCarousel,
   SceneCh3BarracksScaleIn,
   SceneCh3CombTease,
   SceneCh3DocParallax,
@@ -72,14 +73,14 @@ import { AudioSettingsProvider } from './context/AudioSettingsContext';
 import { useBackgroundMusic } from './hooks/useBackgroundMusic';
 import { SCENE_INDEX_OFFSET, useCinemaNavigation } from './hooks/useCinemaNavigation';
 
-// Map story states (-4..43) to stacked DOM layers (1.3/1.4 share -2, Ch4 meal 27..29 share 27)
-// Ch1 -4..-1 -> layers -4..-2, Ch2 0..12 -> layers 0..12, Ch3 13..25 -> layers 13..25,
-// Ch4 26..39 -> layers 26..37, Ch5 40..43 -> layers 38..41
+// Map story states (-4..44) to stacked DOM layers (1.3/1.4 share -2, Ch4 meal 28..30 share 28)
+// Ch1 -4..-1 -> layers -4..-2, Ch2 0..12 -> layers 0..12, Ch3 13..26 -> layers 13..26,
+// Ch4 27..40 -> layers 27..38, Ch5 41..44 -> layers 39..42
 function getLayerForScene(sceneIndex: number): number {
   if (sceneIndex === -1) return -2; // 1.3 & 1.4 share notebook stage
-  if (sceneIndex <= 26) return sceneIndex; // -4..-2 Ch1, 0..12 Ch2, 13..25 Ch3, 26 Ch4 opening
-  if (sceneIndex <= 29) return 27; // 27, 28, 29 share Ch4 meal stage
-  return sceneIndex - 2; // 30->28 .. 43->41
+  if (sceneIndex <= 27) return sceneIndex; // -4..-2 Ch1, 0..12 Ch2, 13..26 Ch3, 27 Ch4 opening
+  if (sceneIndex <= 30) return 28; // 28, 29, 30 share Ch4 meal stage
+  return sceneIndex - 2; // 31->29 .. 44->42
 }
 
 function CinemaExperience() {
@@ -99,6 +100,7 @@ function CinemaExperience() {
   const ch2ClosingScrollRef = useRef<HTMLDivElement | null>(null);
   const ch3HeroScrollRef = useRef<HTMLDivElement | null>(null);
   const ch3DocScrollRef = useRef<HTMLDivElement | null>(null);
+  const ch3ArtifactsScrollRef = useRef<HTMLDivElement | null>(null);
   const openingScrollRef = useRef<HTMLDivElement | null>(null);
   const memorialScrollRef = useRef<HTMLDivElement | null>(null);
   const ch5OpeningScrollRef = useRef<HTMLDivElement | null>(null);
@@ -127,9 +129,10 @@ function CinemaExperience() {
       [12 + SCENE_INDEX_OFFSET]: ch2ClosingScrollRef,
       [13 + SCENE_INDEX_OFFSET]: ch3HeroScrollRef,
       [15 + SCENE_INDEX_OFFSET]: ch3DocScrollRef,
-      [26 + SCENE_INDEX_OFFSET]: openingScrollRef,
-      [39 + SCENE_INDEX_OFFSET]: memorialScrollRef,
-      [40 + SCENE_INDEX_OFFSET]: ch5OpeningScrollRef,
+      [17 + SCENE_INDEX_OFFSET]: ch3ArtifactsScrollRef,
+      [27 + SCENE_INDEX_OFFSET]: openingScrollRef,
+      [40 + SCENE_INDEX_OFFSET]: memorialScrollRef,
+      [41 + SCENE_INDEX_OFFSET]: ch5OpeningScrollRef,
     }),
     [],
   );
@@ -156,8 +159,8 @@ function CinemaExperience() {
   useEffect(() => {
     const isCh1ToCh2 = activeIndex === 0 && prevIndex === -1 && lastDirection === 'forward';
     const isCh2ToCh3 = activeIndex === 13 && prevIndex === 12 && lastDirection === 'forward';
-    const isCh3ToCh4 = activeIndex === 26 && prevIndex === 25 && lastDirection === 'forward';
-    const isCh4ToCh5 = activeIndex === 40 && prevIndex === 39 && lastDirection === 'forward';
+    const isCh3ToCh4 = activeIndex === 27 && prevIndex === 26 && lastDirection === 'forward';
+    const isCh4ToCh5 = activeIndex === 41 && prevIndex === 40 && lastDirection === 'forward';
 
     if (!isCh2ToCh3 && !isCh3ToCh4 && !isCh1ToCh2 && !isCh4ToCh5) {
       setHeldLayer(null);
@@ -172,7 +175,7 @@ function CinemaExperience() {
     }
 
     setDipBlackActive(true);
-    setHeldLayer(isCh2ToCh3 ? 12 : isCh3ToCh4 ? 25 : isCh1ToCh2 ? -2 : 37);
+    setHeldLayer(isCh2ToCh3 ? 12 : isCh3ToCh4 ? 26 : isCh1ToCh2 ? -2 : 38);
 
     const swapTimer = window.setTimeout(() => {
       setHeldLayer(null);
@@ -207,26 +210,26 @@ function CinemaExperience() {
   }, []);
 
   const advanceFromNotebook = useCallback(() => {
-    goTo(32);
+    goTo(33);
   }, [goTo]);
 
   const advanceToBombing = useCallback(() => {
-    goTo(34);
-  }, [goTo]);
-
-  const advanceToSmoke = useCallback(() => {
     goTo(35);
   }, [goTo]);
 
-  const advanceToBlack = useCallback(() => {
+  const advanceToSmoke = useCallback(() => {
     goTo(36);
   }, [goTo]);
 
-  const advanceToMinhReturns = useCallback(() => {
+  const advanceToBlack = useCallback(() => {
     goTo(37);
   }, [goTo]);
 
-  const mealBeat: DialogueBeat = activeIndex <= 27 ? 1 : activeIndex === 28 ? 2 : 3;
+  const advanceToMinhReturns = useCallback(() => {
+    goTo(38);
+  }, [goTo]);
+
+  const mealBeat: DialogueBeat = activeIndex <= 28 ? 1 : activeIndex === 29 ? 2 : 3;
 
   return (
     <>
@@ -444,141 +447,153 @@ function CinemaExperience() {
           <SceneCh3Narrative2 isActive={activeIndex === 16} />
         </div>
 
-        {/* Layer 17 (Index 17): 3.2.2 Barracks Illustration (Scale In) */}
+        {/* Layer 17 (Index 17): 3.2.2 Horizontal Artifacts Carousel */}
         <div
           className={layerClass(17)}
-          style={{ '--scene-dur': '1.2s', '--scene-ease': 'ease-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '1.15s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 17}
         >
-          <SceneCh3BarracksScaleIn isActive={activeIndex === 17} />
+          <SceneCh3ArtifactsCarousel
+            scrollRef={ch3ArtifactsScrollRef}
+            isActive={activeIndex === 17}
+          />
         </div>
 
-        {/* Layer 18 (Index 18): 3.2.3 Comb Tease Dialogue (Dissolve) */}
+        {/* Layer 18 (Index 18): 3.2.2 -> 3.2.3 Barracks Illustration (Scale In) */}
         <div
           className={layerClass(18)}
-          style={{ '--scene-dur': '1.25s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '1.2s', '--scene-ease': 'ease-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 18}
         >
-          <SceneCh3CombTease isActive={activeIndex === 18} />
+          <SceneCh3BarracksScaleIn isActive={activeIndex === 18} />
         </div>
 
-        {/* Layer 19 (Index 19): 3.3 Historical Letter of Võ Thị Tần (Dissolve) */}
+        {/* Layer 19 (Index 19): 3.2.3 Comb Tease Dialogue (Dissolve) */}
         <div
           className={layerClass(19)}
           style={{ '--scene-dur': '1.25s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 19}
         >
-          <SceneCh3HistoricalLetter isActive={activeIndex === 19} />
+          <SceneCh3CombTease isActive={activeIndex === 19} />
         </div>
 
-        {/* Layer 20 (Index 20): 3.4.1 An Writing in Bunker + Đọc thư (Dissolve) */}
+        {/* Layer 20 (Index 20): 3.3 Historical Letter of Võ Thị Tần (Dissolve) */}
         <div
           className={layerClass(20)}
-          style={{ '--scene-dur': '1.3s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '1.25s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 20}
         >
-          <SceneCh3BunkerWrite
-            isActive={activeIndex === 20}
-            isPaused={ch3LettersState.isOpen}
-            onOpenLetters={openCh3Letters}
-          />
+          <SceneCh3HistoricalLetter isActive={activeIndex === 20} />
         </div>
 
-        {/* Layer 21 (Index 21): 3.4.2 Writing Detail + Đọc thư (Dissolve) */}
+        {/* Layer 21 (Index 21): 3.4.1 An Writing in Bunker + Đọc thư (Dissolve) */}
         <div
           className={layerClass(21)}
           style={{ '--scene-dur': '1.3s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 21}
         >
-          <SceneCh3WritingDetail
+          <SceneCh3BunkerWrite
             isActive={activeIndex === 21}
             isPaused={ch3LettersState.isOpen}
             onOpenLetters={openCh3Letters}
           />
         </div>
 
-        {/* Layer 22 (Index 22): 3.5.1 Promise Quote + Letter & Hoa Mua (Dissolve) */}
+        {/* Layer 22 (Index 22): 3.4.2 Writing Detail + Đọc thư (Dissolve) */}
         <div
           className={layerClass(22)}
           style={{ '--scene-dur': '1.3s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 22}
         >
-          <SceneCh3Promise isActive={activeIndex === 22} />
+          <SceneCh3WritingDetail
+            isActive={activeIndex === 22}
+            isPaused={ch3LettersState.isOpen}
+            onOpenLetters={openCh3Letters}
+          />
         </div>
 
-        {/* Layer 23 (Index 23): 3.5.2 Pressed Hoa Mua Narrative (Dissolve) */}
+        {/* Layer 23 (Index 23): 3.5.1 Promise Quote + Letter & Hoa Mua (Dissolve) */}
         <div
           className={layerClass(23)}
-          style={{ '--scene-dur': '1.25s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '1.3s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 23}
         >
-          <SceneCh3PressedFlower isActive={activeIndex === 23} />
+          <SceneCh3Promise isActive={activeIndex === 23} />
         </div>
 
-        {/* Layer 24 (Index 24): 3.6.1 Rainy Wait Narrative (Dissolve) */}
+        {/* Layer 24 (Index 24): 3.5.2 Pressed Hoa Mua Narrative (Dissolve) */}
         <div
           className={layerClass(24)}
           style={{ '--scene-dur': '1.25s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 24}
         >
-          <SceneCh3RainWait isActive={activeIndex === 24} />
+          <SceneCh3PressedFlower isActive={activeIndex === 24} />
         </div>
 
-        {/* Layer 25 (Index 25): 3.6.2 Empty Rock Postbox in Rain (Dissolve) */}
+        {/* Layer 25 (Index 25): 3.6.1 Rainy Wait Narrative (Dissolve) */}
         <div
           className={layerClass(25)}
-          style={{ '--scene-dur': '1.4s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '1.25s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 25}
         >
-          <SceneCh3EmptyPostbox isActive={activeIndex === 25} />
+          <SceneCh3RainWait isActive={activeIndex === 25} />
         </div>
 
-        {/* ==================== CHƯƠNG 4 (Indices 26..39) ==================== */}
-
-        {/* Layer 26 (Index 26): 4.0 Ngày 30/10/1968 — scrollable */}
+        {/* Layer 26 (Index 26): 3.6.2 Empty Rock Postbox in Rain (Dissolve) */}
         <div
           className={layerClass(26)}
+          style={{ '--scene-dur': '1.4s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          aria-hidden={visualLayer !== 26}
+        >
+          <SceneCh3EmptyPostbox isActive={activeIndex === 26} />
+        </div>
+
+        {/* ==================== CHƯƠNG 4 (Indices 27..40) ==================== */}
+
+        {/* Layer 27 (Index 27): 4.0 Ngày 30/10/1968 — scrollable */}
+        <div
+          className={layerClass(27)}
           style={
             {
               '--scene-dur': dipBlackActive ? '0s' : '1.3s',
               '--scene-ease': 'ease-in-out',
             } as React.CSSProperties
           }
-          aria-hidden={visualLayer !== 26}
+          aria-hidden={visualLayer !== 27}
         >
           <SceneOpening
             scrollRef={openingScrollRef}
-            isActive={activeIndex === 26}
+            isActive={activeIndex === 27}
             isPaused={heldLayer !== null}
           />
         </div>
 
-        {/* Layer 27 (Indices 27, 28, 29): 4.1.1 Bữa cơm — fixed stage with 3 in-place dialogue beats */}
+        {/* Layer 28 (Indices 28, 29, 30): 4.1.1 Bữa cơm — fixed stage with 3 in-place dialogue beats */}
         <div
-          className={layerClass(27)}
+          className={layerClass(28)}
           style={{ '--scene-dur': '1.1s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
-          aria-hidden={visualLayer !== 27}
+          aria-hidden={visualLayer !== 28}
         >
           <SceneMealDialogue
             beat={mealBeat}
-            isActive={activeIndex >= 27 && activeIndex <= 29}
+            isActive={activeIndex >= 28 && activeIndex <= 30}
           />
         </div>
 
-        {/* Layer 28 (Index 30): 4.2.1 Bunker text */}
-        <div
-          className={layerClass(28)}
-          style={{ '--scene-dur': '1.15s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
-          aria-hidden={visualLayer !== 28}
-        >
-          <SceneBunkerText isActive={activeIndex === 30} />
-        </div>
-
-        {/* Layer 29 (Index 31): 4.2.1 Bunker notebook + Flashlight + Thư tay modal */}
+        {/* Layer 29 (Index 31): 4.2.1 Bunker text */}
         <div
           className={layerClass(29)}
-          style={{ '--scene-dur': '1.25s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '1.15s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 29}
+        >
+          <SceneBunkerText isActive={activeIndex === 31} />
+        </div>
+
+        {/* Layer 30 (Index 32): 4.2.1 Bunker notebook + Flashlight + Thư tay modal */}
+        <div
+          className={layerClass(30)}
+          style={{ '--scene-dur': '1.25s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          aria-hidden={visualLayer !== 30}
         >
           <SceneBunkerNotebook
             onAdvanceScene={advanceFromNotebook}
@@ -586,106 +601,106 @@ function CinemaExperience() {
           />
         </div>
 
-        {/* Layer 30 (Index 32): 4.2.2 Rock postbox illustrated scene */}
-        <div
-          className={layerClass(30)}
-          style={{ '--scene-dur': '2.2s', '--scene-ease': 'ease-out' } as React.CSSProperties}
-          aria-hidden={visualLayer !== 30}
-        >
-          <SceneRockPostbox isActive={activeIndex === 32} />
-        </div>
-
-        {/* Layer 31 (Index 33): 4.3.1 -> 4.3.2 Ngày 31/10/1968 */}
+        {/* Layer 31 (Index 33): 4.2.2 Rock postbox illustrated scene */}
         <div
           className={layerClass(31)}
-          style={{ '--scene-dur': '1.4s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '2.2s', '--scene-ease': 'ease-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 31}
         >
-          <SceneOct31Date isActive={activeIndex === 33} onComplete={advanceToBombing} />
+          <SceneRockPostbox isActive={activeIndex === 33} />
         </div>
 
-        {/* Layer 32 (Index 34): 4.3.3 Bombing video / scene */}
+        {/* Layer 32 (Index 34): 4.3.1 -> 4.3.2 Ngày 31/10/1968 */}
         <div
           className={layerClass(32)}
-          style={{ '--scene-dur': '2s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '1.4s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 32}
         >
-          <SceneOct31Bombing isActive={activeIndex === 34} onComplete={advanceToSmoke} />
+          <SceneOct31Date isActive={activeIndex === 34} onComplete={advanceToBombing} />
         </div>
 
-        {/* Layer 33 (Index 35): S08.5 Smoke engulfing rock postbox */}
+        {/* Layer 33 (Index 35): 4.3.3 Bombing video / scene */}
         <div
           className={layerClass(33)}
-          style={{ '--scene-dur': '1.6s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '2s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 33}
         >
-          <SceneOct31Smoke isActive={activeIndex === 35} onComplete={advanceToBlack} />
+          <SceneOct31Bombing isActive={activeIndex === 35} onComplete={advanceToSmoke} />
         </div>
 
-        {/* Layer 34 (Index 36): 4.3.4 Black dissolve (5s ease-out + 3s silence) */}
+        {/* Layer 34 (Index 36): S08.5 Smoke engulfing rock postbox */}
         <div
           className={layerClass(34)}
-          style={{ '--scene-dur': '5s', '--scene-ease': 'ease-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '1.6s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 34}
         >
-          <SceneOct31Black isActive={activeIndex === 36} onComplete={advanceToMinhReturns} />
+          <SceneOct31Smoke isActive={activeIndex === 36} onComplete={advanceToBlack} />
         </div>
 
-        {/* Layer 35 (Index 37): S10 Minh returns to old hoa mua tree — 2.2s dissolve */}
+        {/* Layer 35 (Index 37): 4.3.4 Black dissolve (5s ease-out + 3s silence) */}
         <div
           className={layerClass(35)}
-          style={{ '--scene-dur': '2.2s', '--scene-ease': 'ease-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '5s', '--scene-ease': 'ease-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 35}
         >
-          <SceneMinhReturns isActive={activeIndex === 37} />
+          <SceneOct31Black isActive={activeIndex === 37} onComplete={advanceToMinhReturns} />
         </div>
 
-        {/* Layer 36 (Index 38): S11 Silver comb in red soil */}
+        {/* Layer 36 (Index 38): S10 Minh returns to old hoa mua tree — 2.2s dissolve */}
         <div
           className={layerClass(36)}
-          style={{ '--scene-dur': '1.6s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '2.2s', '--scene-ease': 'ease-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 36}
         >
-          <SceneCombInSoil isActive={activeIndex === 38} />
+          <SceneMinhReturns isActive={activeIndex === 38} />
         </div>
 
-        {/* Layer 37 (Index 39): 4.3.4 Memorial 13 martyrs & Bà Trần Thị Thông — scrollable */}
+        {/* Layer 37 (Index 39): S11 Silver comb in red soil */}
         <div
           className={layerClass(37)}
           style={{ '--scene-dur': '1.6s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 37}
         >
-          <SceneMemorial scrollRef={memorialScrollRef} isActive={activeIndex === 39} />
+          <SceneCombInSoil isActive={activeIndex === 39} />
         </div>
 
-        {/* ==================== CHƯƠNG 5 (Indices 40..43) ==================== */}
+        {/* Layer 38 (Index 40): 4.3.4 Memorial 13 martyrs & Bà Trần Thị Thông — scrollable */}
         <div
           className={layerClass(38)}
-          style={{ '--scene-dur': '1.5s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '1.6s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 38}
         >
-          <SceneCh5Opening scrollRef={ch5OpeningScrollRef} isActive={activeIndex === 40} />
+          <SceneMemorial scrollRef={memorialScrollRef} isActive={activeIndex === 40} />
         </div>
+
+        {/* ==================== CHƯƠNG 5 (Indices 41..44) ==================== */}
         <div
           className={layerClass(39)}
-          style={{ '--scene-dur': '1.2s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '1.5s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 39}
         >
-          <SceneCh5OldMinh isActive={activeIndex === 41} />
+          <SceneCh5Opening scrollRef={ch5OpeningScrollRef} isActive={activeIndex === 41} />
         </div>
         <div
           className={layerClass(40)}
-          style={{ '--scene-dur': '1.6s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '1.2s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 40}
         >
-          <SceneCh5Flower isActive={activeIndex === 42} />
+          <SceneCh5OldMinh isActive={activeIndex === 42} />
         </div>
         <div
           className={layerClass(41)}
-          style={{ '--scene-dur': '1.4s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          style={{ '--scene-dur': '1.6s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 41}
         >
-          <SceneCh5Tribute isActive={activeIndex === 43} />
+          <SceneCh5Flower isActive={activeIndex === 43} />
+        </div>
+        <div
+          className={layerClass(42)}
+          style={{ '--scene-dur': '1.4s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          aria-hidden={visualLayer !== 42}
+        >
+          <SceneCh5Tribute isActive={activeIndex === 44} />
         </div>
 
         <div

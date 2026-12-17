@@ -16,6 +16,7 @@ import {
   CH3_3_3_STEPS,
 } from '../data/voiceoverCues';
 import { useSyncedTimeline } from '../hooks/useSyncedTimeline';
+import { useElementScrollProgress } from '../hooks/useElementScrollProgress';
 import { assetUrl } from '../utils/assetUrl';
 import { TimedTypewriterText } from './TimedTypewriterText';
 
@@ -73,10 +74,11 @@ const ARCHIVAL_CARDS = [
     caption: 'Nữ thanh niên xung phong vót cọc tiêu làm vật dẫn đường cho xe chạy tại Truông Bồn (Nguồn: VnExpress 2018)',
   },
   {
-    id: 'vat-dung',
-    src: 'assets/images/ch3-doc-vat-dung.png',
-    alt: 'Ảnh hiện vật sinh hoạt trưng bày trong tủ kính tại nhà truyền thống Khu di tích Truông Bồn',
-    caption: 'Vật dụng sinh hoạt trưng bày trong tủ kính tại nhà truyền thống Khu di tích Truông Bồn (Nguồn: VnExpress 2018)',
+    id: 'mo-duong-551',
+    src: 'assets/images/ch3-doc-mo-duong-551.png',
+    alt: 'Nữ thanh niên xung phong Tiểu đội 2, Đại đội 551 mở đường mới tại Hà Tĩnh',
+    caption:
+      'Nữ thanh niên xung phong Tiểu đội 2, Đại đội 551 mở đường mới tại Hà Tĩnh (Nguồn: Văn Sắc / TTXVN, Vietnamplus 2013)',
   },
 ] as const;
 
@@ -230,7 +232,137 @@ export function SceneCh3Narrative2({ isActive }: SceneCh3Narrative2Props) {
   );
 }
 
-/* ==================== 3.2.2: Barracks Scale In ==================== */
+/* ==================== 3.2.2: Horizontal Artifacts Carousel (Figma 639:184) ==================== */
+const CH3_2_2_ARTIFACTS = [
+  {
+    id: 'songbook',
+    src: 'assets/images/ch3-3-2-2-songbook.png',
+    alt: 'Sổ hát, học bạ của chị Trần Thị Hường trưng bày tại Bảo tàng Ngã ba Đồng Lộc',
+    caption: 'Sổ hát, học bạ của chị Trần Thị Hường (Nguồn: Bảo tàng Ngã ba Đồng Lộc)',
+  },
+  {
+    id: 'uniform',
+    src: 'assets/images/ch3-3-2-2-uniform.png',
+    alt: 'Áo và mũ cối của nữ thanh niên xung phong trưng bày tại Bảo tàng Ngã ba Đồng Lộc',
+    caption: 'Áo và mũ cối của nữ TNXP (Nguồn: Bảo tàng Ngã ba Đồng Lộc)',
+  },
+  {
+    id: 'bicycle',
+    src: 'assets/images/ch3-3-2-2-bicycle.png',
+    alt: 'Xe thồ của thanh niên xung phong tại Khu di tích lịch sử Truông Bồn',
+    caption: 'Xe thồ của TNXP tại khu di tích Truông Bồn (Nguồn: VnExpress 2018)',
+  },
+  {
+    id: 'items',
+    src: 'assets/images/ch3-3-2-2-items.png',
+    alt: 'Vật dụng sinh hoạt trưng bày tại Khu di tích Truông Bồn',
+    caption: 'Vật dụng sinh hoạt trưng bày tại khu di tích Truông Bồn (Nguồn: VnExpress 2018)',
+  },
+] as const;
+
+interface SceneCh3ArtifactsCarouselProps {
+  scrollRef: React.RefObject<HTMLDivElement | null>;
+  isActive: boolean;
+}
+
+export function SceneCh3ArtifactsCarousel({ scrollRef, isActive }: SceneCh3ArtifactsCarouselProps) {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const progress = useElementScrollProgress(trackRef, scrollRef, isActive);
+  const total = CH3_2_2_ARTIFACTS.length;
+  const activeCardIdx = Math.min(total - 1, Math.max(0, Math.round(progress * (total - 1))));
+
+  const scrollToCard = (targetIdx: number) => {
+    const scroller = scrollRef.current;
+    const track = trackRef.current;
+    if (!scroller || !track) return;
+    const clamped = Math.max(0, Math.min(total - 1, targetIdx));
+    const maxScroll = Math.max(0, track.scrollHeight - scroller.clientHeight);
+    scroller.scrollTo({
+      top: total > 1 ? (clamped / (total - 1)) * maxScroll : 0,
+      behavior: 'smooth',
+    });
+  };
+
+  return (
+    <div ref={scrollRef} className="cinema-scroll-layer ch3-carousel-scroll-layer">
+      <div ref={trackRef} className="ch3-carousel-track">
+        <section
+          className={`ch3-carousel-sticky parchment-ch3 ${isActive ? 'is-scene-entered' : ''}`}
+          aria-labelledby="heading-ch3-3-2-2-carousel"
+        >
+          <header className="ch3-carousel-header">
+            <h2 id="heading-ch3-3-2-2-carousel" className="ch3-carousel-pill">
+              Tư liệu hiện vật thực tế về đời sống sinh hoạt của TNXP
+            </h2>
+          </header>
+
+          <div className="ch3-carousel-viewport">
+            <div
+              className="ch3-carousel-rail"
+              style={{ '--carousel-p': progress } as React.CSSProperties}
+            >
+              {CH3_2_2_ARTIFACTS.map((item, idx) => {
+                const isFocused = idx === activeCardIdx;
+                return (
+                  <figure
+                    key={item.id}
+                    className={`ch3-carousel-card ${isFocused ? 'is-focused' : ''}`}
+                    onClick={() => scrollToCard(idx)}
+                  >
+                    <div className="ch3-carousel-img-wrap">
+                      <img src={assetUrl(item.src)} alt={item.alt} loading="eager" />
+                    </div>
+                    <figcaption className="ch3-carousel-caption">{item.caption}</figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="ch3-carousel-controls">
+            <button
+              type="button"
+              className="ch3-carousel-arrow"
+              aria-label="Xem hiện vật trước"
+              disabled={activeCardIdx === 0}
+              onClick={() => scrollToCard(activeCardIdx - 1)}
+            >
+              ←
+            </button>
+            <div className="ch3-carousel-dots" role="tablist" aria-label="Chọn hiện vật TNXP">
+              {CH3_2_2_ARTIFACTS.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === activeCardIdx}
+                  aria-label={`Hiện vật ${idx + 1}: ${item.caption}`}
+                  className={`ch3-carousel-dot ${idx === activeCardIdx ? 'is-active' : ''}`}
+                  onClick={() => scrollToCard(idx)}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              className="ch3-carousel-arrow"
+              aria-label="Xem hiện vật tiếp theo"
+              disabled={activeCardIdx === total - 1}
+              onClick={() => scrollToCard(activeCardIdx + 1)}
+            >
+              →
+            </button>
+          </div>
+
+          <p className="ch3-scroll-cue ch3-carousel-cue" aria-hidden="true">
+            Cuộn hoặc bấm mũi tên để lướt từng hiện vật ({activeCardIdx + 1} / {total}) ↓
+          </p>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+/* ==================== 3.2.2 -> 3.2.3: Barracks Scale In ==================== */
 interface SceneCh3BarracksScaleInProps {
   isActive: boolean;
 }

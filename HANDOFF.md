@@ -59,9 +59,9 @@
 | `11` | **Hốc đá bên bụi mua** (`2.10 → 2.10.1`) | `src/components/SceneCh2CombAndPostbox.tsx` | Minh họa hốc đá & An – Minh đối diện + đủ 3 nhịp thoại nối tiếp (`CH2_2_10_POSTBOX_STEPS`). |
 | `12` | **Kết Chương 2** (`2.11`) | `src/components/SceneCh2CombAndPostbox.tsx` | Hốc đá (`ch2-rock-crevice.png`) phóng lớn sát góc dưới trái + thẻ lời kết giấy rách góc trên phải (đã bỏ huy hiệu `BƯU ĐIỆN RIÊNG`) → *Dip to Black* sang `13`. |
 
-- **Chương 3 — *Những lá thư dưới ánh đèn pin* (`13..25`):** Mở đầu đèn pin & 4 lá thư (`13`), Hốc đá (`14`), Tư liệu TNXP (`15`), Lán nghỉ (`16–17`), Chiếc lược & Tiếng cười (`18`), Thư Võ Thị Tần (`19`), Viết thư trong hầm (`20–21`), Lời hẹn & Hoa mua (`22–23`), Mưa lũ & Hốc đá trống (`24–25`) → *Dip to Black* sang `26`.
-- **Chương 4 — *Ngày 30/10 & 31/10/1968* (`26..39`):** Mở đầu 30/10 (`26`), Bữa cơm lán nghỉ 3 nhịp (`27–29`), Căn hầm & Thư tay (`30–31`), Hốc đá (`32`), Rạng sáng 31/10 (`33`), Trận bom B-52 (`34`, tắt nhạc nền), Khói bụi (`35`), Màn hình đen 3s im lặng (`36`), Minh trở lại (`37`), Chiếc lược bạc (`38`), Tưởng niệm 13 liệt sĩ (`39`) → *Dip to Black* sang `40`.
-- **Chương 5 — *Mùa hoa nở từ đất đỏ* (`40..44`):** Bìa Chương 5 (`40`), Truông Bồn hôm nay (`41`), Minh khép cuốn sổ (`42`), Sắc hoa mua (`43`), Lời tri ân (`44`) — `src/components/SceneCh5Epilogue.tsx`.
+- **Chương 3 — *Những lá thư dưới ánh đèn pin* (`13..26`):** Mở đầu đèn pin & 4 lá thư (`13`), Hốc đá (`14`), Tư liệu TNXP (`15`, cập nhật ảnh Đại đội 551 `ch3-doc-mo-duong-551.png`), Cuộc sống trong lán `3.2.1` (`16`), **Carousel hiện vật TNXP `3.2.2` (`17`, lướt ngang 4 thẻ `#c48e38` + nút mũi tên & chấm chuyển cảnh)**, Sinh hoạt lán nghỉ (`18`), Chiếc lược & Tiếng cười (`19`), Thư Võ Thị Tần (`20`), Viết thư trong hầm (`21–22`), Lời hẹn & Hoa mua (`23–24`), Mưa lũ & Hốc đá trống (`25–26`) → *Dip to Black* sang `27`.
+- **Chương 4 — *Ngày 30/10 & 31/10/1968* (`27..40`):** Mở đầu 30/10 (`27`), Bữa cơm lán nghỉ 3 nhịp (`28–30`), Căn hầm & Thư tay (`31–32`), Hốc đá (`33`), Rạng sáng 31/10 (`34`), Trận bom B-52 (`35`, tắt nhạc nền), Khói bụi (`36`), Màn hình đen 3s im lặng (`37`), Minh trở lại (`38`), Chiếc lược bạc (`39`), Tưởng niệm 13 liệt sĩ (`40`) → *Dip to Black* sang `41`.
+- **Chương 5 — *Mùa hoa nở từ đất đỏ* (`41..44`):** Mở đầu & Truông Bồn hôm nay (`41`), Minh khép cuốn sổ (`42`), Sắc hoa mua (`43`), Lời tri ân (`44`) — `src/components/SceneCh5Epilogue.tsx`.
 
 ---
 

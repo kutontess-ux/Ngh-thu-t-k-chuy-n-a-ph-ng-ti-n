@@ -92,7 +92,7 @@ Toàn bộ ảnh Chương 2 được lưu với tiền tố `ch2-*` trong `publi
   - Nếu thay ảnh nền khác: ghi đè file này và tăng `?v=1` lên `?v=2` trong [`src/main.tsx`](src/main.tsx).
 - **Giấy nền popup Đọc thư Chương 3:** `public/assets/images/ch3-letter-paper-bg.png` (`src/components/SceneCh3Letters.tsx`).
 - **Ảnh tư liệu lịch sử thật:**
-  - 4 ảnh tư liệu TNXP (`3.1.2`): `ch3-doc-vat-dung.png`, `ch3-doc-gat-lua.png`, `ch3-doc-coc-tieu.png`, `ch3-doc-hoc-van-hoa.png`.
+  - **Tư liệu TNXP (`3.1.2`) & Carousel hiện vật (`3.2.2`):** `ch3-doc-hoc-van-hoa.png`, `ch3-doc-gat-lua.png`, `ch3-doc-coc-tieu.png`, `ch3-doc-mo-duong-551.png`, `ch3-3-2-2-songbook.png`, `ch3-3-2-2-uniform.png`, `ch3-3-2-2-bicycle.png`, `ch3-3-2-2-items.png`.
   - Lá thư liệt sĩ Võ Thị Tần (`3.3`): `ch3-letter-vo-thi-tan.png`.
   - Tư liệu TNXP mở đầu Chương 4 (`4.0`): `scene-4-0-tnxp.png`.
   - Tưởng niệm (`4.4`): `memorial-13-martyrs.png`, `memorial-tran-thi-thong.png`.

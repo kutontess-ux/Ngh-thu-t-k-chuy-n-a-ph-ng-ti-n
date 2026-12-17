@@ -2762,10 +2762,10 @@
 }
 
 .ch2-clothesline-rail {
-  --card-w: clamp(250px, 28vw, 400px);
+  --card-w: clamp(250px, 27vw, 490px);
   display: flex;
   align-items: flex-start;
-  gap: clamp(2.2rem, 5vw, 4.5rem);
+  gap: clamp(2rem, 4.5vw, 5.5rem);
   width: max-content;
   padding-top: clamp(2.5rem, 6vh, 4rem);
   transform: translate3d(
@@ -3822,9 +3822,9 @@
 /* 2.2 & 2.9 Clothesline Editorial Lead */
 .ch2-clothesline-lead {
   margin: 0.25rem 0 0;
-  max-width: min(84vw, 620px);
+  max-width: min(88vw, 960px);
   font-family: var(--font-body);
-  font-size: clamp(1rem, 1.38vw, 1.24rem);
+  font-size: clamp(1rem, 1.35vw, 1.36rem);
   line-height: 1.48;
   color: #16100a;
   text-align: center;
@@ -4065,12 +4065,12 @@
 }
 
 .ch2-editorial-copy--wide {
-  max-width: min(86vw, 820px);
+  max-width: min(90vw, 1080px);
   text-align: center;
 }
 
 .ch2-editorial-copy--center {
-  max-width: min(84vw, 720px);
+  max-width: min(88vw, 960px);
   text-align: center;
 }
 
@@ -4360,11 +4360,11 @@
 .ch2-comb-hands-stage {
   position: relative;
   z-index: 3;
-  width: min(94vw, 1260px);
+  width: min(94vw, 1680px);
   flex: 1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+  gap: clamp(1.5rem, 5vw, 5.5rem);
   align-items: center;
 }
 
@@ -4377,13 +4377,14 @@
 }
 
 .ch2-comb-speech {
-  max-width: 440px;
+  width: fit-content;
+  max-width: min(42vw, 560px);
 }
 
 .ch2-comb-hand-img {
-  max-height: clamp(140px, 30vh, 280px);
+  max-height: clamp(160px, 34vh, 360px);
   width: auto;
-  max-width: 100%;
+  max-width: min(42vw, 520px);
   object-fit: contain;
   filter: drop-shadow(0 14px 24px rgba(24, 16, 8, 0.2));
 }
@@ -4420,27 +4421,34 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: clamp(1.8rem, 4vh, 3rem) clamp(2rem, 5vw, 4.5rem) clamp(2.4rem, 5vh, 3.4rem);
+  padding: clamp(1.8rem, 4vh, 3.2rem) clamp(1.75rem, 4vw, 4.5rem) clamp(2.8rem, 5.5vh, 4rem);
   background: #e5d2a4;
 }
 
 .ch2-postbox-bubbles-row {
   position: relative;
   z-index: 4;
-  width: min(94vw, 1260px);
+  width: min(94vw, 1680px);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 3vw, 2.5rem);
-  align-items: start;
+  gap: clamp(1.25rem, 4vw, 4rem);
+  align-items: end;
+  justify-items: center;
 }
 
 .ch2-postbox-slot-left,
 .ch2-postbox-slot-right {
+  width: fit-content;
+  max-width: min(42vw, 540px);
   opacity: 0;
   transform: translateY(8px);
   transition:
     opacity 0.5s ease,
     transform 0.5s var(--ease-out-smooth);
+}
+
+.ch2-postbox-slot-left {
+  justify-self: end;
 }
 
 .ch2-postbox-slot-left.is-shown,
@@ -4452,33 +4460,33 @@
 .ch2-postbox-visual-row {
   position: relative;
   z-index: 3;
-  width: min(94vw, 1260px);
+  width: min(94vw, 1680px);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: clamp(1.5rem, 4vw, 4rem);
   will-change: transform;
 }
 
 .ch2-postbox-crevice-img {
-  max-height: clamp(170px, 34vh, 300px);
+  max-height: clamp(190px, 38vh, 390px);
   width: auto;
-  max-width: 36%;
+  max-width: 34vw;
   object-fit: contain;
 }
 
 .ch2-postbox-an-flipped {
-  max-height: clamp(200px, 40vh, 360px);
+  max-height: clamp(220px, 44vh, 450px);
   width: auto;
-  max-width: 28%;
+  max-width: 28vw;
   object-fit: contain;
   transform: scaleX(-1);
 }
 
 .ch2-postbox-minh-flipped {
-  max-height: clamp(210px, 42vh, 380px);
+  max-height: clamp(230px, 46vh, 470px);
   width: auto;
-  max-width: 30%;
+  max-width: 30vw;
   object-fit: contain;
   transform: scaleX(-1);
 }
@@ -4523,8 +4531,8 @@
 }
 
 .ch2-closing-rock-img {
-  width: clamp(360px, 50vw, 760px);
-  max-height: 72svh;
+  width: clamp(360px, 52vw, 940px);
+  max-height: 76svh;
   height: auto;
   display: block;
   object-fit: contain;
@@ -4537,8 +4545,8 @@
   z-index: 4;
   align-self: flex-start;
   margin-left: auto;
-  margin-top: clamp(3.25rem, 11vh, 7.5rem);
-  width: min(46vw, 620px);
+  margin-top: clamp(3rem, 10vh, 7.5rem);
+  width: min(44vw, 720px);
   padding: clamp(2.2rem, 4.2vw, 3.4rem) clamp(2.8rem, 5vw, 4.2rem);
   border-radius: 0;
   overflow: visible;
@@ -4624,6 +4632,20 @@
   .ch2-comb-hands-stage,
   .ch2-postbox-bubbles-row {
     grid-template-columns: 1fr;
+  }
+  .ch2-comb-speech,
+  .ch2-postbox-slot-left,
+  .ch2-postbox-slot-right {
+    width: 100%;
+    max-width: 100%;
+    justify-self: stretch;
+  }
+  .ch2-postbox-crevice-img {
+    max-width: 38%;
+  }
+  .ch2-postbox-an-flipped,
+  .ch2-postbox-minh-flipped {
+    max-width: 28%;
   }
   .ch2-clothesline-rail {
     --card-w: clamp(230px, 72vw, 300px);
@@ -4721,6 +4743,185 @@
   }
   .fs-caption {
     font-size: 19px;
+  }
+}
+
+/* ==================== 3.2.2: Horizontal Artifacts Carousel (Figma 639:184) ==================== */
+.ch3-carousel-scroll-layer {
+  overflow-y: auto;
+  overflow-x: clip;
+}
+
+.ch3-carousel-track {
+  position: relative;
+  width: 100%;
+  height: 300svh;
+}
+
+.ch3-carousel-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2.6rem, 6vh, 4.2rem) 0 clamp(3rem, 6vh, 4.2rem);
+}
+
+.ch3-carousel-header {
+  display: flex;
+  justify-content: center;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+  z-index: 4;
+}
+
+.ch3-carousel-pill {
+  margin: 0;
+  padding: 0.45rem clamp(1.1rem, 2.4vw, 1.85rem);
+  border-radius: 999px;
+  background: #ffe299;
+  border: 1px solid #16100a;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(1rem, 1.55vw, 1.42rem);
+  line-height: 1.3;
+  color: #000000;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(24, 16, 8, 0.14);
+}
+
+.ch3-carousel-viewport {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.ch3-carousel-rail {
+  --carousel-card-w: clamp(260px, 26vw, 390px);
+  display: flex;
+  align-items: stretch;
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  width: max-content;
+  transform: translate3d(
+    calc(50vw - var(--carousel-card-w) / 2 - var(--carousel-p, 0) * (100% - var(--carousel-card-w))),
+    0,
+    0
+  );
+  will-change: transform;
+}
+
+.ch3-carousel-card {
+  margin: 0;
+  flex: 0 0 var(--carousel-card-w);
+  padding: clamp(0.85rem, 1.4vw, 1.2rem);
+  border-radius: 15px;
+  background: #c48e38;
+  box-shadow: 0 18px 38px rgba(18, 12, 6, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  cursor: pointer;
+  opacity: 0.76;
+  transform: scale(0.95);
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s var(--ease-out-smooth);
+}
+
+.ch3-carousel-card.is-focused {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.ch3-carousel-img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #23190f;
+}
+
+.ch3-carousel-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ch3-carousel-caption {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-style: italic;
+  font-size: clamp(0.76rem, 0.92vw, 0.85rem);
+  line-height: 1.38;
+  color: #140e08;
+  text-align: center;
+}
+
+.ch3-carousel-controls {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.ch3-carousel-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(22, 16, 10, 0.32);
+  background: rgba(255, 244, 214, 0.86);
+  color: #16100a;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.ch3-carousel-arrow:hover:not(:disabled) {
+  transform: scale(1.08);
+  background: #ffe299;
+}
+
+.ch3-carousel-arrow:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.ch3-carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ch3-carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(22, 16, 10, 0.45);
+  background: rgba(22, 16, 10, 0.16);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.ch3-carousel-dot.is-active {
+  background: #c48e38;
+  border-color: #16100a;
+  transform: scale(1.25);
+}
+
+@media (max-width: 768px) {
+  .ch3-carousel-rail {
+    --carousel-card-w: clamp(240px, 76vw, 320px);
   }
 }
 
