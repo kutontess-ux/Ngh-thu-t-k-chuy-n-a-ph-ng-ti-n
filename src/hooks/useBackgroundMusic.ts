@@ -69,6 +69,7 @@ export function useBackgroundMusic(activeIndex: number) {
       return;
     }
 
+    let cancelled = false;
     let audio = audioRef.current;
 
     const animateVolume = (el: HTMLAudioElement, toVol: number, pauseAtZero: boolean) => {
@@ -78,6 +79,7 @@ export function useBackgroundMusic(activeIndex: number) {
       const duration = Math.max(120, BGM_CONFIG.fadeMs);
 
       const step = (now: number) => {
+        if (cancelled) return;
         const t = Math.min(1, (now - start) / duration);
         el.volume = Math.min(1, Math.max(0, fromVol + (toVol - fromVol) * t));
         if (t < 1) {
@@ -93,7 +95,7 @@ export function useBackgroundMusic(activeIndex: number) {
       fadeRafRef.current = window.requestAnimationFrame(step);
     };
 
-    if (desiredTrack && loadedTrackRef.current !== desiredTrack) {
+    if (desiredTrack && (!audio || loadedTrackRef.current !== desiredTrack)) {
       if (audio) {
         audio.pause();
         audio.removeAttribute('src');
@@ -126,9 +128,11 @@ export function useBackgroundMusic(activeIndex: number) {
         void audio
           .play()
           .then(() => {
+            if (cancelled) return;
             animateVolume(audio, targetVolume, false);
           })
           .catch(() => {
+            if (cancelled) return;
             reportAutoplayBlocked();
           });
       } else {
@@ -139,6 +143,7 @@ export function useBackgroundMusic(activeIndex: number) {
     }
 
     return () => {
+      cancelled = true;
       if (fadeRafRef.current) {
         window.cancelAnimationFrame(fadeRafRef.current);
         fadeRafRef.current = 0;
@@ -156,6 +161,7 @@ export function useBackgroundMusic(activeIndex: number) {
         audio.load();
         audioRef.current = null;
       }
+      loadedTrackRef.current = null;
     };
   }, []);
 }
