@@ -1,322 +1,254 @@
+import { useRef } from 'react';
 import {
-  CH2_2_2A_CUES,
-  CH2_2_2A_STEPS,
   CH2_2_2B_CUES,
-  CH2_2_2B_STEPS,
   CH2_2_3_AN_BUBBLE_CUES,
   CH2_2_3_MINH_BUBBLE_CUES,
   CH2_2_3_NARRATE_CUES,
   CH2_2_4_AN_CUES,
   CH2_2_4_MINH_1_CUES,
   CH2_2_4_MINH_2_CUES,
-  CH2_2_5_1_STEPS,
-  CH2_2_5_2_STEPS,
-  CH2_2_5_3_STEPS,
+  CH2_2_5_COMIC_STEPS,
+  CH2_2_6_MEET_STEPS,
 } from '../data/voiceoverCues';
+import { useElementScrollProgress } from '../hooks/useElementScrollProgress';
 import { useSyncedTimeline } from '../hooks/useSyncedTimeline';
 import { assetUrl } from '../utils/assetUrl';
 import { TimedTypewriterText } from './TimedTypewriterText';
 
-/* ==================== Scene 6: 2.4 Night Road Repair (Dissolve) ==================== */
-interface SceneCh2NightRoadProps {
+/* ==================== Scene 6: 2.5 -> 2.5.4 5-Beat Smooth Scroll Comic ==================== */
+interface SceneCh2TruckComicProps {
+  scrollRef: React.RefObject<HTMLDivElement | null>;
   isActive: boolean;
 }
 
-export function SceneCh2NightRoad({ isActive }: SceneCh2NightRoadProps) {
-  const { stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH2_2_2A_STEPS, { isActive });
-
-  return (
-    <section
-      className={`cinema-illustrated-scene ch2-night-scene ${isActive ? 'is-scene-entered' : ''}`}
-      aria-labelledby="heading-ch2-2-4"
-      onClick={skipToEnd}
-    >
-      <h2 id="heading-ch2-2-4" className="sr-only">
-        Một đêm tháng Bảy sửa đường tại Truông Bồn
-      </h2>
-
-      <img
-        src={assetUrl('assets/images/ch2-night-road.png')}
-        alt="Tiểu đội thanh niên xung phong của An hối hả sửa đường trong đêm tháng Bảy"
-        className="cinema-artwork-bg cinema-ken-burns"
-      />
-
-      <div className="ch2-left-scrim" aria-hidden="true" />
-
-      <div className="ch2-left-narrative-wrap">
-        <TimedTypewriterText
-          cues={CH2_2_2A_CUES}
-          currentTimeSec={stepTimeSec}
-          isComplete={isDone}
-          className="ch2-overlay-narrative"
-        />
-      </div>
-    </section>
-  );
-}
-
-/* ==================== Scene 8: 2.5 Truck Slides In & Wheel Mud Zoom (Sticky 595:382) ==================== */
-interface SceneCh2TruckStuckProps {
-  isActive: boolean;
-}
-
-export function SceneCh2TruckStuck({ isActive }: SceneCh2TruckStuckProps) {
-  const { stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH2_2_2B_STEPS, { isActive });
-
-  const truckArrived = isDone || stepTimeSec >= 0.4;
-  const wheelZoomed = isDone || stepTimeSec >= 5.5;
-
-  return (
-    <section
-      className={`cinema-illustrated-scene ch2-truck-scene ${isActive ? 'is-scene-entered' : ''} ${
-        truckArrived ? 'is-truck-arrived' : ''
-      } ${wheelZoomed ? 'is-wheel-zoomed' : ''}`}
-      aria-labelledby="heading-ch2-2-5"
-      onClick={skipToEnd}
-    >
-      <h2 id="heading-ch2-2-5" className="sr-only">
-        Chiếc xe tải quân sự sa lầy trong đêm mưa
-      </h2>
-
-      <img
-        src={assetUrl('assets/images/ch2-truck-bg.png')}
-        alt="Chiếc xe tải quân sự phủ lá ngụy trang chạy trong đêm mưa"
-        className="cinema-artwork-bg ch2-truck-bg-art"
-      />
-
-      <div className="ch2-truck-slide-group" aria-hidden="true">
-        <img src={assetUrl('assets/images/ch2-truck-obj1.png')} alt="" className="ch2-truck-layer-1" />
-      </div>
-
-      <div className="ch2-wheel-zoom-inset" aria-hidden={!wheelZoomed}>
-        <img
-          src={assetUrl('assets/images/ch2-wheel-mud.png')}
-          alt="Bánh sau xe tải lún xuống vũng bùn"
-          className="ch2-wheel-mud-img"
-        />
-        <img
-          src={assetUrl('assets/images/ch2-wheel-zoom.png')}
-          alt=""
-          aria-hidden="true"
-          className="ch2-wheel-mud-overlay"
-        />
-      </div>
-
-      <div className="ch2-left-scrim" aria-hidden="true" />
-
-      <div className="ch2-left-narrative-wrap">
-        <TimedTypewriterText
-          cues={CH2_2_2B_CUES}
-          currentTimeSec={stepTimeSec}
-          isComplete={isDone}
-          className="ch2-overlay-narrative"
-        />
-      </div>
-    </section>
-  );
-}
-
-/* ==================== Scene 9: 2.5.1 Callout Bubbles ==================== */
-interface SceneCh2PushDialogueProps {
-  isActive: boolean;
-}
-
-export function SceneCh2PushDialogue({ isActive }: SceneCh2PushDialogueProps) {
-  const { stepIndex, stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH2_2_5_1_STEPS, {
+export function SceneCh2TruckComic({ scrollRef, isActive }: SceneCh2TruckComicProps) {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const progress = useElementScrollProgress(trackRef, scrollRef, isActive);
+  const { stepIndex, stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH2_2_5_COMIC_STEPS, {
     isActive,
   });
 
-  const minhShown = isDone || stepIndex >= 0;
-  const anShown = isDone || stepIndex >= 1;
+  const beat = Math.min(4, Math.floor(progress * 5));
 
   return (
-    <section
-      className={`ch2-push-dialogue-scene parchment-ch3 ${minhShown ? 'is-minh-shown' : ''} ${
-        anShown ? 'is-an-shown' : ''
-      }`}
-      aria-labelledby="heading-ch2-2-5-1"
-      onClick={skipToEnd}
-    >
-      <h2 id="heading-ch2-2-5-1" className="sr-only">
-        Lời kêu gọi của anh lái xe Minh và o An
-      </h2>
+    <div ref={scrollRef} className="cinema-scroll-layer ch2-scroll-layer">
+      <div ref={trackRef} className="ch2-comic-track">
+        <section
+          className={`ch2-comic-sticky ${isActive ? 'is-scene-entered' : ''}`}
+          aria-labelledby="heading-ch2-2-5"
+          onClick={skipToEnd}
+        >
+          <h2 id="heading-ch2-2-5" className="sr-only">
+            Chiếc xe tải quân sự sa lầy và lời kêu gọi hợp sức đẩy xe
+          </h2>
 
-      <div className="ch2-push-dialogue-stage">
-        <div className="ch2-dialogue-card ch2-push-minh ch2-push-minh--staggered">
-          <div className="ch2-bubble-wrap">
+          <img
+            src={assetUrl('assets/images/ch2-map-paper-bg.png')}
+            alt=""
+            aria-hidden="true"
+            className="ch2-paper-base-img"
+          />
+
+          {/* Beat 0 (2.5): Truck approaching */}
+          <img
+            src={assetUrl('assets/images/ch2-comic-2-5-0.png')}
+            alt="Chiếc xe tải quân sự phủ lá ngụy trang trờ tới từ dốc cao"
+            className={`ch2-comic-frame ${beat === 0 ? 'is-shown' : ''}`}
+          />
+
+          {/* Beat 1 (2.5.1): Wheel stuck in mud */}
+          <img
+            src={assetUrl('assets/images/ch2-comic-2-5-1.png')}
+            alt="Bánh sau xe tải sa sụp xuống vũng đất mềm lầy lội"
+            className={`ch2-comic-frame ${beat === 1 ? 'is-shown' : ''}`}
+          />
+
+          {/* Beat 2..4 (2.5.2 -> 2.5.4): Close-up scene + characters + bubbles */}
+          <div className={`ch2-comic-frame ch2-comic-close-stage ${beat >= 2 ? 'is-shown' : ''}`}>
+            <img
+              src={assetUrl('assets/images/ch2-comic-2-5-2-bg.png')}
+              alt="Gần đầu xe tải quân sự trong đêm mưa"
+              className="ch2-comic-close-bg"
+            />
+            <img
+              src={assetUrl('assets/images/ch2-comic-2-5-2-char.png')}
+              alt="Thanh niên xung phong tiến lại gần chiếc xe tải"
+              className="ch2-comic-close-right-char"
+            />
+
+            <img
+              src={assetUrl('assets/images/ch2-comic-2-5-3-minh.png')}
+              alt="Cậu lái xe Minh thò đầu qua cửa kính"
+              className={`ch2-comic-cutout-minh ${beat >= 3 ? 'is-shown' : ''}`}
+            />
+
+            <img
+              src={assetUrl('assets/images/ch2-comic-2-5-4-an.png')}
+              alt="O An gọi đồng đội tới giúp đẩy xe"
+              className={`ch2-comic-cutout-an ${beat >= 4 ? 'is-shown' : ''}`}
+            />
+
+            <div className={`ch2-comic-bubble ch2-comic-bubble--minh ${beat >= 3 ? 'is-shown' : ''}`}>
+              <TimedTypewriterText
+                cues={CH2_2_3_MINH_BUBBLE_CUES}
+                currentTimeSec={beat >= 3 ? (stepIndex === 1 ? stepTimeSec : 999) : 0}
+                isComplete={isDone || beat >= 3}
+                className="ch2-bubble-text ch2-bubble-text--comic"
+              />
+            </div>
+
+            <div className={`ch2-comic-bubble ch2-comic-bubble--an ${beat >= 4 ? 'is-shown' : ''}`}>
+              <TimedTypewriterText
+                cues={CH2_2_3_AN_BUBBLE_CUES}
+                currentTimeSec={beat >= 4 ? (stepIndex === 2 ? stepTimeSec : 999) : 0}
+                isComplete={isDone || beat >= 4}
+                className="ch2-bubble-text ch2-bubble-text--comic"
+              />
+            </div>
+          </div>
+
+          {/* Top-right narrative box visible during Beats 0..1 */}
+          <div className={`ch2-comic-narrative-card ${beat <= 1 ? 'is-shown' : ''}`}>
             <TimedTypewriterText
-              cues={CH2_2_3_MINH_BUBBLE_CUES}
+              cues={CH2_2_2B_CUES}
               currentTimeSec={stepIndex === 0 ? stepTimeSec : 999}
               isComplete={isDone || stepIndex > 0}
-              className="ch2-bubble-text"
+              className="ch2-comic-narrative"
             />
           </div>
-          <p className="ch2-speaker-note">— Cậu lái xe thò đầu qua cửa kính, giọng Nghệ đặc sệt, trẻ măng.</p>
-        </div>
 
-        <div className="ch2-dialogue-card ch2-push-an ch2-push-an--staggered">
-          <div className="ch2-bubble-wrap">
-            <TimedTypewriterText
-              cues={CH2_2_3_AN_BUBBLE_CUES}
-              currentTimeSec={stepIndex === 1 ? stepTimeSec : stepIndex > 1 ? 999 : 0}
-              isComplete={isDone || stepIndex > 1}
-              className="ch2-bubble-text"
-            />
-          </div>
-          <p className="ch2-speaker-note">— An gọi lớn rồi cùng đồng đội xúm lại, ghé đôi vai vào thành xe.</p>
-        </div>
+          <p className="ch3-scroll-cue ch2-comic-cue" aria-hidden="true">
+            Cuộn để xem từng khung truyện ({beat + 1} / 5) ↓
+          </p>
+        </section>
       </div>
-    </section>
+    </div>
   );
 }
 
-/* ==================== Scene 10: 2.5.2 Illustrated Pushing + "MỘT – HAI – BA – DÔ!" (Sticky 595:383) ==================== */
-interface SceneCh2PushActionProps {
+/* ==================== Scene 7: 2.6. -> 2.6.1 Meet Minh & An (Side-Inward Parallax) ==================== */
+interface SceneCh2MeetCharactersProps {
+  scrollRef: React.RefObject<HTMLDivElement | null>;
   isActive: boolean;
 }
 
-export function SceneCh2PushAction({ isActive }: SceneCh2PushActionProps) {
-  const { stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH2_2_5_2_STEPS, { isActive });
-
-  const squadShown = isDone || stepTimeSec >= 0.2;
-  const isShaking = !isDone && stepTimeSec >= 0.4 && stepTimeSec < 5.2;
-  const isMovingForward = isDone || stepTimeSec >= 5.2;
-  const chantCount = isDone
-    ? 4
-    : stepTimeSec >= 3.2
-      ? 4
-      : stepTimeSec >= 2.2
-        ? 3
-        : stepTimeSec >= 1.2
-          ? 2
-          : stepTimeSec >= 0.3
-            ? 1
-            : 0;
-
-  return (
-    <section
-      className={`cinema-illustrated-scene ch2-push-action-scene ${
-        isActive ? 'is-scene-entered' : ''
-      } ${squadShown ? 'is-squad-shown' : ''} ${isShaking ? 'is-truck-shaking' : ''} ${
-        isMovingForward ? 'is-moving-forward' : ''
-      }`}
-      aria-labelledby="heading-ch2-2-5-2"
-      onClick={skipToEnd}
-    >
-      <h2 id="heading-ch2-2-5-2" className="sr-only">
-        An và đồng đội đẩy xe thoát khỏi vũng lầy trong đêm
-      </h2>
-
-      <img
-        src={assetUrl('assets/images/ch2-truck-bg.png')}
-        alt="Đoạn đường Truông Bồn lầy lội trong đêm mưa"
-        className="cinema-artwork-bg ch2-truck-bg-art"
-      />
-
-      <div className="ch2-push-rig" aria-hidden="true">
-        <img
-          src={assetUrl('assets/images/ch2-truck-obj1.png')}
-          alt=""
-          className="ch2-push-truck-art"
-        />
-        <img
-          src={assetUrl('assets/images/ch2-truck-obj2.png')}
-          alt=""
-          className="ch2-push-squad-art"
-        />
-      </div>
-
-      <div className="ch2-push-action-scrim" aria-hidden="true" />
-
-      <div className="ch2-push-action-overlay">
-        <TimedTypewriterText
-          cues={CH2_2_3_NARRATE_CUES}
-          currentTimeSec={stepTimeSec}
-          isComplete={isDone}
-          className="ch2-overlay-narrative ch2-push-action-narrative"
-        />
-
-        <div className="ch2-chant-banner ch2-chant-banner--overlay" aria-hidden={chantCount === 0}>
-          {['MỘT', '–', 'HAI', '–', 'BA', '–', 'DÔ!'].map((token, idx) => {
-            const threshold = Math.floor(idx / 2) + 1;
-            const isLit = chantCount >= threshold;
-            const isDash = token === '–';
-            return (
-              <span
-                key={`${token}-${idx}`}
-                className={`ch2-chant-word ${isDash ? 'ch2-chant-dash' : ''} ${
-                  isLit ? 'is-lit' : ''
-                }`}
-              >
-                {token}
-              </span>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ==================== Scene 11: 2.5.3 Meeting Minh 3-Bubble Dialogue ==================== */
-interface SceneCh2MeetDialogueProps {
-  isActive: boolean;
-}
-
-export function SceneCh2MeetDialogue({ isActive }: SceneCh2MeetDialogueProps) {
-  const { stepIndex, stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH2_2_5_3_STEPS, {
+export function SceneCh2MeetCharacters({ scrollRef, isActive }: SceneCh2MeetCharactersProps) {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const progress = useElementScrollProgress(trackRef, scrollRef, isActive);
+  const { stepIndex, stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH2_2_6_MEET_STEPS, {
     isActive,
   });
 
-  const showB2 = isDone || stepIndex >= 1;
-  const showB3 = isDone || stepIndex >= 2;
+  const enterP = Math.min(1, Math.max(0, (progress - 0.08) / 0.36));
+  const narrativeDone = isDone || stepIndex >= 1;
+  const charsEntered = narrativeDone || enterP > 0.15;
+  const effectiveEnter = charsEntered ? Math.max(enterP, narrativeDone ? 1 : 0) : 0;
+  const showMinhBubble = narrativeDone;
+  const showAnBubble = isDone || stepIndex >= 2;
+  const showPromiseBeat = isDone || stepIndex >= 3 || (narrativeDone && progress >= 0.62);
 
   return (
-    <section
-      className={`ch2-meet-scene parchment-ch3 ${showB2 ? 'is-b2-shown' : ''} ${
-        showB3 ? 'is-b3-shown' : ''
-      }`}
-      aria-labelledby="heading-ch2-2-5-3"
-      onClick={skipToEnd}
-    >
-      <h2 id="heading-ch2-2-5-3" className="sr-only">
-        Cuộc trò chuyện làm quen giữa Minh và An bên đường Truông Bồn
-      </h2>
+    <div ref={scrollRef} className="cinema-scroll-layer ch2-scroll-layer">
+      <div ref={trackRef} className="ch2-meet-track">
+        <section
+          className={`ch2-meet-parallax-sticky ${isActive ? 'is-scene-entered' : ''}`}
+          aria-labelledby="heading-ch2-2-6"
+          onClick={skipToEnd}
+        >
+          <img
+            src={assetUrl('assets/images/ch2-map-paper-bg.png')}
+            alt=""
+            aria-hidden="true"
+            className="ch2-paper-base-img"
+          />
+          <img
+            src={assetUrl('assets/images/ch2-bg-wash-warm.png')}
+            alt=""
+            aria-hidden="true"
+            className="ch2-wash-layer ch2-wash-layer--warm"
+          />
 
-      <div className="ch2-meet-staggered-stage">
-        <div className="ch2-meet-bubble ch2-meet-bubble--1 ch2-meet-bubble--pos1">
-          <div className="ch2-bubble-card">
+          <h2 id="heading-ch2-2-6" className="sr-only">
+            Hợp sức cứu xe và cuộc làm quen giữa Minh và An
+          </h2>
+
+          <div className="ch2-meet-top-narrative">
             <TimedTypewriterText
-              cues={CH2_2_4_MINH_1_CUES}
+              cues={CH2_2_3_NARRATE_CUES}
               currentTimeSec={stepIndex === 0 ? stepTimeSec : 999}
               isComplete={isDone || stepIndex > 0}
-              className="ch2-bubble-text"
+              className="ch2-editorial-copy ch2-editorial-copy--wide"
             />
           </div>
-        </div>
 
-        <div className="ch2-meet-bubble ch2-meet-bubble--2 ch2-meet-bubble--pos2">
-          <div className="ch2-bubble-card">
-            <TimedTypewriterText
-              cues={CH2_2_4_AN_CUES}
-              currentTimeSec={stepIndex === 1 ? stepTimeSec : stepIndex > 1 ? 999 : 0}
-              isComplete={isDone || stepIndex > 1}
-              className="ch2-bubble-text"
-            />
-          </div>
-        </div>
+          <div className="ch2-meet-duet-stage">
+            <div
+              className="ch2-meet-side ch2-meet-side--left"
+              style={{
+                opacity: 0.25 + effectiveEnter * 0.75,
+                transform: `translate3d(${(1 - effectiveEnter) * -90}px, 0, 0)`,
+              }}
+            >
+              <div className={`ch2-bubble-card ch2-meet-speech ${showMinhBubble ? 'is-shown' : ''}`}>
+                {showPromiseBeat ? (
+                  <TimedTypewriterText
+                    cues={CH2_2_4_MINH_2_CUES}
+                    currentTimeSec={
+                      stepIndex === 3
+                        ? stepTimeSec
+                        : isDone || (narrativeDone && progress >= 0.62)
+                          ? 999
+                          : 0
+                    }
+                    isComplete={isDone || (narrativeDone && progress >= 0.62)}
+                    className="ch2-bubble-text ch2-bubble-text--comic"
+                  />
+                ) : (
+                  <TimedTypewriterText
+                    cues={CH2_2_4_MINH_1_CUES}
+                    currentTimeSec={stepIndex === 1 ? stepTimeSec : stepIndex > 1 ? 999 : 0}
+                    isComplete={isDone || stepIndex > 1}
+                    className="ch2-bubble-text ch2-bubble-text--comic"
+                  />
+                )}
+              </div>
+              <img
+                src={assetUrl('assets/images/ch2-char-minh.png')}
+                alt="Minh - anh bộ đội lái xe"
+                className="ch2-duet-char-img ch2-duet-char-img--minh"
+              />
+            </div>
 
-        <div className="ch2-meet-bubble ch2-meet-bubble--3 ch2-meet-bubble--pos3">
-          <div className="ch2-bubble-card">
-            <TimedTypewriterText
-              cues={CH2_2_4_MINH_2_CUES}
-              currentTimeSec={stepIndex === 2 ? stepTimeSec : 0}
-              isComplete={isDone}
-              className="ch2-bubble-text"
-            />
+            <div
+              className="ch2-meet-side ch2-meet-side--right"
+              style={{
+                opacity: 0.25 + effectiveEnter * 0.75,
+                transform: `translate3d(${(1 - effectiveEnter) * 90}px, 0, 0)`,
+              }}
+            >
+              <div className={`ch2-bubble-card ch2-meet-speech ${showAnBubble ? 'is-shown' : ''}`}>
+                <TimedTypewriterText
+                  cues={CH2_2_4_AN_CUES}
+                  currentTimeSec={stepIndex === 2 ? stepTimeSec : stepIndex > 2 ? 999 : 0}
+                  isComplete={isDone || stepIndex > 2}
+                  className="ch2-bubble-text ch2-bubble-text--comic"
+                />
+              </div>
+              <img
+                src={assetUrl('assets/images/ch2-char-an.png')}
+                alt="O An - nữ thanh niên xung phong"
+                className="ch2-duet-char-img ch2-duet-char-img--an"
+              />
+            </div>
           </div>
-        </div>
+
+          <p className="ch3-scroll-cue" aria-hidden="true">
+            {narrativeDone
+              ? `Cuộn để xem lời hẹn của Minh (${showPromiseBeat ? '2 / 2' : '1 / 2'}) ↓`
+              : 'Đang chạy lời dẫn — chạm màn hình nếu muốn xem nhanh tin nhắn'}
+          </p>
+        </section>
       </div>
-    </section>
+    </div>
   );
 }

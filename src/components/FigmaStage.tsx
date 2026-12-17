@@ -13,13 +13,21 @@ export const PAPER_STYLE: CSSProperties = {
 
 function useViewport() {
   const [vp, setVp] = useState(() => ({
-    w: typeof window === 'undefined' ? 1440 : window.innerWidth,
-    h: typeof window === 'undefined' ? 1024 : window.innerHeight,
+    w: typeof window === 'undefined' ? 1440 : (window.visualViewport?.width ?? window.innerWidth),
+    h: typeof window === 'undefined' ? 1024 : (window.visualViewport?.height ?? window.innerHeight),
   }));
   useEffect(() => {
-    const onResize = () => setVp({ w: window.innerWidth, h: window.innerHeight });
+    const onResize = () =>
+      setVp({
+        w: window.visualViewport?.width ?? window.innerWidth,
+        h: window.visualViewport?.height ?? window.innerHeight,
+      });
     window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    window.visualViewport?.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      window.visualViewport?.removeEventListener('resize', onResize);
+    };
   }, []);
   return vp;
 }
@@ -27,6 +35,9 @@ function useViewport() {
 interface FigmaStageProps {
   /** Figma frame height (width is always 1440). */
   height?: number;
+  /** Vertical bounds [safeTop, safeBottom] of essential content in Figma px. */
+  safeTop?: number;
+  safeBottom?: number;
   /** `fit`: contain the whole frame in the viewport. `width`: scale to viewport width (for scroll frames). */
   mode?: 'fit' | 'width';
   className?: string;
@@ -35,9 +46,20 @@ interface FigmaStageProps {
 }
 
 /** Renders a 1440×H Figma frame using absolute Figma coordinates, scaled to the viewport. */
-export function FigmaStage({ height = 1024, mode = 'fit', className = '', style, children }: FigmaStageProps) {
+export function FigmaStage({
+  height = 1024,
+  safeTop = 0,
+  safeBottom = height,
+  mode = 'fit',
+  className = '',
+  style,
+  children,
+}: FigmaStageProps) {
   const { w, h } = useViewport();
-  const scale = mode === 'fit' ? Math.min(w / 1440, h / height) : w / 1440;
+  const safeH = Math.max(1, safeBottom - safeTop);
+  const centerY = (safeTop + safeBottom) / 2;
+  const scale = mode === 'width' ? w / 1440 : Math.min(w / 1440, h / safeH);
+  const translateY = mode === 'width' ? '-50%' : `${-(centerY / height) * 100}%`;
   return (
     <div
       className={`fs-stage-box ${className}`}
@@ -45,7 +67,7 @@ export function FigmaStage({ height = 1024, mode = 'fit', className = '', style,
     >
       <div
         className="fs-stage"
-        style={{ width: 1440, height, transform: `translate(-50%, -50%) scale(${scale})` }}
+        style={{ width: 1440, height, transform: `translate(-50%, ${translateY}) scale(${scale})` }}
       >
         {children}
       </div>

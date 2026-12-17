@@ -31,9 +31,9 @@ export const BGM_CONFIG = {
   /** Thời gian chuyển mượt âm lượng (mili-giây) */
   fadeMs: 650,
 
-  /** Các cảnh giữ im lặng hoàn toàn cho nhạc nền: 40 (Trận bom B-52), 41 (Khói bụi), 42 (Màn đen 3s) */
-  silentSceneIndices: [40, 41, 42] as readonly number[],
+  /** Các cảnh giữ im lặng hoàn toàn cho nhạc nền: 34 (Trận bom B-52), 35 (Khói bụi), 36 (Màn đen 3s) */
+  silentSceneIndices: [34, 35, 36] as readonly number[],
 
   /** Index bắt đầu chuyển sang nhạc Tưởng niệm (nếu `memorialTrack` khác `null`) */
-  memorialStartIndex: 43,
+  memorialStartIndex: 37,
 } as const;

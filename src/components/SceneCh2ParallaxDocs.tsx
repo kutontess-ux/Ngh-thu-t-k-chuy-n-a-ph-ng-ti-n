@@ -1,273 +1,244 @@
-import { useEffect, useRef, useState } from 'react';
-import { CH2_2_4_NARRATE_CUES, CH2_2_5_4_STEPS } from '../data/voiceoverCues';
+import { useRef } from 'react';
+import {
+  CH2_2_2A_CUES,
+  CH2_2_2A_STEPS,
+  CH2_2_4_NARRATE_CUES,
+  CH2_2_5_4_STEPS,
+} from '../data/voiceoverCues';
+import { useElementScrollProgress } from '../hooks/useElementScrollProgress';
 import { useSyncedTimeline } from '../hooks/useSyncedTimeline';
 import { assetUrl } from '../utils/assetUrl';
 import { TimedTypewriterText } from './TimedTypewriterText';
 
-interface ParallaxPolaroidItem {
-  id: string;
-  src: string;
-  alt: string;
-  caption: string;
-  tiltDeg: number;
-  driftX: number;
-}
-
-interface SlideMetrics {
-  offset: number;
-  absOffset: number;
-}
-
-function useSequentialSlides(
-  scrollRef: React.RefObject<HTMLDivElement | null>,
-  isActive: boolean,
-  count: number,
-) {
-  const slideRefs = useRef<Array<HTMLElement | null>>([]);
-  const [metrics, setMetrics] = useState<SlideMetrics[]>(() =>
-    Array.from({ length: count }, (_, i) => ({
-      offset: i === 0 ? 0 : 1,
-      absOffset: i === 0 ? 0 : 1,
-    })),
-  );
-
-  useEffect(() => {
-    const root = scrollRef.current;
-    if (!root) return;
-
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
-      setMetrics(Array.from({ length: count }, () => ({ offset: 0, absOffset: 0 })));
-      return;
-    }
-
-    let rafId = 0;
-
-    const measure = () => {
-      rafId = 0;
-      const rootRect = root.getBoundingClientRect();
-      if (!rootRect.height) return;
-      const rootCenter = rootRect.top + rootRect.height / 2;
-
-      const next = Array.from({ length: count }, (_, idx) => {
-        const el = slideRefs.current[idx];
-        if (!el) return { offset: idx === 0 ? 0 : 1, absOffset: idx === 0 ? 0 : 1 };
-        const rect = el.getBoundingClientRect();
-        const center = rect.top + rect.height / 2;
-        const rawOffset = (center - rootCenter) / rootRect.height;
-        const clamped = Math.max(-1, Math.min(1, rawOffset));
-        return {
-          offset: clamped,
-          absOffset: Math.abs(clamped),
-        };
-      });
-
-      setMetrics(next);
-    };
-
-    const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(measure);
-    };
-
-    measure();
-    root.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      root.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, [scrollRef, isActive, count]);
-
-  return { slideRefs, metrics };
-}
-
-/* ==================== Scene 7: 2.4.1 Road & Bomb Crater Parallax Docs (Sticky 612:448) ==================== */
-const ROAD_DOC_CARDS: readonly ParallaxPolaroidItem[] = [
-  {
-    id: 'a03-bomb-crater',
-    src: 'assets/images/ch2-doc-a03-bomb-crater.png',
-    alt: 'Tiểu đội 2, Đại đội 317 san lấp hố bom tại Truông Bồn tháng 8 năm 1968',
-    caption: 'Tiểu đội 2, Đại đội 317 san lấp hố bom tại Truông Bồn tháng 8/1968 (Nguồn: VnExpress).',
-    tiltDeg: 4,
-    driftX: -46,
-  },
-  {
-    id: 'a02-meeting',
-    src: 'assets/images/ch2-doc-a02-meeting.png',
-    alt: 'Bộ đội và thanh niên xung phong họp bàn bảo vệ tuyến đường Truông Bồn',
-    caption: 'Bộ đội và thanh niên xung phong họp bàn bảo vệ tuyến đường Truông Bồn (Nguồn: VnExpress).',
-    tiltDeg: -3.7,
-    driftX: 46,
-  },
-];
-
-interface SceneCh2RoadDocsParallaxProps {
+/* ==================== Scene 5: 2.4 Night Road Editorial + Counter-Parallax Polaroids ==================== */
+interface SceneCh2NightRoadDocsProps {
   scrollRef: React.RefObject<HTMLDivElement | null>;
   isActive: boolean;
 }
 
-export function SceneCh2RoadDocsParallax({ scrollRef, isActive }: SceneCh2RoadDocsParallaxProps) {
-  const { slideRefs, metrics } = useSequentialSlides(scrollRef, isActive, ROAD_DOC_CARDS.length);
+export function SceneCh2NightRoadDocs({ scrollRef, isActive }: SceneCh2NightRoadDocsProps) {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const progress = useElementScrollProgress(trackRef, scrollRef, isActive);
+  const { stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH2_2_2A_STEPS, { isActive });
 
   return (
-    <div ref={scrollRef} className="cinema-scroll-layer ch2-parallax-scroll-layer">
-      <section
-        className="ch2-parallax-sequence parchment-ch3"
-        aria-labelledby="heading-ch2-2-4-1"
-      >
-        <h2 id="heading-ch2-2-4-1" className="sr-only">
-          Tư liệu san lấp hố bom và bảo vệ tuyến đường Truông Bồn
-        </h2>
+    <div ref={scrollRef} className="cinema-scroll-layer ch2-scroll-layer">
+      <div ref={trackRef} className="ch2-editorial-track">
+        <section
+          className={`ch2-editorial-sticky ${isActive ? 'is-scene-entered' : ''}`}
+          aria-labelledby="heading-ch2-2-4"
+          onClick={skipToEnd}
+        >
+          <img
+            src={assetUrl('assets/images/ch2-map-paper-bg.png')}
+            alt=""
+            aria-hidden="true"
+            className="ch2-paper-base-img"
+          />
+          <img
+            src={assetUrl('assets/images/ch2-bg-wash-soft.png')}
+            alt=""
+            aria-hidden="true"
+            className="ch2-wash-layer ch2-wash-layer--soft"
+          />
 
-        {ROAD_DOC_CARDS.map((card, idx) => {
-          const m = metrics[idx] ?? { offset: 0, absOffset: 0 };
-          return (
-            <article
-              key={card.id}
-              ref={(el) => {
-                slideRefs.current[idx] = el;
-              }}
-              className="ch2-parallax-slide"
-            >
-              <div className="ch2-parallax-badge-row">
-                <span className="ch3-doc-badge">
-                  TƯ LIỆU TUYẾN LỬA 1968 · 0{idx + 1} / 0{ROAD_DOC_CARDS.length}
-                </span>
-              </div>
+          <h2 id="heading-ch2-2-4" className="sr-only">
+            Một đêm tháng Bảy sửa đường tại Truông Bồn
+          </h2>
 
-              <figure
-                className="ch2-parallax-polaroid"
-                style={
-                  {
-                    '--offset': m.offset.toFixed(3),
-                    '--abs-offset': m.absOffset.toFixed(3),
-                    '--card-tilt': `${card.tiltDeg}deg`,
-                    '--drift-x': `${card.driftX}px`,
-                  } as React.CSSProperties
-                }
-              >
-                <img
-                  src={assetUrl('assets/images/ch2-polaroid-frame.png')}
-                  alt=""
-                  aria-hidden="true"
-                  className="ch2-polaroid-frame-bg"
-                />
-                <div className="ch2-polaroid-photo-wrap">
-                  <img src={assetUrl(card.src)} alt={card.alt} loading="eager" />
-                </div>
-                <figcaption className="ch2-polaroid-caption">{card.caption}</figcaption>
-              </figure>
+          <div
+            className="ch2-editorial-copy-box"
+            style={{
+              opacity: Math.min(1, 0.4 + progress * 1.3),
+              transform: `translate3d(0, ${(0.5 - progress) * 22}px, 0)`,
+            }}
+          >
+            <img
+              src={assetUrl('assets/images/ch2-paper-strip.png')}
+              alt=""
+              aria-hidden="true"
+              className="ch2-editorial-strip"
+            />
+            <TimedTypewriterText
+              cues={CH2_2_2A_CUES}
+              currentTimeSec={stepTimeSec}
+              isComplete={isDone}
+              className="ch2-editorial-copy"
+            />
+          </div>
 
-              {idx < ROAD_DOC_CARDS.length - 1 ? (
-                <p className="ch3-scroll-cue ch3-doc-cue" aria-hidden="true">
-                  Cuộn để xem tư liệu tiếp theo ↓
-                </p>
-              ) : (
-                <p className="ch3-scroll-cue ch3-doc-cue" aria-hidden="true">
-                  Cuộn xuống để tiếp tục câu chuyện ↓
-                </p>
-              )}
-            </article>
-          );
-        })}
-      </section>
+          <figure
+            className="ch2-editorial-polaroid ch2-editorial-polaroid--tr"
+            style={{
+              transform: `translate3d(${(0.5 - progress) * 44}px, ${(0.5 - progress) * -32}px, 0) rotate(-7.6deg)`,
+            }}
+          >
+            <img
+              src={assetUrl('assets/images/ch2-polaroid-frame.png')}
+              alt=""
+              aria-hidden="true"
+              className="ch2-polaroid-frame-bg"
+            />
+            <div className="ch2-polaroid-photo-wrap">
+              <img
+                src={assetUrl('assets/images/ch2-doc-a02-meeting.png')}
+                alt="Bộ đội và thanh niên xung phong họp bàn bảo vệ tuyến đường Truông Bồn"
+              />
+            </div>
+            <figcaption className="ch2-polaroid-caption">
+              Bộ đội và thanh niên xung phong họp bàn bảo vệ tuyến đường Truông Bồn (Nguồn: VnExpress).
+            </figcaption>
+          </figure>
+
+          <figure
+            className="ch2-editorial-polaroid ch2-editorial-polaroid--bl"
+            style={{
+              transform: `translate3d(${(0.5 - progress) * -44}px, ${(0.5 - progress) * 32}px, 0) rotate(4deg)`,
+            }}
+          >
+            <img
+              src={assetUrl('assets/images/ch2-polaroid-frame.png')}
+              alt=""
+              aria-hidden="true"
+              className="ch2-polaroid-frame-bg"
+            />
+            <div className="ch2-polaroid-photo-wrap">
+              <img
+                src={assetUrl('assets/images/ch2-doc-a03-bomb-crater.png')}
+                alt="Tiểu đội 2, Đại đội 317 san lấp hố bom tại Truông Bồn tháng 8/1968"
+              />
+            </div>
+            <figcaption className="ch2-polaroid-caption">
+              Tiểu đội 2, Đại đội 317 san lấp hố bom tại Truông Bồn tháng 8/1968 (Nguồn: VnExpress).
+            </figcaption>
+          </figure>
+
+          <p className="ch3-scroll-cue" aria-hidden="true">
+            Cuộn xuống để tiếp tục ↓
+          </p>
+        </section>
+      </div>
     </div>
   );
 }
 
-/* ==================== Scene 12: 2.5.4 Convoy Docs Parallax + Sticky Narrative (Sticky 612:436) ==================== */
-const CONVOY_DOC_CARDS: readonly ParallaxPolaroidItem[] = [
-  {
-    id: 'a09-convoy',
-    src: 'assets/images/ch2-doc-a09-convoy.png',
-    alt: 'Đoàn xe vận tải qua vùng đất bị đánh phá tại Hà Tĩnh năm 1968',
-    caption: 'Đoàn xe vận tải qua vùng đất bị đánh phá tại Hà Tĩnh năm 1968 (Nguồn: VietnamPlus).',
-    tiltDeg: 4,
-    driftX: -34,
-  },
-  {
-    id: 'a12-dongloc',
-    src: 'assets/images/ch2-doc-a12-dongloc-truck.png',
-    alt: 'Đoàn xe chở hàng ra tiền tuyến qua Ngã ba Đồng Lộc',
-    caption: 'Đoàn xe chở hàng ra tiền tuyến qua Ngã ba Đồng Lộc (Nguồn: VietnamPlus).',
-    tiltDeg: -6.5,
-    driftX: 34,
-  },
-];
-
-interface SceneCh2ConvoyDocsParallaxProps {
+/* ==================== Scene 8: 2.7 Minh Kept Word + Convoy Polaroids (Parallax) ==================== */
+interface SceneCh2MinhKeptWordProps {
   scrollRef: React.RefObject<HTMLDivElement | null>;
   isActive: boolean;
 }
 
-export function SceneCh2ConvoyDocsParallax({ scrollRef, isActive }: SceneCh2ConvoyDocsParallaxProps) {
+export function SceneCh2MinhKeptWord({ scrollRef, isActive }: SceneCh2MinhKeptWordProps) {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const progress = useElementScrollProgress(trackRef, scrollRef, isActive);
   const { stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH2_2_5_4_STEPS, { isActive });
-  const { slideRefs, metrics } = useSequentialSlides(scrollRef, isActive, CONVOY_DOC_CARDS.length);
+
+  const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+  const easeOut = (t: number) => 1 - (1 - t) ** 3;
+
+  const copyP = easeOut(clamp01(progress / 0.22));
+  const p1 = easeOut(clamp01((progress - 0.06) / 0.44));
+  const p2 = easeOut(clamp01((progress - 0.32) / 0.46));
 
   return (
-    <div ref={scrollRef} className="cinema-scroll-layer ch2-parallax-scroll-layer">
-      <section
-        className="ch2-convoy-split-scene parchment-ch3"
-        aria-labelledby="heading-ch2-2-5-4"
-        onClick={skipToEnd}
-      >
-        <h2 id="heading-ch2-2-5-4" className="sr-only">
-          Những chuyến xe sau đó của Minh và An qua tuyến lửa
-        </h2>
+    <div ref={scrollRef} className="cinema-scroll-layer ch2-scroll-layer">
+      <div ref={trackRef} className="ch2-editorial-track ch2-editorial-track--vertical">
+        <section
+          className={`ch2-editorial-sticky ${isActive ? 'is-scene-entered' : ''}`}
+          aria-labelledby="heading-ch2-2-7-editorial"
+          onClick={skipToEnd}
+        >
+          <img
+            src={assetUrl('assets/images/ch2-map-paper-bg.png')}
+            alt=""
+            aria-hidden="true"
+            className="ch2-paper-base-img"
+          />
+          <img
+            src={assetUrl('assets/images/ch2-bg-wash-soft.png')}
+            alt=""
+            aria-hidden="true"
+            className="ch2-wash-layer ch2-wash-layer--soft"
+          />
 
-        <div className="ch2-convoy-cards-col">
-          {CONVOY_DOC_CARDS.map((card, idx) => {
-            const m = metrics[idx] ?? { offset: 0, absOffset: 0 };
-            return (
-              <article
-                key={card.id}
-                ref={(el) => {
-                  slideRefs.current[idx] = el;
-                }}
-                className="ch2-convoy-slide"
-              >
-                <figure
-                  className="ch2-parallax-polaroid ch2-parallax-polaroid--compact"
-                  style={
-                    {
-                      '--offset': m.offset.toFixed(3),
-                      '--abs-offset': m.absOffset.toFixed(3),
-                      '--card-tilt': `${card.tiltDeg}deg`,
-                      '--drift-x': `${card.driftX}px`,
-                    } as React.CSSProperties
-                  }
-                >
-                  <img
-                    src={assetUrl('assets/images/ch2-polaroid-frame.png')}
-                    alt=""
-                    aria-hidden="true"
-                    className="ch2-polaroid-frame-bg"
-                  />
-                  <div className="ch2-polaroid-photo-wrap">
-                    <img src={assetUrl(card.src)} alt={card.alt} loading="eager" />
-                  </div>
-                  <figcaption className="ch2-polaroid-caption">{card.caption}</figcaption>
-                </figure>
-              </article>
-            );
-          })}
-        </div>
+          <h2 id="heading-ch2-2-7-editorial" className="sr-only">
+            Minh giữ lời trong những chuyến xe sau đó qua tuyến lửa
+          </h2>
 
-        <aside className="ch2-convoy-sticky-col">
-          <div className="ch2-convoy-narrative-box">
-            <span className="ch3-doc-badge">NHỮNG CHUYẾN XE SAU ĐÓ · 1968</span>
+          <div
+            className="ch2-editorial-copy-box"
+            style={{
+              opacity: 0.7 + copyP * 0.3,
+              transform: `translate3d(0, ${(1 - copyP) * 26 - progress * 14}px, 0)`,
+            }}
+          >
+            <img
+              src={assetUrl('assets/images/ch2-paper-strip.png')}
+              alt=""
+              aria-hidden="true"
+              className="ch2-editorial-strip"
+            />
             <TimedTypewriterText
               cues={CH2_2_4_NARRATE_CUES}
               currentTimeSec={stepTimeSec}
               isComplete={isDone}
-              className="ch2-convoy-narrative"
+              className="ch2-editorial-copy"
             />
-            <p className="ch2-clothesline-cue">Cuộn để xem tư liệu đoàn xe ↓</p>
           </div>
-        </aside>
-      </section>
+
+          <figure
+            className="ch2-editorial-polaroid ch2-editorial-polaroid--tr"
+            style={{
+              opacity: clamp01(0.08 + p1 * 1.15),
+              transform: `translate3d(0, ${(1 - p1) * 170 - progress * 24}px, 0) rotate(-6.86deg)`,
+            }}
+          >
+            <img
+              src={assetUrl('assets/images/ch2-polaroid-frame.png')}
+              alt=""
+              aria-hidden="true"
+              className="ch2-polaroid-frame-bg"
+            />
+            <div className="ch2-polaroid-photo-wrap">
+              <img
+                src={assetUrl('assets/images/ch2-doc-a12-dongloc-truck.png')}
+                alt="Đoàn xe chở hàng ra tiền tuyến qua Ngã ba Đồng Lộc"
+              />
+            </div>
+            <figcaption className="ch2-polaroid-caption">
+              Đoàn xe chở hàng ra tiền tuyến qua Ngã ba Đồng Lộc (Nguồn: VietnamPlus).
+            </figcaption>
+          </figure>
+
+          <figure
+            className="ch2-editorial-polaroid ch2-editorial-polaroid--bl"
+            style={{
+              opacity: clamp01(p2 * 1.3),
+              transform: `translate3d(0, ${(1 - p2) * 195 - progress * 34}px, 0) rotate(5.49deg)`,
+            }}
+          >
+            <img
+              src={assetUrl('assets/images/ch2-polaroid-frame.png')}
+              alt=""
+              aria-hidden="true"
+              className="ch2-polaroid-frame-bg"
+            />
+            <div className="ch2-polaroid-photo-wrap">
+              <img
+                src={assetUrl('assets/images/ch2-doc-a09-convoy.png')}
+                alt="Đoàn xe vận tải qua vùng đất bị đánh phá tại Hà Tĩnh năm 1968"
+              />
+            </div>
+            <figcaption className="ch2-polaroid-caption">
+              Đoàn xe vận tải qua vùng đất bị đánh phá tại Hà Tĩnh năm 1968 (Nguồn: VietnamPlus).
+            </figcaption>
+          </figure>
+
+          <p className="ch3-scroll-cue" aria-hidden="true">
+            Cuộn xuống để ảnh hiện dọc lên dần ↓
+          </p>
+        </section>
+      </div>
     </div>
   );
 }

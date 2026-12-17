@@ -39,6 +39,7 @@ html,
 body {
   margin: 0;
   width: 100%;
+  max-width: 100vw;
   height: 100%;
   overflow: hidden;
   background-color: #000000;
@@ -50,7 +51,9 @@ body {
 
 #root {
   width: 100%;
+  max-width: 100vw;
   height: 100%;
+  overflow: hidden;
 }
 
 img {

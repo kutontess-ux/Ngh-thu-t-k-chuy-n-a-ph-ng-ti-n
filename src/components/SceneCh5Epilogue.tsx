@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import {
   CH5_5_1_CUES,
   CH5_5_1_STEPS,
@@ -18,6 +19,12 @@ interface SceneProps {
   isActive: boolean;
 }
 
+interface ScrollSceneProps extends SceneProps {
+  scrollRef: React.RefObject<HTMLDivElement | null>;
+}
+
+const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
+
 type Crop = NonNullable<CropSpec['crop']>;
 const CROP_A: Crop = [212.74, 187.55, -23.27, 0];
 const CROP_C: Crop = [212.74, 187.55, 4.77, -99.22];
@@ -31,23 +38,41 @@ const CROP_H: Crop = [248.25, 208.48, -6.27, -108.16];
 // [x, y, W, H, w, h, rot, crop]
 type PetalRow = [number, number, number, number, number, number, number, Crop];
 
-function Petals({ rows }: { rows: PetalRow[] }) {
+function FloatingPetals({ rows, className = '' }: { rows: PetalRow[]; className?: string }) {
   return (
-    <>
+    <div className={className} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
       {rows.map(([x, y, W, H, w, h, rot, crop], i) => (
-        <FsImage
+        <div
           key={i}
-          className={`fs-float ${i % 2 ? 'is-slow' : ''}`}
-          style={{ animationDelay: `${-(i * 0.7)}s` }}
-          src={img('ch15-petal-sprite.png')}
-          x={x} y={y} W={W} H={H} w={w} h={h} rot={rot} crop={crop}
-        />
+          className="fs-abs"
+          style={{ left: x, top: y, width: W, height: H }}
+        >
+          <div
+            className={`ch5-petal-fly ch5-petal-fly--${(i % 4) + 1}`}
+            style={{
+              animationDelay: `${-(i * 1.15)}s`,
+              animationDuration: `${7.2 + (i % 5) * 1.1}s`,
+            }}
+          >
+            <FsImage
+              src={img('ch15-petal-sprite.png')}
+              x={0}
+              y={0}
+              W={W}
+              H={H}
+              w={w}
+              h={h}
+              rot={rot}
+              crop={crop}
+            />
+          </div>
+        </div>
       ))}
-    </>
+    </div>
   );
 }
 
-/* ==================== Bìa Chương 5 (Figma 504:280) ==================== */
+/* ==================== Bìa Chương 5 + 5.1 Truông Bồn hôm nay (Parallax Carousel) ==================== */
 const COVER_PETALS: PetalRow[] = [
   [451, 52, 92.299, 79.156, 79, 60, 15.72, CROP_A],
   [365, 496, 54.301, 66.311, 59.766, 45.197, 80.66, CROP_A],
@@ -64,34 +89,6 @@ const COVER_PETALS: PetalRow[] = [
   [620, 104, 43.718, 47.512, 38.243, 30.359, 64.89, CROP_H],
 ];
 
-export function SceneCh5Cover(_: SceneProps) {
-  const flower = img('ch15-flower-sprite.png');
-  return (
-    <section className="fs-layer" style={PAPER_STYLE} aria-labelledby="heading-ch5-cover">
-      <FigmaStage height={709}>
-        <Petals rows={COVER_PETALS} />
-        <FsImage className="fs-sway" src={flower} x={72} y={363} W={253} H={227} crop={[302.36, 224.56, 0, 0]} />
-        <FsImage className="fs-sway is-slow" src={flower} x={27} y={236} W={197} H={122} radius={43} crop={[286.51, 307.08, -5.11, -135.48]} />
-        <FsImage className="fs-sway" src={flower} x={1115} y={99} W={145.904} H={165.016} w={147.98} h={125.214} rot={98.59} radius={51} crop={[346.14, 272.6, -204.86, -92.69]} />
-        <FsImage className="fs-sway is-slow" src={flower} x={186} y={62} W={173.154} H={150.387} w={151.907} h={122.834} rot={-11.38} radius={76} crop={[366.02, 301.63, -123.9, -109.55]} />
-        <FsImage className="fs-sway" src={flower} x={1089} y={300} W={317.921} H={325.326} w={258.911} h={246.944} rot={70.95} radius={42} crop={[321.42, 224.56, -228.59, 6.58]} />
-        <FsImage className="fs-sway is-slow" src={flower} x={1230} y={212} W={229.112} H={175.135} w={202.727} h={123.64} rot={16.14} crop={[261.67, 286.03, -85.52, 0]} />
-        <p className="fs-abs fs-chapter-tag fs-reveal" style={{ left: 520, top: 262, width: 400, ['--d' as string]: '0.1s' }}>
-          Chương 5
-        </p>
-        <h1
-          id="heading-ch5-cover"
-          className="fs-abs fs-title fs-reveal"
-          style={{ left: 720 - 463, top: 322, width: 926, ['--d' as string]: '0.4s' }}
-        >
-          Mùa hoa nở từ đất đỏ
-        </h1>
-      </FigmaStage>
-    </section>
-  );
-}
-
-/* ==================== 5.1 Truông Bồn hôm nay — scroll (Figma 467:83) ==================== */
 const P51_PETALS: PetalRow[] = [
   [245, 22, 92.299, 79.156, 79, 60, 15.72, CROP_A],
   [390, 372, 54.301, 66.311, 59.766, 45.197, 80.66, CROP_A],
@@ -106,71 +103,259 @@ const P51_PETALS: PetalRow[] = [
   [610, 53, 43.718, 47.512, 38.243, 30.359, 64.89, CROP_H],
 ];
 
-interface Polaroid {
-  frame: [number, number, number, number, number, number]; // x, y, W, H, w, h (rotated 89.78°)
-  photo: [number, number, number, number, number, number]; // x, y, W, H, w, h (rotated -0.14°)
-  caption: [number, number, number]; // centre x, centre y, width
-  src: string;
-  text: string;
-  fontSize?: number;
-}
-
-const P51_POLAROIDS: Polaroid[] = [
-  { frame: [519, 317, 447.39, 315.867, 314.139, 446.175], photo: [563.04, 349.45, 358.739, 230.386, 358.173, 229.502], caption: [742.15, 592.75, 237.6], src: 'ch5-1-photo-1.png', text: 'Tiểu đội 2, Đại đội 317 san lấp hố bom' },
-  { frame: [133, 461.81, 518.076, 365.773, 363.772, 516.669], photo: [184, 499.39, 415.418, 266.786, 414.763, 265.762], caption: [392.86, 777.54, 413], src: 'ch5-1-photo-2.png', text: 'Toàn cảnh Khu di tích lịch sử quốc gia Truông Bồn' },
-  { frame: [815.16, 537.67, 490.839, 346.544, 344.648, 489.506], photo: [863.48, 573.28, 393.578, 252.761, 392.957, 251.791], caption: [1065.06, 836.63, 217.4], src: 'ch5-1-photo-3.png', text: 'Khu mộ và nhà che mộ 13 liệt sĩ' },
-  { frame: [671, 860, 452.315, 319.344, 317.597, 451.087], photo: [715.53, 892.81, 362.688, 232.923, 362.115, 232.028], caption: [900.7, 1135.49, 178.1], src: 'ch5-1-photo-4.png', text: 'Đài tưởng niệm và phù điêu' },
-  { frame: [223, 778, 475.906, 336, 334.162, 474.613], photo: [269.85, 812.52, 381.604, 245.071, 381.002, 244.13], caption: [461.39, 1071.26, 264.7], src: 'ch5-1-photo-5.png', text: 'Xe thồ mà TNXP sử dụng tại Truông Bồn' },
-  { frame: [382, 593, 633.661, 447.378, 444.931, 631.94], photo: [444.38, 638.96, 508.099, 326.308, 507.297, 325.055], caption: [703.79, 978.95, 354.6], src: 'ch5-1-photo-6.png', text: 'Không gian bên trong nhà truyền thống', fontSize: 20 },
+const CH5_TODAY_CARDS: { src: string; text: string }[] = [
+  { src: 'ch5-1-photo-1.png', text: 'Tiểu đội 2, Đại đội 317 san lấp hố bom' },
+  { src: 'ch5-1-photo-2.png', text: 'Toàn cảnh Khu di tích lịch sử quốc gia Truông Bồn' },
+  { src: 'ch5-1-photo-3.png', text: 'Khu mộ và nhà che mộ 13 liệt sĩ' },
+  { src: 'ch5-1-photo-4.png', text: 'Đài tưởng niệm và phù điêu' },
+  { src: 'ch5-1-photo-6.png', text: 'Không gian bên trong nhà truyền thống' },
 ];
 
-function PolaroidCard({ p, index }: { p: Polaroid; index: number }) {
-  const [fx, fy, fW, fH, fw, fh] = p.frame;
-  const [px, py, pW, pH, pw, ph] = p.photo;
-  const [cx, cy, cw] = p.caption;
-  const d = { ['--d' as string]: `${0.5 + index * 0.25}s` };
+export function SceneCh5Opening({ scrollRef, isActive }: ScrollSceneProps) {
+  const coverTrackRef = useRef<HTMLDivElement | null>(null);
+  const todayTrackRef = useRef<HTMLDivElement | null>(null);
+
+  const [coverExitP, setCoverExitP] = useState(0);
+  const [carouselP, setCarouselP] = useState(0);
+  const [todayVoReady, setTodayVoReady] = useState(false);
+
+  useEffect(() => {
+    const root = scrollRef.current;
+    const coverEl = coverTrackRef.current;
+    const todayEl = todayTrackRef.current;
+    if (!root || !coverEl || !todayEl) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let rafId = 0;
+
+    const measure = () => {
+      rafId = 0;
+      const rootRect = root.getBoundingClientRect();
+      const coverRect = coverEl.getBoundingClientRect();
+      const todayRect = todayEl.getBoundingClientRect();
+
+      const rawCoverExit = clamp(
+        (rootRect.top - coverRect.top) / Math.max(1, rootRect.height * 0.95),
+        0,
+        1,
+      );
+      setCoverExitP(reduced ? 0 : rawCoverExit);
+
+      const todayTravel = Math.max(1, todayRect.height - rootRect.height);
+      const rawToday = (rootRect.top - todayRect.top) / todayTravel;
+      const rawCarouselP = clamp((rawToday - 0.04) / 0.9, 0, 1);
+      setCarouselP(rawCarouselP);
+
+      const entered = rootRect.bottom - todayRect.top;
+      if (!isActive) {
+        setTodayVoReady(false);
+      } else if (entered >= rootRect.height * 0.45) {
+        setTodayVoReady(true);
+      } else if (entered < rootRect.height * 0.12) {
+        setTodayVoReady(false);
+      }
+    };
+
+    const scheduleMeasure = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(measure);
+      }
+    };
+
+    scheduleMeasure();
+    root.addEventListener('scroll', scheduleMeasure, { passive: true });
+    window.addEventListener('resize', scheduleMeasure, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      root.removeEventListener('scroll', scheduleMeasure);
+      window.removeEventListener('resize', scheduleMeasure);
+    };
+  }, [scrollRef, isActive]);
+
+  const { stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH5_5_1_STEPS, {
+    isActive: isActive && todayVoReady,
+    startDelaySec: 0.45,
+  });
+
+  const scrollToCard = (idx: number) => {
+    const root = scrollRef.current;
+    const todayEl = todayTrackRef.current;
+    if (!root || !todayEl) return;
+
+    const rootRect = root.getBoundingClientRect();
+    const todayRect = todayEl.getBoundingClientRect();
+    const todayOffsetTop = root.scrollTop + (todayRect.top - rootRect.top);
+    const todayTravel = Math.max(1, todayRect.height - rootRect.height);
+    const rawToday = 0.04 + (idx / (CH5_TODAY_CARDS.length - 1)) * 0.9;
+    root.scrollTo({
+      top: todayOffsetTop + rawToday * todayTravel,
+      behavior: 'smooth',
+    });
+  };
+
+  const flower = img('ch15-flower-sprite.png');
+  const activeCardIdx = Math.round(carouselP * (CH5_TODAY_CARDS.length - 1));
+
   return (
-    <>
-      <FsImage className="fs-reveal" style={d} src={img('ch5-photo-frame.png')} x={fx} y={fy} W={fW} H={fH} w={fw} h={fh} rot={89.78} crop={[100, 125.06, 0, -13.04]} />
-      <FsImage className="fs-reveal" style={d} src={img(p.src)} alt={p.text} x={px} y={py} W={pW} H={pH} w={pw} h={ph} rot={-0.14} />
-      <p
-        className="fs-abs fs-caption fs-reveal"
-        style={{ ...d, left: cx - cw / 2, top: cy, width: cw, fontSize: p.fontSize ?? 15 }}
-      >
-        {p.text}
-      </p>
-    </>
-  );
-}
+    <div ref={scrollRef} className="cinema-scroll-layer ch5-opening-scroll">
+      <div className="ch5-paper-backdrop" style={PAPER_STYLE} aria-hidden="true" />
 
-interface ScrollSceneProps extends SceneProps {
-  scrollRef: React.RefObject<HTMLDivElement | null>;
-}
+      {/* Section 1: Bìa Chương 5 — Cánh hoa bay liên tục + Parallax đa lớp khi cuộn xuống */}
+      <div ref={coverTrackRef} className="ch5-cover-track">
+        <section className="ch5-cover-sticky" aria-labelledby="heading-ch5-cover">
+          <FigmaStage height={709}>
+            {/* Lớp A: 13 cánh hoa bay liên tục, parallax chậm khi cuộn */}
+            <div
+              className="ch5-parallax-layer"
+              style={{ transform: `translate3d(0, ${-coverExitP * 85}px, 0)` }}
+            >
+              <FloatingPetals rows={COVER_PETALS} />
+            </div>
 
-export function SceneCh5Today({ scrollRef, isActive }: ScrollSceneProps) {
-  const { stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH5_5_1_STEPS, { isActive });
+            {/* Lớp B: 6 bông hoa mua lớn ở viền, parallax nhanh hơn ở tiền cảnh */}
+            <div
+              className="ch5-parallax-layer"
+              style={{ transform: `translate3d(0, ${-coverExitP * 155}px, 0)` }}
+            >
+              <FsImage className="ch5-flower-breeze" src={flower} x={72} y={363} W={253} H={227} crop={[302.36, 224.56, 0, 0]} />
+              <FsImage className="ch5-flower-breeze is-slow" src={flower} x={27} y={236} W={197} H={122} radius={43} crop={[286.51, 307.08, -5.11, -135.48]} />
+              <FsImage className="ch5-flower-breeze" src={flower} x={1115} y={99} W={145.904} H={165.016} w={147.98} h={125.214} rot={98.59} radius={51} crop={[346.14, 272.6, -204.86, -92.69]} />
+              <FsImage className="ch5-flower-breeze is-slow" src={flower} x={186} y={62} W={173.154} H={150.387} w={151.907} h={122.834} rot={-11.38} radius={76} crop={[366.02, 301.63, -123.9, -109.55]} />
+              <FsImage className="ch5-flower-breeze" src={flower} x={1089} y={300} W={317.921} H={325.326} w={258.911} h={246.944} rot={70.95} radius={42} crop={[321.42, 224.56, -228.59, 6.58]} />
+              <FsImage className="ch5-flower-breeze is-slow" src={flower} x={1230} y={212} W={229.112} H={175.135} w={202.727} h={123.64} rot={16.14} crop={[261.67, 286.03, -85.52, 0]} />
+            </div>
 
-  return (
-    <div ref={scrollRef} className="cinema-scroll-layer" style={PAPER_STYLE}>
-      <section
-        className="fs-scroll-inner"
-        aria-label="Truông Bồn hôm nay"
-        onClick={skipToEnd}
-      >
-        <FigmaStage height={1257} mode="width">
-          <FsText x={261} cy={223.5} width={925} className="is-static">
+            {/* Lớp C: Tiêu đề Chương 5 parallax trung cảnh */}
+            <h1
+              id="heading-ch5-cover"
+              className="fs-abs fs-title ch5-cover-title"
+              style={{
+                left: 720 - 463,
+                top: 322,
+                width: 926,
+                opacity: 1 - coverExitP * 0.85,
+                transform: `translate3d(0, ${-coverExitP * 48}px, 0) scale(${1 - coverExitP * 0.05})`,
+              }}
+            >
+              Mùa hoa nở từ đất đỏ
+            </h1>
+          </FigmaStage>
+
+          <p
+            className={`ch1-scroll-cue ${coverExitP > 0.12 ? 'is-hidden' : ''}`}
+            aria-hidden="true"
+          >
+            Cuộn xuống để ngắm Truông Bồn hôm nay
+          </p>
+        </section>
+      </div>
+
+      {/* Section 2: 5.1 Truông Bồn hôm nay — Sticky Horizontal Parallax Carousel */}
+      <div ref={todayTrackRef} className="ch5-today-track">
+        <section
+          className="ch5-today-sticky"
+          aria-label="Truông Bồn hôm nay"
+          onClick={skipToEnd}
+        >
+          {/* Cánh hoa bay nền trôi ngang theo carousel */}
+          <div
+            className="ch5-today-petals-wrap"
+            style={{ transform: `translate3d(${-carouselP * 90}px, 0, 0)` }}
+            aria-hidden="true"
+          >
+            <FigmaStage height={700} mode="width">
+              <FloatingPetals rows={P51_PETALS} />
+            </FigmaStage>
+          </div>
+
+          <header className="ch5-today-header">
             <TimedTypewriterText
               cues={CH5_5_1_CUES}
               currentTimeSec={stepTimeSec}
               isComplete={isDone}
+              className="ch5-today-narrative"
             />
-          </FsText>
-          {P51_POLAROIDS.map((p, i) => (
-            <PolaroidCard key={p.src} p={p} index={i} />
-          ))}
-          <Petals rows={P51_PETALS} />
-        </FigmaStage>
-      </section>
+          </header>
+
+          <div className="ch5-carousel-stage">
+            <div
+              className="ch5-carousel-rail"
+              style={{ '--rail-progress': carouselP } as React.CSSProperties}
+            >
+              {CH5_TODAY_CARDS.map((card, idx) => {
+                const peak = idx / (CH5_TODAY_CARDS.length - 1);
+                const signed = (carouselP - peak) * (CH5_TODAY_CARDS.length - 1);
+                const dist = Math.min(1.5, Math.abs(signed));
+                const cardScale = 1.04 - dist * 0.19;
+                const cardOpacity = Math.max(0.16, 1 - dist * 0.56);
+                const cardLiftY = dist * 26;
+                const cardTilt = Math.max(-5, Math.min(5, -signed * 3.2));
+                const imgShift = Math.max(-24, Math.min(24, signed * 22));
+
+                return (
+                  <figure
+                    key={card.src}
+                    className={`ch5-stamp-card ${dist < 0.35 ? 'is-focused' : ''}`}
+                    style={
+                      {
+                        '--card-scale': cardScale.toFixed(3),
+                        '--card-opacity': cardOpacity.toFixed(3),
+                        '--card-y': `${cardLiftY.toFixed(1)}px`,
+                        '--card-tilt': `${cardTilt.toFixed(2)}deg`,
+                        '--img-shift': `${imgShift.toFixed(1)}px`,
+                        zIndex: Math.round(20 - dist * 10),
+                      } as React.CSSProperties
+                    }
+                  >
+                    <div className="ch5-stamp-frame-rot" aria-hidden="true">
+                      <img
+                        src={img('ch5-photo-frame.png')}
+                        alt=""
+                        className="ch5-stamp-frame-img"
+                        draggable={false}
+                      />
+                    </div>
+                    <div className="ch5-stamp-photo-box">
+                      <img
+                        src={img(card.src)}
+                        alt={card.text}
+                        className="ch5-stamp-photo-img"
+                        loading="eager"
+                        draggable={false}
+                      />
+                    </div>
+                    <figcaption className="ch5-stamp-caption">{card.text}</figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+          </div>
+
+          <div
+            className="ch5-carousel-footer"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <span className="ch5-carousel-counter">
+              0{activeCardIdx + 1} / 0{CH5_TODAY_CARDS.length}
+            </span>
+            <div className="ch5-carousel-dots" role="tablist" aria-label="Chọn ảnh Truông Bồn hôm nay">
+              {CH5_TODAY_CARDS.map((card, idx) => (
+                <button
+                  key={card.src}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === activeCardIdx}
+                  aria-label={`Ảnh ${idx + 1}: ${card.text}`}
+                  className={`ch5-carousel-dot ${idx === activeCardIdx ? 'is-active' : ''}`}
+                  onClick={() => scrollToCard(idx)}
+                />
+              ))}
+            </div>
+            <span className="ch5-carousel-hint">Cuộn xuống để xem lần lượt từng ảnh</span>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
@@ -189,7 +374,7 @@ export function SceneCh5OldMinh({ isActive }: SceneProps) {
       aria-label="Minh khép lại cuốn sổ"
       onClick={skipToEnd}
     >
-      <FigmaStage>
+      <FigmaStage safeTop={100} safeBottom={1024}>
         <FsImage
           className="fs-reveal"
           style={{ ['--d' as string]: '0.2s' }}
@@ -197,14 +382,14 @@ export function SceneCh5OldMinh({ isActive }: SceneProps) {
           alt="Con đường trải nhựa giữa những bụi hoa mua tím"
           x={14} y={511} W={911} H={513}
         />
-        <FsText x={730} cy={272} width={505} className="is-static">
+        <FsText x={695} cy={355} width={640} className="is-static" style={{ lineHeight: 1.42 }}>
           <TimedTypewriterText
             cues={CH5_5_2_P1_CUES}
             currentTimeSec={stepIndex === 0 ? stepTimeSec : 999}
             isComplete={isDone || stepIndex > 0}
           />
         </FsText>
-        <FsText x={730} cy={534.5} width={505} className="is-static">
+        <FsText x={695} cy={615} width={640} className="is-static" style={{ lineHeight: 1.42 }}>
           <TimedTypewriterText
             cues={CH5_5_2_P2_CUES}
             currentTimeSec={stepIndex === 1 ? stepTimeSec : 0}
@@ -245,7 +430,14 @@ export function SceneCh5Flower({ isActive }: SceneProps) {
       aria-label="Sắc hoa mua tím ven đồi"
       onClick={skipToEnd}
     >
-      <FigmaStage>
+      <img
+        src={img('ch5-3-an-hoamua.png')}
+        alt="An ngồi mỉm cười giữa đồi hoa mua tím"
+        className="ch5-3-artwork fs-reveal"
+        style={{ ['--d' as string]: '0.25s' }}
+        draggable={false}
+      />
+      <FigmaStage safeTop={100} safeBottom={1024} style={{ zIndex: 2 }}>
         <FsText x={205} cy={355.5} width={295} className="is-static">
           <TimedTypewriterText
             cues={CH5_5_3_CUES}
@@ -297,9 +489,10 @@ export function SceneCh5Tribute({ isActive }: SceneProps) {
       aria-label="Lời tri ân"
       onClick={skipToEnd}
     >
-      <FigmaStage>
-        <div className="fs-abs fs-stamp-window" style={{ left: 138, top: 0, width: 525, height: 1024 }}>
+      <FigmaStage safeTop={140} safeBottom={890}>
+        <div className="fs-abs fs-stamp-window" style={{ left: 138, top: -220, width: 525, height: 1500 }}>
           <div className="fs-stamp-track">
+            <StampColumn offset={54 - STAMPS.length * STAMP_STEP} hidden />
             <StampColumn offset={54} />
             <StampColumn offset={54 + STAMPS.length * STAMP_STEP} hidden />
           </div>

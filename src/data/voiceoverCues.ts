@@ -488,6 +488,80 @@ export const CH2_2_7_CUES: readonly TimedCue[] = [
   },
 ];
 
+/* ==================== Redesigned Chapter 2 Combined Timelines (2.0 -> 2.11) ==================== */
+
+export const CH2_2_5_COMIC_STEPS: readonly TimelineStep[] = [
+  {
+    src: 'assets/audio/ch2-2-2-night-and-truck.m4a',
+    clipStart: 13.15,
+    fallbackDuration: 16.3,
+  },
+  { fallbackDuration: 3.4 },
+  { fallbackDuration: 2.6 },
+];
+
+export const CH2_2_6_MEET_STEPS: readonly TimelineStep[] = [
+  {
+    src: 'assets/audio/ch2-2-3-push-truck.m4a',
+    clipStart: 0.8,
+    fallbackDuration: 13.9,
+  },
+  { fallbackDuration: 3.2 },
+  {
+    src: 'assets/audio/ch2-2-4-an-name.m4a',
+    clipStart: 0.8,
+    fallbackDuration: 5.7,
+  },
+  { fallbackDuration: 2.4 },
+];
+
+export const CH2_2_8_COMB_STEPS: readonly TimelineStep[] = [
+  {
+    src: 'assets/audio/ch2-2-5-comb-intro.m4a',
+    clipStart: 0.8,
+    fallbackDuration: 11.2,
+  },
+  { fallbackDuration: 2.2 },
+  {
+    src: 'assets/audio/ch2-2-5-an-tease.m4a',
+    clipStart: 0.7,
+    fallbackDuration: 2.4,
+  },
+  {
+    src: 'assets/audio/ch2-2-5-comb-pocket.m4a',
+    clipStart: 1.0,
+    clipEnd: 11.4,
+    fallbackDuration: 10.4,
+  },
+];
+
+export const CH2_2_10_POSTBOX_STEPS: readonly TimelineStep[] = [
+  {
+    src: 'assets/audio/ch2-2-6-postbox-intro.m4a',
+    clipStart: 0.8,
+    fallbackDuration: 18.7,
+  },
+  {
+    src: 'assets/audio/ch2-2-6-an-postbox.m4a',
+    clipStart: 0.5,
+    fallbackDuration: 5.0,
+  },
+  { fallbackDuration: 2.3 },
+  {
+    src: 'assets/audio/ch2-2-6-no-stamp.m4a',
+    clipStart: 0.5,
+    fallbackDuration: 4.2,
+  },
+];
+
+export const CH2_2_11_CLOSING_STEPS: readonly TimelineStep[] = [
+  {
+    src: 'assets/audio/ch2-2-7-closing.m4a',
+    clipStart: 0.8,
+    fallbackDuration: 8.2,
+  },
+];
+
 /* ==================== Chương 3 ==================== */
 
 export const CH3_3_1_1_STEPS: readonly TimelineStep[] = [

@@ -193,7 +193,7 @@ export function SceneCh1Opening({ scrollRef, isActive }: SceneCh1OpeningProps) {
       {/* Section 1: Bìa Chương 1 — 2 bàn tay tách ra lộ tiêu đề */}
       <div ref={coverTrackRef} className="ch1-cover-track">
         <section className="ch1-cover-sticky" aria-labelledby="heading-ch1-cover">
-          <FigmaStage>
+          <FigmaStage safeTop={130} safeBottom={890}>
             {/* Bàn tay phải + lá thư (578:142) */}
             <div
               className="ch1-hand-motion"
@@ -266,7 +266,7 @@ export function SceneCh1Opening({ scrollRef, isActive }: SceneCh1OpeningProps) {
           aria-label="Truông Bồn hôm nay"
           onClick={skipToEnd}
         >
-          <FigmaStage>
+          <FigmaStage safeTop={145} safeBottom={925}>
             {/* Tấm ảnh cũ Truông Bồn rơi nhẹ xuống vị trí */}
             <div
               className="ch1-photo-fall"
@@ -394,7 +394,7 @@ export function SceneCh1Table({ isActive }: SceneProps) {
       aria-label="Cuốn sổ tay trên bàn gỗ"
       onClick={skipToEnd}
     >
-      <FigmaStage>
+      <FigmaStage safeTop={110} safeBottom={900}>
         <FsImage
           className="fs-reveal"
           style={{ ['--d' as string]: '0.2s' }}
@@ -441,7 +441,7 @@ export function SceneCh1Notebook({ isActive, isOpen, onOpenLetter }: SceneCh1Not
       aria-label="Lá thư gấp tư trong cuốn sổ"
       onClick={skipToEnd}
     >
-      <FigmaStage>
+      <FigmaStage safeTop={48} safeBottom={955}>
         <FsImage src={img('ch1-notebook.png')} alt="Cuốn sổ tay cũ mở ra" x={217} y={56} W={1082} H={779} />
         {isOpen ? (
           <FsImage

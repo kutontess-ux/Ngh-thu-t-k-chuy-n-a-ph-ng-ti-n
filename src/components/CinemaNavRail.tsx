@@ -22,41 +22,39 @@ const MILESTONES: NavMilestone[] = [
   { label: 'Chương 1 · Miền ký ức', sceneIndex: -4, matchRange: [-4, -4], chapterStart: true },
   { label: 'Cuốn sổ trên bàn gỗ', sceneIndex: -3, matchRange: [-3, -3] },
   { label: 'Lá thư gấp tư', sceneIndex: -2, matchRange: [-2, -1] },
-  // Chương 2 (0..18)
-  { label: 'Chương 2 · Mùa hè đỏ lửa', sceneIndex: 0, matchRange: [0, 0], chapterStart: true },
-  { label: 'Đoàn xe qua Khe Giao', sceneIndex: 1, matchRange: [1, 1] },
-  { label: 'Bản đồ đường 15A', sceneIndex: 2, matchRange: [2, 2] },
-  { label: 'An & Cuốn vở của mẹ', sceneIndex: 3, matchRange: [3, 5] },
-  { label: 'Đêm sửa đường & Tư liệu', sceneIndex: 6, matchRange: [6, 7] },
-  { label: 'Xe sa lầy & Hợp sức đẩy xe', sceneIndex: 8, matchRange: [8, 10] },
-  { label: 'Gặp Minh & Những chuyến xe', sceneIndex: 11, matchRange: [11, 12] },
-  { label: 'Chiếc lược nhôm & Kỷ vật', sceneIndex: 13, matchRange: [13, 16] },
-  { label: 'Hốc đá · Bưu điện riêng', sceneIndex: 17, matchRange: [17, 18] },
-  // Chương 3 (19..31)
-  { label: 'Chương 3 · Ánh đèn pin', sceneIndex: 19, matchRange: [19, 19], chapterStart: true },
-  { label: 'Hốc đá ven đường', sceneIndex: 20, matchRange: [20, 20] },
-  { label: 'Tư liệu TNXP', sceneIndex: 21, matchRange: [21, 21] },
-  { label: 'Sinh hoạt lán nghỉ', sceneIndex: 22, matchRange: [22, 23] },
-  { label: 'Chiếc lược & Tiếng cười', sceneIndex: 24, matchRange: [24, 25] },
-  { label: 'Thư trong căn hầm', sceneIndex: 26, matchRange: [26, 27] },
-  { label: 'Lời hẹn hòa bình', sceneIndex: 28, matchRange: [28, 29] },
-  { label: 'Mưa lũ & Hốc đá trống', sceneIndex: 30, matchRange: [30, 31] },
-  // Chương 4 (32..45)
-  { label: 'Chương 4 · 30/10/1968', sceneIndex: 32, matchRange: [32, 32], chapterStart: true },
-  { label: 'Trong lán nghỉ', sceneIndex: 33, matchRange: [33, 35] },
-  { label: 'Căn hầm trú ẩn', sceneIndex: 36, matchRange: [36, 36] },
-  { label: 'Cuốn sổ & Thư tay', sceneIndex: 37, matchRange: [37, 37] },
-  { label: 'Hốc đá gửi thư', sceneIndex: 38, matchRange: [38, 38] },
-  { label: 'Rạng sáng 31/10', sceneIndex: 39, matchRange: [39, 39] },
-  { label: 'Trận bom B-52', sceneIndex: 40, matchRange: [40, 42] },
-  { label: 'Minh trở lại', sceneIndex: 43, matchRange: [43, 43] },
-  { label: 'Chiếc lược bạc', sceneIndex: 44, matchRange: [44, 44] },
-  { label: 'Tưởng niệm 13 liệt sĩ', sceneIndex: 45, matchRange: [45, 45] },
-  // Chương 5 (46..50)
-  { label: 'Chương 5 · Mùa hoa nở', sceneIndex: 46, matchRange: [46, 46], chapterStart: true },
-  { label: 'Truông Bồn hôm nay', sceneIndex: 47, matchRange: [47, 47] },
-  { label: 'Minh khép cuốn sổ', sceneIndex: 48, matchRange: [48, 49] },
-  { label: 'Lời tri ân', sceneIndex: 50, matchRange: [50, 50] },
+  // Chương 2 (0..12)
+  { label: 'Chương 2 · Bưu điện tuyến lửa', sceneIndex: 0, matchRange: [0, 0], chapterStart: true },
+  { label: 'Bản đồ đường 15A', sceneIndex: 1, matchRange: [1, 1] },
+  { label: 'Dây ảnh tuyến lửa 15A', sceneIndex: 2, matchRange: [2, 2] },
+  { label: 'An - 20 tuổi & Tư liệu TNXP', sceneIndex: 3, matchRange: [3, 4] },
+  { label: 'Đêm sửa đường & Xe sa lầy', sceneIndex: 5, matchRange: [5, 6] },
+  { label: 'Gặp Minh & Những chuyến xe', sceneIndex: 7, matchRange: [7, 8] },
+  { label: 'Chiếc lược nhôm & Dây ảnh kỷ vật', sceneIndex: 9, matchRange: [9, 10] },
+  { label: 'Hốc đá · Bưu điện riêng', sceneIndex: 11, matchRange: [11, 12] },
+  // Chương 3 (13..25)
+  { label: 'Chương 3 · Ánh đèn pin', sceneIndex: 13, matchRange: [13, 13], chapterStart: true },
+  { label: 'Hốc đá ven đường', sceneIndex: 14, matchRange: [14, 14] },
+  { label: 'Tư liệu TNXP', sceneIndex: 15, matchRange: [15, 15] },
+  { label: 'Sinh hoạt lán nghỉ', sceneIndex: 16, matchRange: [16, 17] },
+  { label: 'Chiếc lược & Tiếng cười', sceneIndex: 18, matchRange: [18, 19] },
+  { label: 'Thư trong căn hầm', sceneIndex: 20, matchRange: [20, 21] },
+  { label: 'Lời hẹn hòa bình', sceneIndex: 22, matchRange: [22, 23] },
+  { label: 'Mưa lũ & Hốc đá trống', sceneIndex: 24, matchRange: [24, 25] },
+  // Chương 4 (26..39)
+  { label: 'Chương 4 · 30/10/1968', sceneIndex: 26, matchRange: [26, 26], chapterStart: true },
+  { label: 'Trong lán nghỉ', sceneIndex: 27, matchRange: [27, 29] },
+  { label: 'Căn hầm trú ẩn', sceneIndex: 30, matchRange: [30, 30] },
+  { label: 'Cuốn sổ & Thư tay', sceneIndex: 31, matchRange: [31, 31] },
+  { label: 'Hốc đá gửi thư', sceneIndex: 32, matchRange: [32, 32] },
+  { label: 'Rạng sáng 31/10', sceneIndex: 33, matchRange: [33, 33] },
+  { label: 'Trận bom B-52', sceneIndex: 34, matchRange: [34, 36] },
+  { label: 'Minh trở lại', sceneIndex: 37, matchRange: [37, 37] },
+  { label: 'Chiếc lược bạc', sceneIndex: 38, matchRange: [38, 38] },
+  { label: 'Tưởng niệm 13 liệt sĩ', sceneIndex: 39, matchRange: [39, 39] },
+  // Chương 5 (40..43)
+  { label: 'Chương 5 · Mùa hoa nở', sceneIndex: 40, matchRange: [40, 40], chapterStart: true },
+  { label: 'Minh khép cuốn sổ', sceneIndex: 41, matchRange: [41, 42] },
+  { label: 'Lời tri ân', sceneIndex: 43, matchRange: [43, 43] },
 ];
 
 interface CinemaNavRailProps {
@@ -158,7 +156,7 @@ export function CinemaNavRail({ activeIndex, onSelectScene }: CinemaNavRailProps
               aria-current={isChapter2 ? 'true' : undefined}
               onClick={() => handleSelectChapter(CHAPTER_2_START_INDEX)}
             >
-              Chương 2 · Đường 15A
+              Chương 2 · Bưu điện tuyến lửa
             </button>
             <button
               type="button"
