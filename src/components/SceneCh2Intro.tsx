@@ -334,7 +334,7 @@ export function SceneCh2AnProfile({ scrollRef, isActive }: SceneCh2AnProfileProp
             <div
               className="ch2-dossier-copy-col"
               style={{
-                opacity: Math.min(1, 0.35 + progress * 1.4),
+                opacity: Math.min(1, 0.94 + progress * 0.06),
                 transform: `translate3d(0, ${(0.5 - progress) * 24}px, 0)`,
               }}
             >

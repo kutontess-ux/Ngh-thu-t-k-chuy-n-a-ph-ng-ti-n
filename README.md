@@ -1,6 +1,6 @@
 # Những bức thư không dấu bưu điện — Hướng dẫn tùy chỉnh & tự thay tài nguyên
 
-Website storytelling đa phương tiện (**Chương 3** & **Chương 4** — Truông Bồn 1968), xây dựng bằng **Vite + React 19 + TypeScript + CSS thuần**.
+Website storytelling đa phương tiện (**Chương 1 → Chương 5** — Truông Bồn 1968), xây dựng bằng **Vite + React 19 + TypeScript + CSS thuần**.
 
 ---
 
@@ -53,15 +53,15 @@ Website đã dựng sẵn bộ phát nhạc nền tự động trong [`src/hooks
 
 Toàn bộ ảnh nằm trong **`public/assets/images/`**. Bạn có thể thay nhanh bằng cách **giữ đúng tên file và đuôi file** (`.jpg` hoặc `.png`), sau đó kiểm tra lại bằng `Ctrl + Shift + R`.
 
-### A0. Tranh minh họa & Tư liệu Chương 2 (đồng bộ theo cấu trúc 19 frame `2.1` → `2.7.1`)
+### A0. Tranh minh họa & Tư liệu Chương 2 (13 phân cảnh cuộn parallax `2.0` → `2.11`)
 Toàn bộ ảnh Chương 2 được lưu với tiền tố `ch2-*` trong `public/assets/images/` để bạn thay dần bất kỳ lúc nào:
-- **Mở đầu & Khe Giao (`2.1`–`2.2`):** `ch2-hero-bg.png`, `ch2-smoke-deco.png`, `ch2-khe-giao-bg.png`, `ch2-doc-khe-giao.png`, `ch2-text-scroll-bg.png`.
-- **Bản đồ tương tác Đường 15A (`1.1`):** `ch2-map-paper-bg.png`, `ch2-map-base.png`, `ch2-map-route.png`, `ch2-map-photo-km0.png`, `ch2-map-photo-ql15a.png`, `ch2-map-photo-truongbon.png`, `ch2-map-photo-gateway.png`.
-- **Chân dung An, Cuốn vở mở & Tư liệu đôi (`2.3`–`2.3.2`):** `ch2-an-bg.png`, `ch2-an-portrait.png`, `ch2-mother-give.png`, `ch2-mother-hand.png`, `ch2-notebook-open.png`, `ch2-doc-a04-stakes.png`, `ch2-doc-uniform.png`.
-- **Đêm sửa đường & Tư liệu parallax 1 (`2.4`–`2.4.1`):** `ch2-night-road.png`, `ch2-doc-a03-bomb-crater.png`, `ch2-doc-a02-meeting.png`.
-- **Xe sa lầy, Hợp sức đẩy xe & Tư liệu đoàn xe (`2.5`–`2.5.4`):** `ch2-truck-bg.png`, `ch2-truck-obj1.png`, `ch2-truck-obj2.png`, `ch2-wheel-mud.png`, `ch2-wheel-zoom.png`, `ch2-doc-a09-convoy.png`, `ch2-doc-a12-dongloc-truck.png`.
-- **Chiếc lược nhôm & Dây ảnh kỷ vật (`2.6`–`2.6.3`):** `ch2-comb-scene.png`, `ch2-doc-comb-vothitan.png`, `ch2-doc-portrait-vothitan.png`, `ch2-doc-songbook-huong.png`, `ch2-doc-bicycle-truongbon.png` (khung `ch2-polaroid-frame.png`, kẹp `ch2-pin-a.png`/`ch2-pin-b.png`, dây `ch2-clothesline-rope.png`).
-- **Hốc đá "Bưu điện riêng" & Kết Chương 2 (`2.7`–`2.7.1`):** `ch2-rock-postbox.png`, `ch2-text-scroll-bg.png`.
+- **Nền giấy & Loang màu nước chung:** `ch2-map-paper-bg.png`, `ch2-bg-wash-warm.png`, `ch2-bg-wash-soft.png`, `ch2-paper-strip.png`, `ch2-deco-star.png`, `ch2-deco-notebook-corner.png`.
+- **Mở đầu & Khe Giao (`2.0`–`2.0.1`):** `ch2-khe-giao-bg.png`, `ch2-smoke-deco.png`.
+- **Bản đồ tương tác Đường 15A (`2.1`–`2.1.4`):** `ch2-map-base.png`, `ch2-map-route.png`, `ch2-map-photo-km0.png`, `ch2-map-photo-ql15a.png`, `ch2-map-photo-truongbon.png`, `ch2-map-photo-gateway.png`.
+- **Nhân vật & Tư liệu TNXP (`2.3`–`2.4`, `2.7`):** `ch2-char-an.png`, `ch2-char-minh.png`, `ch2-doc-a04-stakes.png`, `ch2-doc-uniform.png`, `ch2-doc-a02-meeting.png`, `ch2-doc-a03-bomb-crater.png`, `ch2-doc-a12-dongloc-truck.png`, `ch2-doc-a09-convoy.png`.
+- **Truyện tranh Xe sa lầy (`2.5`–`2.5.4`):** `ch2-comic-2-5-0.png`, `ch2-comic-2-5-1.png`, `ch2-comic-2-5-2-bg.png`, `ch2-comic-2-5-2-char.png`, `ch2-comic-2-5-3-minh.png`, `ch2-comic-2-5-4-an.png`.
+- **Trao lược nhôm & Hốc đá (`2.8`–`2.11`):** `ch2-comb-hand-left.png`, `ch2-comb-hand-right.png`, `ch2-rock-crevice.png`.
+- **Dây ảnh tư liệu (`2.2` & `2.9`):** `ch2-doc-a08-dongloc-road.png`, `ch2-doc-15a-aerial.png`, `ch2-doc-comb-vothitan.png`, `ch2-doc-portrait-vothitan.png`, `ch2-doc-songbook-huong.png`, `ch2-doc-bicycle-truongbon.png` (khung `ch2-polaroid-frame.png`, kẹp `ch2-pin-a.png`/`ch2-pin-b.png`, dây `ch2-clothesline-rope.png`).
 
 ### A. Tranh minh họa Chương 3 (đang dùng bản vẽ màu nước)
 | Cảnh | Nội dung | Đường dẫn file | File code tham chiếu |

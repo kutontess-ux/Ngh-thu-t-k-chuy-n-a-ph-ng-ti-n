@@ -49,7 +49,7 @@ export function SceneCh2NightRoadDocs({ scrollRef, isActive }: SceneCh2NightRoad
           <div
             className="ch2-editorial-copy-box"
             style={{
-              opacity: Math.min(1, 0.4 + progress * 1.3),
+              opacity: Math.min(1, 0.94 + progress * 0.06),
               transform: `translate3d(0, ${(0.5 - progress) * 22}px, 0)`,
             }}
           >
@@ -168,7 +168,7 @@ export function SceneCh2MinhKeptWord({ scrollRef, isActive }: SceneCh2MinhKeptWo
           <div
             className="ch2-editorial-copy-box"
             style={{
-              opacity: 0.7 + copyP * 0.3,
+              opacity: 0.94 + copyP * 0.06,
               transform: `translate3d(0, ${(1 - copyP) * 26 - progress * 14}px, 0)`,
             }}
           >

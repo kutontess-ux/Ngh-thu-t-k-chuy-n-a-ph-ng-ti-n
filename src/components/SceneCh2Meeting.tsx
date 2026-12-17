@@ -185,7 +185,7 @@ export function SceneCh2MeetCharacters({ scrollRef, isActive }: SceneCh2MeetChar
             <div
               className="ch2-meet-side ch2-meet-side--left"
               style={{
-                opacity: 0.25 + effectiveEnter * 0.75,
+                opacity: 0.85 + effectiveEnter * 0.15,
                 transform: `translate3d(${(1 - effectiveEnter) * -90}px, 0, 0)`,
               }}
             >
@@ -222,7 +222,7 @@ export function SceneCh2MeetCharacters({ scrollRef, isActive }: SceneCh2MeetChar
             <div
               className="ch2-meet-side ch2-meet-side--right"
               style={{
-                opacity: 0.25 + effectiveEnter * 0.75,
+                opacity: 0.85 + effectiveEnter * 0.15,
                 transform: `translate3d(${(1 - effectiveEnter) * 90}px, 0, 0)`,
               }}
             >
