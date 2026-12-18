@@ -223,7 +223,10 @@ export const CH2_2_2B_CUES: readonly TimedCue[] = [
 ];
 
 export const CH2_2_5_1_STEPS: readonly TimelineStep[] = [
-  { fallbackDuration: 3.4 },
+  {
+    src: 'assets/audio/ch2-2-3-minh-help.m4a',
+    fallbackDuration: 3.3,
+  },
   { fallbackDuration: 2.6 },
 ];
 
@@ -238,8 +241,8 @@ export const CH2_2_5_2_STEPS: readonly TimelineStep[] = [
 export const CH2_2_3_MINH_BUBBLE_CUES: readonly TimedCue[] = [
   {
     text: '— Mấy o ơi, giúp tui một tay với, hàng vào mặt trận gấp lắm\u00A0rồi!',
-    startSec: 0.1,
-    endSec: 3.0,
+    startSec: 0.05,
+    endSec: 3.1,
   },
 ];
 
@@ -270,13 +273,19 @@ export const CH2_2_3_NARRATE_CUES: readonly TimedCue[] = [
 ];
 
 export const CH2_2_5_3_STEPS: readonly TimelineStep[] = [
-  { fallbackDuration: 3.2 },
+  {
+    src: 'assets/audio/ch2-2-4-minh-intro.m4a',
+    fallbackDuration: 5.0,
+  },
   {
     src: 'assets/audio/ch2-2-4-an-name.m4a',
     clipStart: 0.8,
     fallbackDuration: 5.7,
   },
-  { fallbackDuration: 2.4 },
+  {
+    src: 'assets/audio/ch2-2-4-minh-promise.m4a',
+    fallbackDuration: 2.35,
+  },
 ];
 
 export const CH2_2_5_4_STEPS: readonly TimelineStep[] = [
@@ -289,9 +298,14 @@ export const CH2_2_5_4_STEPS: readonly TimelineStep[] = [
 
 export const CH2_2_4_MINH_1_CUES: readonly TimedCue[] = [
   {
-    text: '— May có mấy o, không thì tui còn nằm đây dài dài! Tui tên Minh. Còn o tên\u00A0chi?',
-    startSec: 0.1,
-    endSec: 2.9,
+    text: '— May có mấy o, không thì tui còn nằm đây dài dài!',
+    startSec: 0.05,
+    endSec: 2.85,
+  },
+  {
+    text: 'Tui tên Minh. Còn o tên\u00A0chi?',
+    startSec: 3.0,
+    endSec: 4.85,
   },
 ];
 
@@ -306,8 +320,8 @@ export const CH2_2_4_AN_CUES: readonly TimedCue[] = [
 export const CH2_2_4_MINH_2_CUES: readonly TimedCue[] = [
   {
     text: '— Bữa mô quay ra, tui lại ghé thăm mấy\u00A0o!',
-    startSec: 0.1,
-    endSec: 2.1,
+    startSec: 0.05,
+    endSec: 2.2,
   },
 ];
 
@@ -343,7 +357,10 @@ export const CH2_2_6_0_STEPS: readonly TimelineStep[] = [
 ];
 
 export const CH2_2_6_2_STEPS: readonly TimelineStep[] = [
-  { fallbackDuration: 2.2 },
+  {
+    src: 'assets/audio/ch2-2-5-minh-comb.m4a',
+    fallbackDuration: 2.25,
+  },
   {
     src: 'assets/audio/ch2-2-5-an-tease.m4a',
     clipStart: 0.7,
@@ -373,8 +390,8 @@ export const CH2_2_5_INTRO_CUES: readonly TimedCue[] = [
 export const CH2_2_5_MINH_CUES: readonly TimedCue[] = [
   {
     text: '— Tặng o, coi như có cái mà\u00A0nhớ.',
-    startSec: 0.1,
-    endSec: 1.9,
+    startSec: 0.05,
+    endSec: 2.1,
   },
 ];
 
@@ -413,7 +430,10 @@ export const CH2_2_7_1_STEPS: readonly TimelineStep[] = [
     clipStart: 0.5,
     fallbackDuration: 5.0,
   },
-  { fallbackDuration: 2.3 },
+  {
+    src: 'assets/audio/ch2-2-6-minh-postbox.m4a',
+    fallbackDuration: 2.1,
+  },
   {
     src: 'assets/audio/ch2-2-6-no-stamp.m4a',
     clipStart: 0.5,
@@ -460,8 +480,8 @@ export const CH2_2_6_AN_CUES: readonly TimedCue[] = [
 export const CH2_2_6_MINH_CUES: readonly TimedCue[] = [
   {
     text: '— Rứa là bọn mình có bưu điện riêng rồi\u00A0hè?',
-    startSec: 0.1,
-    endSec: 2.0,
+    startSec: 0.05,
+    endSec: 1.95,
   },
 ];
 
@@ -496,7 +516,10 @@ export const CH2_2_5_COMIC_STEPS: readonly TimelineStep[] = [
     clipStart: 13.15,
     fallbackDuration: 16.3,
   },
-  { fallbackDuration: 3.4 },
+  {
+    src: 'assets/audio/ch2-2-3-minh-help.m4a',
+    fallbackDuration: 3.3,
+  },
   { fallbackDuration: 2.6 },
 ];
 
@@ -506,13 +529,19 @@ export const CH2_2_6_MEET_STEPS: readonly TimelineStep[] = [
     clipStart: 0.8,
     fallbackDuration: 13.9,
   },
-  { fallbackDuration: 3.2 },
+  {
+    src: 'assets/audio/ch2-2-4-minh-intro.m4a',
+    fallbackDuration: 5.0,
+  },
   {
     src: 'assets/audio/ch2-2-4-an-name.m4a',
     clipStart: 0.8,
     fallbackDuration: 5.7,
   },
-  { fallbackDuration: 2.4 },
+  {
+    src: 'assets/audio/ch2-2-4-minh-promise.m4a',
+    fallbackDuration: 2.35,
+  },
 ];
 
 export const CH2_2_8_COMB_STEPS: readonly TimelineStep[] = [
@@ -521,7 +550,10 @@ export const CH2_2_8_COMB_STEPS: readonly TimelineStep[] = [
     clipStart: 0.8,
     fallbackDuration: 11.2,
   },
-  { fallbackDuration: 2.2 },
+  {
+    src: 'assets/audio/ch2-2-5-minh-comb.m4a',
+    fallbackDuration: 2.25,
+  },
   {
     src: 'assets/audio/ch2-2-5-an-tease.m4a',
     clipStart: 0.7,
@@ -546,7 +578,10 @@ export const CH2_2_10_POSTBOX_STEPS: readonly TimelineStep[] = [
     clipStart: 0.5,
     fallbackDuration: 5.0,
   },
-  { fallbackDuration: 2.3 },
+  {
+    src: 'assets/audio/ch2-2-6-minh-postbox.m4a',
+    fallbackDuration: 2.1,
+  },
   {
     src: 'assets/audio/ch2-2-6-no-stamp.m4a',
     clipStart: 0.5,
