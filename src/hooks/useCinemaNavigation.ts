@@ -4,8 +4,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 //   0..3 Chương 1, 4..16 Chương 2, 17..30 Chương 3, 31..44 Chương 4, 45..48 Chương 5.
 // App.tsx works with "story" indices = global - SCENE_INDEX_OFFSET, so Ch2–Ch4
 // indices stay 0..40; Chương 1 is -4..-1 and Chương 5 is 41..44.
-export const SCENE_INDEX_OFFSET = 4;
-export const TOTAL_SCENES = 49;
+export const SCENE_INDEX_OFFSET = 5;
+export const TOTAL_SCENES = 50;
+export const COVER_SCENE_INDEX = -5;
 export const CHAPTER_1_START_INDEX = -4;
 export const CHAPTER_2_START_INDEX = 0;
 export const CHAPTER_3_START_INDEX = 13;

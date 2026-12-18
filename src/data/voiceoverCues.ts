@@ -667,7 +667,9 @@ export const CH3_3_2_3_STEPS: readonly TimelineStep[] = [
     fallbackDuration: 7.7,
   },
   {
-    fallbackDuration: 2.4,
+    src: 'assets/audio/ch3-3-2-3-friend-tease.m4a',
+    clipStart: 1.0,
+    fallbackDuration: 4.5,
   },
   {
     src: 'assets/audio/ch3-3-2-3-an-reply.m4a',
@@ -698,7 +700,7 @@ export const CH3_3_2_3_LEFT_BUBBLE_CUES: readonly TimedCue[] = [
   {
     text: 'Dạo ni có người thương rồi hay răng mà chăm chải tóc\u00A0rứa?',
     startSec: 0.1,
-    endSec: 2.2,
+    endSec: 3.2,
   },
 ];
 
@@ -1049,7 +1051,13 @@ export const CH4_4_0_CUES: readonly TimedCue[] = [
   },
 ];
 
-export const CH4_MEAL_BEAT1_STEPS: readonly TimelineStep[] = [{ fallbackDuration: 2.0 }];
+export const CH4_MEAL_BEAT1_STEPS: readonly TimelineStep[] = [
+  {
+    src: 'assets/audio/ch4-4-1-beat1.m4a',
+    clipStart: 0.0,
+    fallbackDuration: 3.8,
+  },
+];
 export const CH4_MEAL_BEAT2_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch4-4-1-beat2.m4a',
@@ -1058,7 +1066,11 @@ export const CH4_MEAL_BEAT2_STEPS: readonly TimelineStep[] = [
   },
 ];
 export const CH4_MEAL_BEAT3_STEPS: readonly TimelineStep[] = [
-  { fallbackDuration: 1.9 },
+  {
+    src: 'assets/audio/ch4-4-1-beat3-friend.m4a',
+    clipStart: 0.0,
+    fallbackDuration: 3.8,
+  },
   {
     src: 'assets/audio/ch4-4-1-beat3.m4a',
     clipStart: 0.4,
@@ -1070,14 +1082,14 @@ export const CH4_MEAL_LEFT_1_2_CUES: readonly TimedCue[] = [
   {
     text: 'Sau ni về nhà mi định mần chi',
     startSec: 0.1,
-    endSec: 1.9,
+    endSec: 2.6,
   },
 ];
 export const CH4_MEAL_LEFT_3_CUES: readonly TimedCue[] = [
   {
     text: 'Rứa cí anh lái xe nớ của mi thì răng',
     startSec: 0.1,
-    endSec: 1.8,
+    endSec: 2.6,
   },
 ];
 export const CH4_MEAL_RIGHT_2_CUES: readonly TimedCue[] = [

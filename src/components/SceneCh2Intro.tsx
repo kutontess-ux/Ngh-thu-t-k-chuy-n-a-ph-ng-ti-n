@@ -73,7 +73,6 @@ export function SceneCh2Opening({ scrollRef, isActive }: SceneCh2OpeningProps) {
                 transform: `translate3d(-50%, calc(-50% - ${progress * 80}px), 0)`,
               }}
             >
-              <p className="ch2-chapter-kicker">CHƯƠNG 2 · ĐƯỜNG 15A, THÁNG 7/1968</p>
               <h1 id="heading-ch2-2-0" className="ch2-opening-title">
                 Bưu điện giữa tuyến lửa
               </h1>

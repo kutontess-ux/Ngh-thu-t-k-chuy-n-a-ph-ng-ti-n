@@ -19,7 +19,7 @@ export function SceneMemorial({ scrollRef, isActive }: SceneMemorialProps) {
       >
         <div className="scene-memorial-inner">
           <h2 id="heading-memorial" className="sr-only">
-            Tưởng niệm 13 liệt sĩ Truông Bồn và nhân chứng Bà Trần Thị Thông
+            Tưởng niệm 13 liệt sĩ Truông Bồn
           </h2>
 
           <TimedTypewriterText
@@ -39,18 +39,6 @@ export function SceneMemorial({ scrollRef, isActive }: SceneMemorialProps) {
               loading="lazy"
             />
             <figcaption className="memorial-caption">Bộ chân dung 13 liệt sĩ Truông Bồn</figcaption>
-          </figure>
-
-          <figure className="memorial-figure">
-            <img
-              src="./assets/images/memorial-tran-thi-thong.png"
-              alt="Chân dung Bà Trần Thị Thông — nhân chứng lịch sử, tiểu đội trưởng sống sót duy nhất của Tiểu đội 2, Đại đội 317 tại Truông Bồn"
-              className="memorial-photo-witness"
-              width={839}
-              height={580}
-              loading="lazy"
-            />
-            <figcaption className="memorial-caption">Bà Trần Thị Thông.</figcaption>
           </figure>
 
           <footer className="editorial-footer">

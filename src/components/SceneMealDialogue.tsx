@@ -8,6 +8,7 @@ import {
   CH4_MEAL_RIGHT_3_CUES,
 } from '../data/voiceoverCues';
 import { useSyncedTimeline } from '../hooks/useSyncedTimeline';
+import { assetUrl } from '../utils/assetUrl';
 import { TimedTypewriterText } from './TimedTypewriterText';
 
 export type DialogueBeat = 1 | 2 | 3;
@@ -43,7 +44,7 @@ export function SceneMealDialogue({ beat, isActive }: SceneMealDialogueProps) {
 
   return (
     <section
-      className="cinema-centered-parchment parchment-ch3"
+      className="meal-hut-scene parchment-ch3"
       aria-labelledby="heading-meal-dialogue"
       onClick={skipToEnd}
     >
@@ -51,30 +52,29 @@ export function SceneMealDialogue({ beat, isActive }: SceneMealDialogueProps) {
         Cuộc trò chuyện trong bữa cơm ngày 30 tháng 10 năm 1968
       </h2>
 
+      <img
+        src={assetUrl('assets/images/ch4-meal-hut.jpg')}
+        alt="Ba nữ thanh niên xung phong ngồi quây quần bên ngọn đèn dầu và nồi khoai trong lán nghỉ"
+        className="meal-hut-bg"
+      />
+
       <div
-        className="meal-stage"
+        className="meal-bubbles-layer"
         role="group"
         aria-label="Phân cảnh đối thoại bữa cơm giữa An và bạn đồng đội"
       >
-        <div className={`meal-bubble-left ${beat === 3 ? 'is-wide' : ''}`}>
-          <img src="./assets/images/bubble-left.png" alt="" />
-        </div>
-        <div className="meal-text-left" aria-live="polite">
+        <div className="ch2-bubble-card meal-card-left" aria-live="polite">
           <TimedTypewriterText
             as="span"
             cues={leftCues}
             currentTimeSec={leftTime}
             isComplete={leftDone}
+            className="ch2-bubble-text ch2-bubble-text--comic meal-card-text"
           />
         </div>
 
-        <div className={`meal-bubble-right ${rightShown ? 'is-shown' : ''}`}>
-          <img src="./assets/images/bubble-right.png" alt="" />
-        </div>
         <div
-          className={`meal-text-right ${rightShown ? 'is-shown' : ''} ${
-            beat === 3 ? 'is-beat-3' : ''
-          }`}
+          className={`ch2-bubble-card meal-card-right ${rightShown ? 'is-shown' : ''}`}
           aria-live="polite"
         >
           {beat >= 2 ? (
@@ -83,23 +83,9 @@ export function SceneMealDialogue({ beat, isActive }: SceneMealDialogueProps) {
               cues={rightCues}
               currentTimeSec={rightTime}
               isComplete={isDone}
+              className="ch2-bubble-text ch2-bubble-text--comic meal-card-text"
             />
           ) : null}
-        </div>
-
-        <div className="meal-char-friend">
-          <img
-            src="./assets/images/char-ban-cua-an.png"
-            alt="Bạn đồng đội của An đang ngồi ăn cơm trong lán nghỉ"
-          />
-        </div>
-
-        <div className="meal-prop-kitchen">
-          <img src="./assets/images/prop-bep-an.png" alt="Mâm cơm đơn sơ của tiểu đội" />
-        </div>
-
-        <div className="meal-char-an">
-          <img src="./assets/images/char-an.png" alt="An đang ngồi ăn cơm và trò chuyện" />
         </div>
       </div>
     </section>

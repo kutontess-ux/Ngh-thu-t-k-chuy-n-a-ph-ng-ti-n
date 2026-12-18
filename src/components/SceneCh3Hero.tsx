@@ -97,7 +97,6 @@ export function SceneCh3Hero({ scrollRef, isActive }: SceneCh3HeroProps) {
             </div>
 
             <div className="ch3-hero-title-wrap">
-              <span className="ch3-hero-eyebrow">Chương 3</span>
               <h1 id="heading-ch3" className="ch3-hero-title">
                 Những lá thư
                 <br />

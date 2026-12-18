@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   CH2_2_10_POSTBOX_STEPS,
   CH2_2_11_CLOSING_STEPS,
@@ -26,14 +26,28 @@ interface SceneCh2CombExchangeProps {
 
 export function SceneCh2CombExchange({ scrollRef, isActive }: SceneCh2CombExchangeProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
-  const progress = useElementScrollProgress(trackRef, scrollRef, isActive);
+  const [hasScrolledDown, setHasScrolledDown] = useState(false);
   const { stepIndex, stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH2_2_8_COMB_STEPS, {
     isActive,
   });
 
-  const enterP = Math.min(1, Math.max(0, (progress - 0.08) / 0.34));
-  const effectiveEnter = isDone || stepIndex >= 1 ? 1 : enterP;
-  const showOutro = isDone || stepIndex >= 3 || progress >= 0.56;
+  useEffect(() => {
+    if (!isActive) {
+      setHasScrolledDown(false);
+      return;
+    }
+    const el = scrollRef.current;
+    if (!el) return;
+    const onScroll = () => {
+      if (el.scrollTop > 20) {
+        setHasScrolledDown(true);
+      }
+    };
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => el.removeEventListener('scroll', onScroll);
+  }, [isActive, scrollRef]);
+
+  const showOutro = isDone || stepIndex >= 3 || hasScrolledDown;
 
   return (
     <div ref={scrollRef} className="cinema-scroll-layer ch2-scroll-layer">
@@ -72,18 +86,12 @@ export function SceneCh2CombExchange({ scrollRef, isActive }: SceneCh2CombExchan
           </div>
 
           <div className="ch2-comb-hands-stage">
-            <div
-              className="ch2-comb-col ch2-comb-col--left"
-              style={{
-                opacity: 0.2 + effectiveEnter * 0.8,
-                transform: `translate3d(${(1 - effectiveEnter) * -90}px, 0, 0)`,
-              }}
-            >
+            <div className="ch2-comb-col ch2-comb-col--left">
               <div className="ch2-bubble-card ch2-comb-speech">
                 <TimedTypewriterText
                   cues={CH2_2_5_MINH_CUES}
                   currentTimeSec={stepIndex === 1 ? stepTimeSec : stepIndex > 1 ? 999 : 0}
-                  isComplete={isDone || stepIndex > 1 || enterP > 0.45}
+                  isComplete={isDone || stepIndex > 1 || hasScrolledDown}
                   className="ch2-bubble-text ch2-bubble-text--comic"
                 />
               </div>
@@ -94,18 +102,12 @@ export function SceneCh2CombExchange({ scrollRef, isActive }: SceneCh2CombExchan
               />
             </div>
 
-            <div
-              className="ch2-comb-col ch2-comb-col--right"
-              style={{
-                opacity: 0.2 + effectiveEnter * 0.8,
-                transform: `translate3d(${(1 - effectiveEnter) * 90}px, 0, 0)`,
-              }}
-            >
+            <div className="ch2-comb-col ch2-comb-col--right">
               <div className="ch2-bubble-card ch2-comb-speech">
                 <TimedTypewriterText
                   cues={CH2_2_5_AN_CUES}
                   currentTimeSec={stepIndex === 2 ? stepTimeSec : stepIndex > 2 ? 999 : 0}
-                  isComplete={isDone || stepIndex > 2 || enterP > 0.65}
+                  isComplete={isDone || stepIndex > 2 || hasScrolledDown}
                   className="ch2-bubble-text ch2-bubble-text--comic"
                 />
               </div>
@@ -325,7 +327,7 @@ export function SceneCh2ClosingSplit({ scrollRef, isActive }: SceneCh2ClosingSpl
           </div>
 
           <p className="ch3-scroll-cue" aria-hidden="true">
-            Cuộn xuống để bước sang Chương 3 ↓
+            Cuộn xuống để tiếp tục ↓
           </p>
         </section>
       </div>

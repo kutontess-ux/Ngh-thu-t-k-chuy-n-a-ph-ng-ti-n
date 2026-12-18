@@ -7,6 +7,7 @@ import {
   SceneCh1Opening,
   SceneCh1Table,
 } from './components/SceneCh1Prologue';
+import { SceneCover } from './components/SceneCover';
 import {
   CH2_GALLERY_1_CARDS,
   CH2_GALLERY_2_CARDS,
@@ -71,7 +72,12 @@ import { SceneOpening } from './components/SceneOpening';
 import { SceneRockPostbox } from './components/SceneRockPostbox';
 import { AudioSettingsProvider } from './context/AudioSettingsContext';
 import { useBackgroundMusic } from './hooks/useBackgroundMusic';
-import { SCENE_INDEX_OFFSET, useCinemaNavigation } from './hooks/useCinemaNavigation';
+import {
+  CHAPTER_1_START_INDEX,
+  COVER_SCENE_INDEX,
+  SCENE_INDEX_OFFSET,
+  useCinemaNavigation,
+} from './hooks/useCinemaNavigation';
 
 // Map story states (-4..44) to stacked DOM layers (1.3/1.4 share -2, Ch4 meal 28..30 share 28)
 // Ch1 -4..-1 -> layers -4..-2, Ch2 0..12 -> layers 0..12, Ch3 13..26 -> layers 13..26,
@@ -237,8 +243,20 @@ function CinemaExperience() {
 
       <main
         className="cinema-viewport"
-        aria-label="Những bức thư không dấu bưu điện — Chương 1 đến Chương 5"
+        aria-label="Những bức thư không dấu bưu điện — Trang bìa đến Chương 5"
       >
+        {/* ==================== TRANG BÌA (Index -5) ==================== */}
+        <div
+          className={`${layerClass(COVER_SCENE_INDEX)} cinema-layer--cover`}
+          style={{ '--scene-dur': '1.25s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
+          aria-hidden={visualLayer !== COVER_SCENE_INDEX}
+        >
+          <SceneCover
+            isActive={activeIndex === COVER_SCENE_INDEX}
+            onEnterStory={() => goTo(CHAPTER_1_START_INDEX)}
+          />
+        </div>
+
         {/* ==================== CHƯƠNG 1 (Indices -4..-1) ==================== */}
         <div
           className={layerClass(-4)}
