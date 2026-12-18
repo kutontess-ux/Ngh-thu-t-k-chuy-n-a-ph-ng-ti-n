@@ -36,6 +36,11 @@ export function useCinemaNavigation({ isBlocked, scrollRefs }: UseCinemaNavigati
   const wheelAccRef = useRef(0);
   const wheelResetTimerRef = useRef(0);
   const boundaryHitTimeRef = useRef(0);
+  // Chặn quán tính touchpad: sau mỗi lần chuyển cảnh (hoặc chạm đáy/đỉnh khung cuộn),
+  // phần đuôi quán tính của cùng một cú vuốt không được phép chuyển thêm cảnh nữa.
+  const gestureConsumedRef = useRef(false);
+  const lastWheelTimeRef = useRef(0);
+  const lastWheelAbsRef = useRef(0);
   const touchStateRef = useRef<{
     startY: number;
     atTop: boolean;
@@ -55,6 +60,7 @@ export function useCinemaNavigation({ isBlocked, scrollRefs }: UseCinemaNavigati
       lockUntilRef.current = now + 950;
       wheelAccRef.current = 0;
       boundaryHitTimeRef.current = now;
+      gestureConsumedRef.current = true;
 
       // Sync scroll position on scrollable frames
       const targetScrollEl = getActiveScrollContainer(clamped);
@@ -93,9 +99,13 @@ export function useCinemaNavigation({ isBlocked, scrollRefs }: UseCinemaNavigati
   const goPrev = useCallback(() => {
     const current = activeIndexRef.current;
     if (current <= 0) return;
-    // Skip auto-advancing bombing/smoke/black scenes when stepping backward from S10 (38)
+    // Scenes 34..37 (Rạng sáng 31/10 → bom → khói → màn đen) tự chuyển tiếp bằng timer.
+    // Khi lùi từ 35..38, nhảy thẳng về 33 (Hốc đá gửi thư) để không phát lại trận bom
+    // rồi bị đẩy ngược về S10 (vòng lặp).
+    const autoSeqStart = 35 + SCENE_INDEX_OFFSET;
     const s10 = 38 + SCENE_INDEX_OFFSET;
-    const target = current === s10 ? 34 + SCENE_INDEX_OFFSET : current - 1;
+    const target =
+      current >= autoSeqStart && current <= s10 ? 33 + SCENE_INDEX_OFFSET : current - 1;
     commitIndex(target, 'backward');
   }, [commitIndex]);
 
@@ -114,6 +124,7 @@ export function useCinemaNavigation({ isBlocked, scrollRefs }: UseCinemaNavigati
       if ((atTop && !wasAtTop) || (atBottom && !wasAtBottom)) {
         boundaryHitTimeRef.current = performance.now();
         wheelAccRef.current = 0;
+        gestureConsumedRef.current = true;
       }
       wasAtTop = atTop;
       wasAtBottom = atBottom;
@@ -139,6 +150,20 @@ export function useCinemaNavigation({ isBlocked, scrollRefs }: UseCinemaNavigati
       const scrollEl = getActiveScrollContainer(idx);
       const now = performance.now();
 
+      // Nhận biết cú vuốt mới: có khoảng nghỉ, lực cuộn tăng vọt, hoặc nấc chuột lăn đều
+      // (đuôi quán tính touchpad thì luôn giảm dần nên không lọt qua các điều kiện này).
+      const absDelta = Math.abs(event.deltaY);
+      const gapMs = now - lastWheelTimeRef.current;
+      const lastAbs = lastWheelAbsRef.current;
+      const isSteadyMouseNotch =
+        event.deltaMode !== 0 || (absDelta >= 50 && absDelta >= lastAbs && now >= lockUntilRef.current);
+      if (gapMs > 220 || absDelta > lastAbs * 1.6 + 8 || isSteadyMouseNotch) {
+        gestureConsumedRef.current = false;
+      }
+      lastWheelTimeRef.current = now;
+      lastWheelAbsRef.current = absDelta;
+      const isInertiaTail = gestureConsumedRef.current;
+
       // Scrollable frames (0: Ch3 Hero, 2: Ch3 Doc Parallax, 13: Ch4 Opening, 26: Ch4 Memorial)
       if (scrollEl) {
         const atTop = scrollEl.scrollTop <= 2;
@@ -146,7 +171,7 @@ export function useCinemaNavigation({ isBlocked, scrollRefs }: UseCinemaNavigati
 
         if (event.deltaY > 0 && atBottom && idx < TOTAL_SCENES - 1) {
           event.preventDefault();
-          if (now < lockUntilRef.current) return;
+          if (now < lockUntilRef.current || isInertiaTail) return;
           if (now - boundaryHitTimeRef.current < 260) return;
           wheelAccRef.current += event.deltaY;
           resetWheelAccSoon();
@@ -158,7 +183,7 @@ export function useCinemaNavigation({ isBlocked, scrollRefs }: UseCinemaNavigati
 
         if (event.deltaY < 0 && atTop && idx > 0) {
           event.preventDefault();
-          if (now < lockUntilRef.current) return;
+          if (now < lockUntilRef.current || isInertiaTail) return;
           if (now - boundaryHitTimeRef.current < 260) return;
           wheelAccRef.current += event.deltaY;
           resetWheelAccSoon();
@@ -174,7 +199,7 @@ export function useCinemaNavigation({ isBlocked, scrollRefs }: UseCinemaNavigati
 
       // Fixed fullscreen cinema scenes: wheel triggers scene transitions only
       event.preventDefault();
-      if (now < lockUntilRef.current) return;
+      if (now < lockUntilRef.current || isInertiaTail) return;
       if (Math.abs(event.deltaY) < 2) return;
 
       if (

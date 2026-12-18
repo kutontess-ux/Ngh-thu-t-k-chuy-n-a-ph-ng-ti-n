@@ -47,6 +47,9 @@ export function SceneCh2CombExchange({ scrollRef, isActive }: SceneCh2CombExchan
     return () => el.removeEventListener('scroll', onScroll);
   }, [isActive, scrollRef]);
 
+  // Hiện lần lượt: lời dẫn → bóng thoại Minh → bóng thoại An → đoạn kết
+  const showMinhBubble = isDone || stepIndex >= 1 || hasScrolledDown;
+  const showAnBubble = isDone || stepIndex >= 2 || hasScrolledDown;
   const showOutro = isDone || stepIndex >= 3 || hasScrolledDown;
 
   return (
@@ -87,7 +90,7 @@ export function SceneCh2CombExchange({ scrollRef, isActive }: SceneCh2CombExchan
 
           <div className="ch2-comb-hands-stage">
             <div className="ch2-comb-col ch2-comb-col--left">
-              <div className="ch2-bubble-card ch2-comb-speech">
+              <div className={`ch2-bubble-card ch2-comb-speech ${showMinhBubble ? 'is-shown' : ''}`}>
                 <TimedTypewriterText
                   cues={CH2_2_5_MINH_CUES}
                   currentTimeSec={stepIndex === 1 ? stepTimeSec : stepIndex > 1 ? 999 : 0}
@@ -103,7 +106,7 @@ export function SceneCh2CombExchange({ scrollRef, isActive }: SceneCh2CombExchan
             </div>
 
             <div className="ch2-comb-col ch2-comb-col--right">
-              <div className="ch2-bubble-card ch2-comb-speech">
+              <div className={`ch2-bubble-card ch2-comb-speech ${showAnBubble ? 'is-shown' : ''}`}>
                 <TimedTypewriterText
                   cues={CH2_2_5_AN_CUES}
                   currentTimeSec={stepIndex === 2 ? stepTimeSec : stepIndex > 2 ? 999 : 0}

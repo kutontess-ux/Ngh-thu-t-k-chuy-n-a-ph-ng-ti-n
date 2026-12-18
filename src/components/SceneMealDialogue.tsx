@@ -37,6 +37,8 @@ export function SceneMealDialogue({ beat, isActive }: SceneMealDialogueProps) {
 
   const leftTime = beat === 2 ? 999 : stepIndex === 0 ? stepTimeSec : 999;
   const leftDone = beat === 2 || isDone || (beat === 3 && stepIndex > 0);
+  // Nhịp 1: chỉ hiện bóng thoại khi lời thoại bắt đầu chạy (tránh khung trống ~1s)
+  const leftShown = beat >= 2 || isDone || stepIndex > 0 || stepTimeSec > 0;
 
   const rightShown = beat === 2 || (beat === 3 && (isDone || stepIndex >= 1));
   const rightTime =
@@ -63,7 +65,10 @@ export function SceneMealDialogue({ beat, isActive }: SceneMealDialogueProps) {
         role="group"
         aria-label="Phân cảnh đối thoại bữa cơm giữa An và bạn đồng đội"
       >
-        <div className="ch2-bubble-card meal-card-left" aria-live="polite">
+        <div
+          className={`ch2-bubble-card meal-card-left ${leftShown ? 'is-shown' : ''}`}
+          aria-live="polite"
+        >
           <TimedTypewriterText
             as="span"
             cues={leftCues}

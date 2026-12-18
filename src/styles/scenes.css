@@ -416,9 +416,16 @@
   justify-self: center;
   width: fit-content;
   max-width: min(44vw, 540px);
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.97);
   transition:
     opacity 0.45s ease,
     transform 0.55s var(--ease-out-smooth);
+}
+
+.meal-card-left.is-shown {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .meal-card-right {
@@ -1176,14 +1183,16 @@ button.top-chapter-brand {
 
 .ch3-hero-title-wrap {
   position: absolute;
-  left: 33%;
-  top: 28%;
+  left: 50%;
+  top: 50%;
   width: max-content;
-  max-width: 64vw;
+  max-width: 92vw;
+  text-align: center;
   z-index: 4;
   pointer-events: none;
   opacity: var(--title-p, 0);
-  transform: translate3d(0, calc((1 - var(--title-p, 0)) * 88px), 0);
+  /* Căn giữa màn hình; vẫn giữ hiệu ứng trồi lên 88px khi cuộn */
+  transform: translate3d(-50%, calc(-50% + (1 - var(--title-p, 0)) * 88px), 0);
   will-change: transform, opacity;
 }
 
@@ -1202,8 +1211,9 @@ button.top-chapter-brand {
   margin: 0;
   font-family: var(--font-title-signature);
   font-weight: 400;
-  font-size: clamp(2.55rem, 4.95vw, 4.45rem);
-  line-height: 1.34;
+  font-size: clamp(3.2rem, 6.2vw, 5.6rem);
+  line-height: 1.3;
+  /* Luôn đúng 2 dòng theo thẻ <br />, không tự xuống dòng thêm */
   white-space: nowrap;
   color: #130d07;
   text-shadow: 0 2px 18px rgba(255, 240, 198, 0.55);
@@ -1396,12 +1406,8 @@ button.top-chapter-brand {
 }
 
 @media (min-width: 769px) and (max-width: 1180px) {
-  .ch3-hero-title-wrap {
-    left: clamp(18%, 26vw, 31%);
-    max-width: 76vw;
-  }
   .ch3-hero-title {
-    font-size: clamp(2.1rem, 4.3vw, 3.6rem);
+    font-size: clamp(2.8rem, 6vw, 4.6rem);
   }
 }
 
@@ -1415,6 +1421,7 @@ button.top-chapter-brand {
     top: 30%;
     width: auto;
     max-width: none;
+    transform: translate3d(0, calc((1 - var(--title-p, 0)) * 88px), 0);
     padding: 1rem 1.15rem;
     border-radius: 14px;
     background: radial-gradient(
@@ -2285,6 +2292,13 @@ button.top-chapter-brand {
       rgba(235, 225, 175, 0.72) 48%,
       transparent 100%
     );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 769px) {
+  /* Tiêu đề Ánh đèn pin vẫn căn giữa khi tắt hiệu ứng chuyển động */
+  .ch3-hero-stage .ch3-hero-title-wrap {
+    transform: translate(-50%, -50%);
   }
 }
 
@@ -4377,6 +4391,20 @@ button.top-chapter-brand {
 
 .ch2-comb-speech {
   width: fit-content;
+  /* Ẩn cho tới lượt nói (vẫn giữ chỗ để bố cục không bị nhảy) */
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 12px, 0) scale(0.96);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s var(--ease-out-smooth),
+    visibility 0.55s ease;
+}
+
+.ch2-comb-speech.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .ch2-comb-col--left .ch2-comb-speech {
