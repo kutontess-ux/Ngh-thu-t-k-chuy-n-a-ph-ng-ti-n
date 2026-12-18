@@ -92,7 +92,10 @@ export function CinemaNavRail({ activeIndex, onSelectScene }: CinemaNavRailProps
     clearAutoplayBlocked,
     previewBgmName,
     setPreviewBgmFile,
+    textMode,
+    toggleTextMode,
   } = useAudioSettings();
+  const isInstantText = textMode === 'instant';
   const bgmInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -220,6 +223,30 @@ export function CinemaNavRail({ activeIndex, onSelectScene }: CinemaNavRailProps
             {isMuted ? '🔇' : '🔊'}
           </span>
           <span className="audio-control-label">{audioLabel}</span>
+        </button>
+
+        <button
+          type="button"
+          className={`audio-control-btn text-mode-btn ${isInstantText ? 'is-instant' : ''}`}
+          aria-pressed={isInstantText}
+          aria-label={
+            isInstantText
+              ? 'Chữ: Hiện ngay cả câu. Bấm để chuyển sang chữ chạy từng chữ'
+              : 'Chữ: Chạy từng chữ theo giọng đọc. Bấm để chuyển sang hiện ngay cả câu'
+          }
+          title={
+            isInstantText
+              ? 'Đang hiện ngay cả câu — bấm để chữ chạy theo giọng đọc'
+              : 'Đang chạy từng chữ — bấm để hiện ngay cả câu'
+          }
+          onClick={toggleTextMode}
+        >
+          <span className="audio-control-icon" aria-hidden="true">
+            {isInstantText ? '⚡' : '✍️'}
+          </span>
+          <span className="audio-control-label">
+            {isInstantText ? 'Chữ: Hiện ngay' : 'Chữ: Từng chữ'}
+          </span>
         </button>
 
         {import.meta.env.DEV && (

@@ -1,6 +1,27 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 
+/**
+ * Chế độ hiển thị chữ:
+ * - 'typewriter': chữ chạy từng ký tự khớp với giọng đọc (mặc định)
+ * - 'instant': mỗi câu hiện đủ ngay khi tới lượt (giống hội thoại trong game)
+ */
+export type TextMode = 'typewriter' | 'instant';
+
+const TEXT_MODE_STORAGE_KEY = 'nbt-text-mode';
+
+function readStoredTextMode(): TextMode {
+  try {
+    return window.localStorage.getItem(TEXT_MODE_STORAGE_KEY) === 'instant'
+      ? 'instant'
+      : 'typewriter';
+  } catch {
+    return 'typewriter';
+  }
+}
+
 interface AudioSettingsContextValue {
+  textMode: TextMode;
+  toggleTextMode: () => void;
   isMuted: boolean;
   toggleMuted: () => void;
   isAutoplayBlocked: boolean;
@@ -25,6 +46,19 @@ export function AudioSettingsProvider({ children }: { children: React.ReactNode 
   const [previewBgmUrl, setPreviewBgmUrl] = useState<string | null>(null);
   const [previewBgmName, setPreviewBgmName] = useState<string | null>(null);
   const previewBgmUrlRef = useRef<string | null>(null);
+  const [textMode, setTextMode] = useState<TextMode>(readStoredTextMode);
+
+  const toggleTextMode = useCallback(() => {
+    setTextMode((prev) => {
+      const next: TextMode = prev === 'instant' ? 'typewriter' : 'instant';
+      try {
+        window.localStorage.setItem(TEXT_MODE_STORAGE_KEY, next);
+      } catch {
+        // Bỏ qua nếu trình duyệt chặn localStorage (chế độ ẩn danh...)
+      }
+      return next;
+    });
+  }, []);
 
   const setPreviewBgmFile = useCallback((file: File | null) => {
     if (previewBgmUrlRef.current) {
@@ -108,6 +142,8 @@ export function AudioSettingsProvider({ children }: { children: React.ReactNode 
   return (
     <AudioSettingsContext.Provider
       value={{
+        textMode,
+        toggleTextMode,
         isMuted,
         toggleMuted,
         isAutoplayBlocked,

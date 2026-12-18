@@ -2359,6 +2359,20 @@ button.top-chapter-brand {
   color: inherit;
 }
 
+/* Chế độ "Hiện ngay": cả câu hiện ra với một nhịp mờ dần ngắn */
+.tw-instant {
+  animation: tw-instant-in 0.28s ease-out;
+}
+
+@keyframes tw-instant-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .tw-tail {
   opacity: 0.62;
   transition: opacity 80ms linear;
@@ -2399,6 +2413,11 @@ button.top-chapter-brand {
     border-color 0.2s ease,
     background-color 0.2s ease,
     box-shadow 0.2s ease;
+}
+
+.text-mode-btn.is-instant {
+  border-color: var(--color-accent-gold);
+  color: var(--color-accent-gold);
 }
 
 .bgm-preview-btn,

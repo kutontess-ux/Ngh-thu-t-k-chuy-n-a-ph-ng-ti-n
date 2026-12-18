@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useAudioSettings } from '../context/AudioSettingsContext';
 
 export interface TimedCue {
   text: string;
@@ -35,6 +36,7 @@ export function TimedTypewriterText({
   as = 'p',
   className,
 }: TimedTypewriterTextProps) {
+  const { textMode } = useAudioSettings();
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -66,6 +68,28 @@ export function TimedTypewriterText({
 
   if (prefersReducedMotion || isComplete) {
     return <Tag className={className}>{prepared.fullText}</Tag>;
+  }
+
+  // Chế độ "Hiện ngay": mỗi câu hiện trọn vẹn khi tới lượt (vẫn theo nhịp giọng đọc),
+  // thay vì chạy từng ký tự. Câu chưa tới lượt vẫn giữ chỗ (trong suốt) để bố cục không nhảy.
+  if (textMode === 'instant') {
+    return (
+      <Tag className={className} aria-label={prepared.fullText}>
+        {prepared.cueGraphemes.map((cue, idx) => {
+          const text = cue.graphemes.join('');
+          const isRevealed = currentTimeSec > cue.startSec;
+          return isRevealed ? (
+            <span key={`${idx}-shown`} className="tw-shown tw-instant" aria-hidden="true">
+              {text}
+            </span>
+          ) : (
+            <span key={`${idx}-pending`} className="tw-pending" aria-hidden="true">
+              {text}
+            </span>
+          );
+        })}
+      </Tag>
+    );
   }
 
   let revealedCount = 0;
