@@ -18,13 +18,18 @@ import { assetUrl } from '../utils/assetUrl';
 import { TimedTypewriterText } from './TimedTypewriterText';
 
 /* ==================== 3.5.1: Promise Quote + Hoa Mua & Letter Artwork (Sequential Scroll + Queued Audio) ==================== */
-const CH3_PROMISE_LEAD_STEPS = [CH3_3_5_1_STEPS[0]] as const;
-const CH3_PROMISE_VOICES: Record<'reply', QueuedVoiceClip> = {
+const CH3_PROMISE_VOICES: Record<'lead' | 'reply', QueuedVoiceClip> = {
+  lead: {
+    src: CH3_3_5_1_STEPS[0].src,
+    clipStart: CH3_3_5_1_STEPS[0].clipStart,
+    clipEnd: CH3_3_5_1_STEPS[0].clipEnd,
+    durationSec: CH3_3_5_1_STEPS[0].fallbackDuration,
+  },
   reply: {
-    src: 'assets/audio/ch3-3-5-2-and-3-6-1a.m4a',
-    clipStart: 11.8,
-    clipEnd: 14.8,
-    durationSec: 3.0,
+    src: CH3_3_5_1_STEPS[1].src,
+    clipStart: CH3_3_5_1_STEPS[1].clipStart,
+    clipEnd: CH3_3_5_1_STEPS[1].clipEnd,
+    durationSec: CH3_3_5_1_STEPS[1].fallbackDuration,
   },
 };
 
@@ -44,15 +49,11 @@ export function SceneCh3Promise({ scrollRef, isActive }: SceneCh3PromiseProps) {
 
   const replyShown = p >= 0.48;
 
-  const { stepTimeSec: leadTimeSec, isDone: leadDone } = useSyncedTimeline(
-    CH3_PROMISE_LEAD_STEPS,
-    { isActive: isActive && progress < 0.48 },
-  );
-
   const { times, done, enqueue } = useQueuedDialogueAudio(CH3_PROMISE_VOICES, isActive);
 
   useEffect(() => {
     if (!isActive) return;
+    enqueue('lead');
     if (replyShown) enqueue('reply');
   }, [isActive, replyShown, enqueue]);
 
@@ -81,8 +82,8 @@ export function SceneCh3Promise({ scrollRef, isActive }: SceneCh3PromiseProps) {
             <TimedTypewriterText
               as="blockquote"
               cues={CH3_3_5_1_LEAD_CUES}
-              currentTimeSec={leadTimeSec}
-              isComplete={leadDone || p >= 0.42}
+              currentTimeSec={times.lead}
+              isComplete={done.lead}
               className="ch3-promise-quote ch3-quote-lead"
             />
 
