@@ -12,6 +12,15 @@ import {
   CH5_5_4_STEPS,
 } from '../data/voiceoverCues';
 import { useSyncedTimeline } from '../hooks/useSyncedTimeline';
+import {
+  fetchRemoteReaderLetters,
+  formatLetterDate,
+  loadLocalReaderLetters,
+  mergeReaderLetters,
+  saveLocalReaderLetters,
+  submitReaderLetter,
+  type ReaderLetter,
+} from '../utils/readerLettersApi';
 import { FigmaStage, FsImage, FsText, PAPER_STYLE, img, type CropSpec } from './FigmaStage';
 import { TimedTypewriterText } from './TimedTypewriterText';
 
@@ -459,35 +468,6 @@ const STAMPS: { src: string; text: string }[] = [
 ];
 const STAMP_STEP = 370;
 
-const READER_LETTERS_STORAGE_KEY = 'truongbon-reader-letters-v1';
-
-interface ReaderLetter {
-  id: string;
-  author: string;
-  message: string;
-  createdAt: string;
-}
-
-function loadReaderLetters(): ReaderLetter[] {
-  if (typeof window === 'undefined') return [];
-  try {
-    const raw = window.localStorage.getItem(READER_LETTERS_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (item): item is ReaderLetter =>
-        Boolean(item) &&
-        typeof item.id === 'string' &&
-        typeof item.author === 'string' &&
-        typeof item.message === 'string' &&
-        typeof item.createdAt === 'string',
-    );
-  } catch {
-    return [];
-  }
-}
-
 function StampColumn({ offset, hidden }: { offset: number; hidden?: boolean }) {
   return (
     <>
@@ -619,8 +599,11 @@ export function SceneCh5Tribute({ isActive }: SceneProps) {
   const [feedbackTab, setFeedbackTab] = useState<'write' | 'saved'>('write');
   const [author, setAuthor] = useState('');
   const [message, setMessage] = useState('');
-  const [letters, setLetters] = useState<ReaderLetter[]>(() => loadReaderLetters());
+  const [letters, setLetters] = useState<ReaderLetter[]>(() => loadLocalReaderLetters());
   const [recentSavedId, setRecentSavedId] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isLoadingRemote, setIsLoadingRemote] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState('');
   const [shareStatus, setShareStatus] = useState('');
   const shareTimerRef = useRef<number | null>(null);
 
@@ -638,6 +621,27 @@ export function SceneCh5Tribute({ isActive }: SceneProps) {
   }, [isActive, isDone]);
 
   useEffect(() => {
+    if (!isActive && !isFeedbackOpen) return;
+    let cancelled = false;
+    setIsLoadingRemote(true);
+    void fetchRemoteReaderLetters()
+      .then((remote) => {
+        if (cancelled || !remote) return;
+        setLetters((prev) => {
+          const merged = mergeReaderLetters(remote, prev);
+          saveLocalReaderLetters(merged);
+          return merged;
+        });
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoadingRemote(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isActive, isFeedbackOpen]);
+
+  useEffect(() => {
     return () => {
       if (shareTimerRef.current !== null) {
         window.clearTimeout(shareTimerRef.current);
@@ -647,34 +651,47 @@ export function SceneCh5Tribute({ isActive }: SceneProps) {
 
   const persistLetters = (next: ReaderLetter[]) => {
     setLetters(next);
-    try {
-      window.localStorage.setItem(READER_LETTERS_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // Ignore storage quota errors
-    }
+    saveLocalReaderLetters(next);
   };
 
-  const handleSubmitLetter = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmitLetter = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const trimmed = message.trim();
-    if (!trimmed) return;
-    const now = new Date();
-    const formattedDate = now.toLocaleDateString('vi-VN', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-    });
-    const newLetter: ReaderLetter = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      author: author.trim() || 'Một bạn đọc',
+    if (!trimmed || isSubmitting) return;
+    const tempId = `local-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const cleanAuthor = author.trim() || 'Một bạn đọc';
+    const optimisticLetter: ReaderLetter = {
+      id: tempId,
+      author: cleanAuthor,
       message: trimmed,
-      createdAt: formattedDate,
+      createdAt: formatLetterDate(new Date().toISOString()),
+      synced: false,
     };
-    persistLetters([newLetter, ...letters]);
+    persistLetters([optimisticLetter, ...letters]);
     setAuthor('');
     setMessage('');
-    setRecentSavedId(newLetter.id);
+    setRecentSavedId(tempId);
     setFeedbackTab('saved');
+
+    setIsSubmitting(true);
+    setSubmitStatus('Đang gửi vào sổ lưu bút...');
+    const result = await submitReaderLetter({
+      author: cleanAuthor,
+      message: trimmed,
+    });
+    setIsSubmitting(false);
+
+    if (result.status === 'synced') {
+      setLetters((prev) => {
+        const updated = prev.map((item) => (item.id === tempId ? result.letter : item));
+        saveLocalReaderLetters(updated);
+        return updated;
+      });
+      setRecentSavedId(result.letter.id);
+      setSubmitStatus('Đã gửi vào sổ lưu bút ✓');
+    } else {
+      setSubmitStatus('Đã lưu trên máy (chưa đồng bộ mạng)');
+    }
   };
 
   const handleDeleteLetter = (id: string) => {
@@ -830,14 +847,14 @@ export function SceneCh5Tribute({ isActive }: SceneProps) {
                 />
                 <div className="ch5-feedback-actions">
                   <span className="ch5-feedback-hint">
-                    Lưu trên trình duyệt của bạn như một mẩu thư kỷ niệm
+                    Lời nhắn sẽ được lưu vào sổ lưu bút chung của dự án
                   </span>
                   <button
                     type="submit"
                     className="ch5-feedback-submit"
-                    disabled={!message.trim()}
+                    disabled={!message.trim() || isSubmitting}
                   >
-                    Gửi mẩu thư
+                    {isSubmitting ? 'Đang gửi...' : 'Gửi mẩu thư'}
                   </button>
                 </div>
               </form>
@@ -846,7 +863,14 @@ export function SceneCh5Tribute({ isActive }: SceneProps) {
                 className="ch5-saved-notes-list"
                 onWheel={(event) => event.stopPropagation()}
               >
-                {letters.length === 0 ? (
+                {submitStatus ? (
+                  <p className="ch5-feedback-status" role="status">
+                    {submitStatus}
+                  </p>
+                ) : null}
+                {isLoadingRemote && letters.length === 0 ? (
+                  <p className="ch5-notes-empty">Đang tải sổ lưu bút...</p>
+                ) : letters.length === 0 ? (
                   <p className="ch5-notes-empty">
                     Chưa có mẩu thư nào được lưu. Hãy viết lời nhắn đầu tiên của bạn nhé!
                   </p>
@@ -859,14 +883,16 @@ export function SceneCh5Tribute({ isActive }: SceneProps) {
                       <div className="ch5-note-meta">
                         <strong className="ch5-note-author">{item.author}</strong>
                         <span className="ch5-note-date">{item.createdAt}</span>
-                        <button
-                          type="button"
-                          className="ch5-note-delete"
-                          aria-label={`Xóa mẩu thư của ${item.author}`}
-                          onClick={() => handleDeleteLetter(item.id)}
-                        >
-                          ×
-                        </button>
+                        {!item.synced ? (
+                          <button
+                            type="button"
+                            className="ch5-note-delete"
+                            aria-label={`Xóa mẩu thư của ${item.author}`}
+                            onClick={() => handleDeleteLetter(item.id)}
+                          >
+                            ×
+                          </button>
+                        ) : null}
                       </div>
                       <p className="ch5-note-message">{item.message}</p>
                     </article>

@@ -6074,6 +6074,18 @@ button.top-chapter-brand {
   padding-right: 4px;
 }
 
+.ch5-feedback-status {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(184, 132, 56, 0.14);
+  border: 1px solid rgba(184, 132, 56, 0.36);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: #4f2a0e;
+  text-align: center;
+}
+
 .ch5-notes-empty {
   margin: auto 0;
   text-align: center;
