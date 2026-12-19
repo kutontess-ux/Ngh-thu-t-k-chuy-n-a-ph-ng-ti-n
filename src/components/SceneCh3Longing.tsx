@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import {
   CH3_3_5_1_LEAD_CUES,
   CH3_3_5_1_REPLY_CUES,
@@ -10,59 +11,95 @@ import {
   CH3_3_6_2_CUES,
   CH3_3_6_2_STEPS,
 } from '../data/voiceoverCues';
+import { useElementScrollProgress } from '../hooks/useElementScrollProgress';
+import { useQueuedDialogueAudio, type QueuedVoiceClip } from '../hooks/useQueuedDialogueAudio';
 import { useSyncedTimeline } from '../hooks/useSyncedTimeline';
 import { assetUrl } from '../utils/assetUrl';
 import { TimedTypewriterText } from './TimedTypewriterText';
 
-/* ==================== 3.5.1: Promise Quote + Hoa Mua & Letter Artwork ==================== */
+/* ==================== 3.5.1: Promise Quote + Hoa Mua & Letter Artwork (Sequential Scroll + Queued Audio) ==================== */
+const CH3_PROMISE_LEAD_STEPS = [CH3_3_5_1_STEPS[0]] as const;
+const CH3_PROMISE_VOICES: Record<'reply', QueuedVoiceClip> = {
+  reply: {
+    src: 'assets/audio/ch3-3-5-2-and-3-6-1a.m4a',
+    clipStart: 11.8,
+    clipEnd: 14.8,
+    durationSec: 3.0,
+  },
+};
+
 interface SceneCh3PromiseProps {
+  scrollRef: React.RefObject<HTMLDivElement | null>;
   isActive: boolean;
 }
 
-export function SceneCh3Promise({ isActive }: SceneCh3PromiseProps) {
-  const { stepIndex, stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH3_3_5_1_STEPS, {
-    isActive,
-  });
+export function SceneCh3Promise({ scrollRef, isActive }: SceneCh3PromiseProps) {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const progress = useElementScrollProgress(trackRef, scrollRef, isActive);
 
-  const leadDone = isDone || stepIndex > 0;
-  const replyShown = isDone || stepIndex >= 1;
-  const replyTime = isDone ? 999 : stepIndex === 1 ? stepTimeSec : 0;
+  const reducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const p = reducedMotion ? 1 : progress;
+
+  const replyShown = p >= 0.48;
+
+  const { stepTimeSec: leadTimeSec, isDone: leadDone } = useSyncedTimeline(
+    CH3_PROMISE_LEAD_STEPS,
+    { isActive: isActive && progress < 0.48 },
+  );
+
+  const { times, done, enqueue } = useQueuedDialogueAudio(CH3_PROMISE_VOICES, isActive);
+
+  useEffect(() => {
+    if (!isActive) return;
+    if (replyShown) enqueue('reply');
+  }, [isActive, replyShown, enqueue]);
 
   return (
-    <section
-      className={`cinema-illustrated-scene ch3-quote-scene ${isActive ? 'is-scene-entered' : ''}`}
-      aria-labelledby="heading-ch3-3-5-1"
-      onClick={skipToEnd}
-    >
-      <h2 id="heading-ch3-3-5-1" className="sr-only">
-        Lời hẹn ngày hòa bình trên con đường Truông Bồn
-      </h2>
+    <div ref={scrollRef} className="cinema-scroll-layer">
+      <div ref={trackRef} className="ch3-promise-track">
+        <section
+          className={`cinema-illustrated-scene ch3-quote-scene ch3-promise-sticky ${
+            isActive ? 'is-scene-entered' : ''
+          }`}
+          aria-labelledby="heading-ch3-3-5-1"
+        >
+          <h2 id="heading-ch3-3-5-1" className="sr-only">
+            Lời hẹn ngày hòa bình trên con đường Truông Bồn
+          </h2>
 
-      <img
-        src={assetUrl('assets/images/ch3-3-5-1-letter-hoamua.jpg')}
-        alt="Trang giấy vở gấp tư đặt cạnh nhành hoa mua tím, chiếc lược nhôm và cây bút máy trên mặt bàn gỗ"
-        className="cinema-artwork-bg cinema-ken-burns ch3-promise-art"
-      />
+          <img
+            src={assetUrl('assets/images/ch3-3-5-1-letter-hoamua.jpg')}
+            alt="Trang giấy vở gấp tư đặt cạnh nhành hoa mua tím, chiếc lược nhôm và cây bút máy trên mặt bàn gỗ"
+            className="cinema-artwork-bg cinema-ken-burns ch3-promise-art"
+          />
 
-      <div className="ch3-promise-scrim" aria-hidden="true" />
+          <div className="ch3-promise-scrim" aria-hidden="true" />
 
-      <div className="ch3-promise-layout">
-        <TimedTypewriterText
-          as="blockquote"
-          cues={CH3_3_5_1_LEAD_CUES}
-          currentTimeSec={stepIndex === 0 ? stepTimeSec : 999}
-          isComplete={leadDone}
-          className="ch3-promise-quote ch3-quote-lead"
-        />
+          <div className="ch3-promise-layout">
+            <TimedTypewriterText
+              as="blockquote"
+              cues={CH3_3_5_1_LEAD_CUES}
+              currentTimeSec={leadTimeSec}
+              isComplete={leadDone || p >= 0.42}
+              className="ch3-promise-quote ch3-quote-lead"
+            />
 
-        <TimedTypewriterText
-          cues={CH3_3_5_1_REPLY_CUES}
-          currentTimeSec={replyTime}
-          isComplete={isDone}
-          className={`ch3-promise-quote ch3-quote-reply ${replyShown ? 'is-shown' : ''}`}
-        />
+            <TimedTypewriterText
+              cues={CH3_3_5_1_REPLY_CUES}
+              currentTimeSec={replyShown ? times.reply : 0}
+              isComplete={done.reply}
+              className={`ch3-promise-quote ch3-quote-reply ${replyShown ? 'is-shown' : ''}`}
+            />
+          </div>
+
+          <p className="ch3-scroll-cue" aria-hidden="true">
+            Cuộn để xem lời đáp ({replyShown ? '2 / 2' : '1 / 2'}) ↓
+          </p>
+        </section>
       </div>
-    </section>
+    </div>
   );
 }
 

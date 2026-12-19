@@ -362,7 +362,7 @@ export function SceneCh5Opening({ scrollRef, isActive }: ScrollSceneProps) {
 
 /* ==================== 5.2 Minh khép cuốn sổ (Figma 673:494) ==================== */
 export function SceneCh5OldMinh({ isActive }: SceneProps) {
-  const { stepIndex, stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH5_5_2_STEPS, {
+  const { stepIndex, stepTimeSec, isDone } = useSyncedTimeline(CH5_5_2_STEPS, {
     isActive,
   });
   const bubbleShown = isDone || stepIndex >= 2;
@@ -372,7 +372,6 @@ export function SceneCh5OldMinh({ isActive }: SceneProps) {
       className="fs-layer"
       style={PAPER_STYLE}
       aria-label="Minh khép lại cuốn sổ"
-      onClick={skipToEnd}
     >
       <FigmaStage safeTop={100} safeBottom={1024}>
         <FsImage
@@ -455,10 +454,39 @@ const STAMPS: { src: string; text: string }[] = [
   { src: 'ch5-4-photo-1.png', text: 'Đài tưởng niệm Khu di tích lịch sử Quốc gia Truông Bồn' },
   { src: 'ch5-4-photo-2.png', text: 'Nhà tưởng niệm và Bia ghi danh 13 liệt sĩ TNXP Truông Bồn' },
   { src: 'ch5-4-photo-3.png', text: 'Tượng đài Thanh niên xung phong tại Truông Bồn' },
-  { src: 'ch5-4-photo-5.png', text: 'Cụm tượng đài 10 nữ anh hùng liệt sĩ TNXP Ngã ba Đồng Lộc' },
+  { src: 'ch5-4-photo-5.png?v=2', text: 'Cụm tượng đài 10 nữ anh hùng liệt sĩ TNXP Ngã ba Đồng Lộc' },
   { src: 'ch5-4-photo-6.png', text: 'Tượng đài Chiến thắng tại Khu di tích Ngã ba Đồng Lộc' },
 ];
 const STAMP_STEP = 370;
+
+const READER_LETTERS_STORAGE_KEY = 'truongbon-reader-letters-v1';
+
+interface ReaderLetter {
+  id: string;
+  author: string;
+  message: string;
+  createdAt: string;
+}
+
+function loadReaderLetters(): ReaderLetter[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(READER_LETTERS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (item): item is ReaderLetter =>
+        Boolean(item) &&
+        typeof item.id === 'string' &&
+        typeof item.author === 'string' &&
+        typeof item.message === 'string' &&
+        typeof item.createdAt === 'string',
+    );
+  } catch {
+    return [];
+  }
+}
 
 function StampColumn({ offset, hidden }: { offset: number; hidden?: boolean }) {
   return (
@@ -479,32 +507,386 @@ function StampColumn({ offset, hidden }: { offset: number; hidden?: boolean }) {
   );
 }
 
+function CreditsContent({ hidden }: { hidden?: boolean }) {
+  return (
+    <div className="ch5-credits-block" aria-hidden={hidden || undefined}>
+      <div className="ch5-credits-bottom-spacer" aria-hidden="true" />
+
+      <section className="ch5-credits-section ch5-credits-center">
+        <h2 className="ch5-credits-h1">GHI NHẬN ĐÓNG GÓP</h2>
+        <h3 className="ch5-credits-h2">NHỮNG LÁ THƯ KHÔNG DẤU BƯU ĐIỆN</h3>
+        <p className="ch5-credits-subtitle">
+          <em>Website kể chuyện tương tác</em>
+        </p>
+        <p className="ch5-credits-body">
+          Một dự án kể chuyện lấy cảm hứng từ lịch sử Truông Bồn năm 1968, được phát triển thông qua
+          câu chuyện hư cấu về An và Minh. Từ nghiên cứu tư liệu, xây dựng kịch bản đến minh họa và
+          thiết kế trải nghiệm tương tác, sản phẩm là kết quả của quá trình sáng tạo và thực hiện
+          tập thể.
+        </p>
+      </section>
+
+      <hr className="ch5-credits-divider" />
+
+      <section className="ch5-credits-section ch5-credits-center">
+        <h3 className="ch5-credits-h3">ĐỘI NGŨ THỰC HIỆN</h3>
+        <p className="ch5-credits-role">Thành Viên Nhóm 1</p>
+        <ul className="ch5-credits-names">
+          <li>Nguyễn Phương Dung</li>
+          <li>Nguyễn Hồng Thùy Dung</li>
+          <li>Đỗ Thanh Thảo</li>
+          <li>Nguyễn Quang Tấn</li>
+          <li>Phan Thị Nhật Linh</li>
+          <li>Nguyễn Ngọc Linh</li>
+        </ul>
+      </section>
+
+      <section className="ch5-credits-section ch5-credits-center">
+        <h3 className="ch5-credits-h3">CỐ VẤN HỌC THUẬT</h3>
+        <p className="ch5-credits-advisor">ThS. Nguyễn Thu Trang</p>
+      </section>
+
+      <section className="ch5-credits-section">
+        <h3 className="ch5-credits-h3 ch5-credits-center">TƯ LIỆU VÀ NGUỒN THAM KHẢO</h3>
+        <ul className="ch5-credits-refs">
+          <li>Báo Điện tử Chính phủ – Tư liệu về Khu di tích lịch sử Truông Bồn.</li>
+          <li>
+            Bảo tàng Lịch sử quốc gia – <em>Khúc tráng ca Truông Bồn</em> (2016).
+          </li>
+          <li>
+            Báo Nghệ An – Tư liệu về những lá thư của liệt sĩ Hoàng Kim Giao và các hiện vật tại
+            Truông Bồn.
+          </li>
+          <li>
+            Báo Dân trí – Các bài viết về lịch sử, hiện vật và câu chuyện tình yêu trên tuyến lửa
+            Truông Bồn.
+          </li>
+          <li>
+            Nguyễn Minh Châu – <em>Những vùng trời khác nhau</em> (1970), có truyện ngắn{' '}
+            <em>Mảnh trăng cuối rừng</em>.
+          </li>
+          <li>
+            Các tài liệu nghiên cứu về nghệ thuật kể chuyện, cấu trúc kịch bản và học tập đa phương
+            tiện được liệt kê trong báo cáo dự án.
+          </li>
+        </ul>
+        <p className="ch5-credits-note">
+          <strong>LƯU Ý:</strong> Câu chuyện và nhân vật được xây dựng hư cấu, lấy cảm hứng từ bối
+          cảnh, tư liệu lịch sử và những chất liệu có thật về con người trong thời chiến.
+        </p>
+      </section>
+
+      <section className="ch5-credits-section">
+        <h3 className="ch5-credits-h3 ch5-credits-center">LỜI CẢM ƠN</h3>
+        <p className="ch5-credits-body">
+          Nhóm xin trân trọng cảm ơn ThS. Nguyễn Thu Trang đã hướng dẫn, định hướng và đóng góp
+          những ý kiến quý báu trong quá trình thực hiện dự án.
+        </p>
+        <p className="ch5-credits-body">
+          Cảm ơn các cơ quan báo chí, đơn vị lưu trữ, tác giả và những nguồn tư liệu đã góp phần
+          cung cấp chất liệu lịch sử cho quá trình nghiên cứu và sáng tạo.
+        </p>
+      </section>
+
+      <hr className="ch5-credits-divider" />
+
+      <section className="ch5-credits-section">
+        <h3 className="ch5-credits-h3 ch5-credits-center">LỜI NHẮN GỬI</h3>
+        <p className="ch5-credits-body">
+          Cảm ơn bạn đã dành thời gian khám phá câu chuyện. Đằng sau những trang thư là những tình
+          cảm, ước mơ và nỗi niềm từng hiện hữu trong những năm tháng chiến tranh. Bởi đã có biết bao
+          con người bình dị từng yêu thương, chờ đợi và âm thầm cống hiến, dù tên tuổi không được
+          lưu lại trong những trang sử. Nhưng chính họ, cùng những điều lớn lao mà họ đã làm, đã
+          góp phần tạo nên cuộc sống bình yên hôm nay.
+        </p>
+        <p className="ch5-credits-body">
+          Mong rằng những ký ức ấy sẽ nhắc chúng ta biết trân trọng hơn hiện tại, trân trọng những
+          người đang ở bên mình.
+        </p>
+        <p className="ch5-credits-cta-line">
+          Hôm nay, hãy dành một lời yêu thương cho người bạn trân quý và cùng chia sẻ câu chuyện này
+          để những giá trị đẹp tiếp tục được lan tỏa.
+        </p>
+      </section>
+    </div>
+  );
+}
+
 export function SceneCh5Tribute({ isActive }: SceneProps) {
-  const { stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH5_5_4_STEPS, { isActive });
+  const { stepTimeSec, isDone } = useSyncedTimeline(CH5_5_4_STEPS, { isActive });
+  const [showAfterCredits, setShowAfterCredits] = useState(false);
+  const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
+  const [feedbackTab, setFeedbackTab] = useState<'write' | 'saved'>('write');
+  const [author, setAuthor] = useState('');
+  const [message, setMessage] = useState('');
+  const [letters, setLetters] = useState<ReaderLetter[]>(() => loadReaderLetters());
+  const [recentSavedId, setRecentSavedId] = useState<string | null>(null);
+  const [shareStatus, setShareStatus] = useState('');
+  const shareTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!isActive) {
+      setIsFeedbackOpen(false);
+      setShowAfterCredits(false);
+      return;
+    }
+    if (!isDone) return;
+    const timer = window.setTimeout(() => {
+      setShowAfterCredits(true);
+    }, 1800);
+    return () => window.clearTimeout(timer);
+  }, [isActive, isDone]);
+
+  useEffect(() => {
+    return () => {
+      if (shareTimerRef.current !== null) {
+        window.clearTimeout(shareTimerRef.current);
+      }
+    };
+  }, []);
+
+  const persistLetters = (next: ReaderLetter[]) => {
+    setLetters(next);
+    try {
+      window.localStorage.setItem(READER_LETTERS_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage quota errors
+    }
+  };
+
+  const handleSubmitLetter = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const trimmed = message.trim();
+    if (!trimmed) return;
+    const now = new Date();
+    const formattedDate = now.toLocaleDateString('vi-VN', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    });
+    const newLetter: ReaderLetter = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      author: author.trim() || 'Một bạn đọc',
+      message: trimmed,
+      createdAt: formattedDate,
+    };
+    persistLetters([newLetter, ...letters]);
+    setAuthor('');
+    setMessage('');
+    setRecentSavedId(newLetter.id);
+    setFeedbackTab('saved');
+  };
+
+  const handleDeleteLetter = (id: string) => {
+    persistLetters(letters.filter((item) => item.id !== id));
+  };
+
+  const showShareFeedback = (text: string) => {
+    setShareStatus(text);
+    if (shareTimerRef.current !== null) {
+      window.clearTimeout(shareTimerRef.current);
+    }
+    shareTimerRef.current = window.setTimeout(() => {
+      shareTimerRef.current = null;
+      setShareStatus('');
+    }, 2600);
+  };
+
+  const handleShare = async () => {
+    const url = window.location.href;
+    const shareData = {
+      title: 'Những Bức Thư Không Dấu Bưu Điện — Truông Bồn 1968',
+      text: 'Cùng khám phá câu chuyện tương tác lấy cảm hứng từ lịch sử Truông Bồn năm 1968.',
+      url,
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
+    } catch {
+      // User cancelled or share unavailable — fallback to clipboard below
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      showShareFeedback('Đã sao chép liên kết!');
+    } catch {
+      showShareFeedback('Hãy sao chép link trên thanh địa chỉ nhé!');
+    }
+  };
 
   return (
     <section
       className="fs-layer"
       style={PAPER_STYLE}
-      aria-label="Lời tri ân"
-      onClick={skipToEnd}
+      aria-label="Lời tri ân và ghi nhận đóng góp"
     >
-      <FigmaStage safeTop={140} safeBottom={890}>
-        <div className="fs-abs fs-stamp-window" style={{ left: 138, top: -220, width: 525, height: 1500 }}>
+      <FigmaStage height={1024} safeTop={60} safeBottom={964}>
+        <div
+          className="fs-abs fs-stamp-window"
+          style={{ left: 118, top: -180, width: 525, height: 1440 }}
+        >
           <div className="fs-stamp-track">
             <StampColumn offset={54 - STAMPS.length * STAMP_STEP} hidden />
             <StampColumn offset={54} />
             <StampColumn offset={54 + STAMPS.length * STAMP_STEP} hidden />
           </div>
         </div>
-        <FsText x={731} cy={520} width={504} className="is-static">
+
+        <FsText
+          x={731}
+          cy={520}
+          width={504}
+          className={`is-static ch5-tribute-intro ${showAfterCredits ? 'is-exiting' : ''}`}
+        >
           <TimedTypewriterText
             cues={CH5_5_4_CUES}
             currentTimeSec={stepTimeSec}
             isComplete={isDone}
           />
         </FsText>
+
+        {showAfterCredits ? (
+          <div
+            className="fs-abs ch5-credits-window"
+            style={{ left: 710, top: -40, width: 590, height: 1104 }}
+            aria-label="Ghi nhận đóng góp và lời nhắn gửi"
+          >
+            <div className="ch5-credits-track">
+              <CreditsContent />
+              <CreditsContent hidden />
+            </div>
+          </div>
+        ) : null}
       </FigmaStage>
+
+      <div
+        className="ch5-feedback-dock"
+        onClick={(event) => event.stopPropagation()}
+      >
+        {isFeedbackOpen ? (
+          <div className="ch5-feedback-popover" role="region" aria-label="Ghi nhận đóng góp">
+            <div className="ch5-feedback-header">
+              <div className="ch5-feedback-tabs" role="tablist" aria-label="Chế độ mẩu thư phản hồi">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={feedbackTab === 'write'}
+                  className={`ch5-feedback-tab ${feedbackTab === 'write' ? 'is-active' : ''}`}
+                  onClick={() => setFeedbackTab('write')}
+                >
+                  Viết lời nhắn
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={feedbackTab === 'saved'}
+                  className={`ch5-feedback-tab ${feedbackTab === 'saved' ? 'is-active' : ''}`}
+                  onClick={() => setFeedbackTab('saved')}
+                >
+                  Đã lưu ({letters.length})
+                </button>
+              </div>
+
+              <div className="ch5-feedback-header-right">
+                <button
+                  type="button"
+                  className="ch5-share-btn"
+                  onClick={() => void handleShare()}
+                >
+                  {shareStatus || 'Chia sẻ'}
+                </button>
+                <button
+                  type="button"
+                  className="ch5-feedback-close"
+                  aria-label="Đóng hộp ghi nhận đóng góp"
+                  onClick={() => setIsFeedbackOpen(false)}
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+
+            {feedbackTab === 'write' ? (
+              <form className="ch5-feedback-form" onSubmit={handleSubmitLetter}>
+                <input
+                  type="text"
+                  className="ch5-feedback-input"
+                  value={author}
+                  onChange={(event) => setAuthor(event.target.value)}
+                  maxLength={60}
+                  placeholder="Tên của bạn (không bắt buộc)"
+                  aria-label="Tên của bạn"
+                />
+                <textarea
+                  className="ch5-feedback-textarea"
+                  value={message}
+                  onChange={(event) => setMessage(event.target.value)}
+                  maxLength={320}
+                  rows={3}
+                  required
+                  placeholder="Gửi một lời yêu thương hoặc cảm nhận sau khi đọc câu chuyện..."
+                  aria-label="Lời nhắn gửi lại"
+                />
+                <div className="ch5-feedback-actions">
+                  <span className="ch5-feedback-hint">
+                    Lưu trên trình duyệt của bạn như một mẩu thư kỷ niệm
+                  </span>
+                  <button
+                    type="submit"
+                    className="ch5-feedback-submit"
+                    disabled={!message.trim()}
+                  >
+                    Gửi mẩu thư
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <div
+                className="ch5-saved-notes-list"
+                onWheel={(event) => event.stopPropagation()}
+              >
+                {letters.length === 0 ? (
+                  <p className="ch5-notes-empty">
+                    Chưa có mẩu thư nào được lưu. Hãy viết lời nhắn đầu tiên của bạn nhé!
+                  </p>
+                ) : (
+                  letters.map((item) => (
+                    <article
+                      key={item.id}
+                      className={`ch5-note-card ${item.id === recentSavedId ? 'is-recent' : ''}`}
+                    >
+                      <div className="ch5-note-meta">
+                        <strong className="ch5-note-author">{item.author}</strong>
+                        <span className="ch5-note-date">{item.createdAt}</span>
+                        <button
+                          type="button"
+                          className="ch5-note-delete"
+                          aria-label={`Xóa mẩu thư của ${item.author}`}
+                          onClick={() => handleDeleteLetter(item.id)}
+                        >
+                          ×
+                        </button>
+                      </div>
+                      <p className="ch5-note-message">{item.message}</p>
+                    </article>
+                  ))
+                )}
+              </div>
+            )}
+          </div>
+        ) : (
+          <button
+            type="button"
+            className="ch5-feedback-launcher"
+            onClick={() => setIsFeedbackOpen(true)}
+            aria-expanded={false}
+          >
+            <span aria-hidden="true">✉</span>
+            <span>Ghi nhận đóng góp{letters.length > 0 ? ` (${letters.length})` : ''}</span>
+          </button>
+        )}
+      </div>
     </section>
   );
 }

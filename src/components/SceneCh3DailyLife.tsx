@@ -15,6 +15,7 @@ import {
   CH3_3_3_CUES,
   CH3_3_3_STEPS,
 } from '../data/voiceoverCues';
+import { useQueuedDialogueAudio, type QueuedVoiceClip } from '../hooks/useQueuedDialogueAudio';
 import { useSyncedTimeline } from '../hooks/useSyncedTimeline';
 import { useElementScrollProgress } from '../hooks/useElementScrollProgress';
 import { assetUrl } from '../utils/assetUrl';
@@ -401,79 +402,113 @@ export function SceneCh3BarracksScaleIn({ isActive }: SceneCh3BarracksScaleInPro
   );
 }
 
-/* ==================== 3.2.3: Comb Tease Dialogue (Dissolve + Multi-step Voiceover) ==================== */
+/* ==================== 3.2.3: Comb Tease Dialogue (Sequential Scroll + Queued Audio) ==================== */
+const CH3_TEASE_LEAD_STEPS = [CH3_3_2_3_STEPS[0]] as const;
+type TeaseVoiceKey = 'friend' | 'an' | 'outro';
+const CH3_TEASE_VOICES: Record<TeaseVoiceKey, QueuedVoiceClip> = {
+  friend: { src: 'assets/audio/ch3-3-2-3-friend-tease.m4a', clipStart: 1.0, durationSec: 4.5 },
+  an: { src: 'assets/audio/ch3-3-2-3-an-reply.m4a', clipStart: 0.4, durationSec: 2.5 },
+  outro: { src: 'assets/audio/ch3-3-2-3-outro.m4a', clipStart: 0.6, durationSec: 12.0 },
+};
+
 interface SceneCh3CombTeaseProps {
+  scrollRef: React.RefObject<HTMLDivElement | null>;
   isActive: boolean;
 }
 
-export function SceneCh3CombTease({ isActive }: SceneCh3CombTeaseProps) {
-  const { stepIndex, stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH3_3_2_3_STEPS, {
-    isActive,
-  });
+export function SceneCh3CombTease({ scrollRef, isActive }: SceneCh3CombTeaseProps) {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const progress = useElementScrollProgress(trackRef, scrollRef, isActive);
 
-  const leadDone = isDone || stepIndex > 0;
-  const leftShown = isDone || stepIndex >= 1;
-  const leftTime = isDone || stepIndex > 1 ? 999 : stepIndex === 1 ? stepTimeSec : 0;
-  const rightShown = isDone || stepIndex >= 2;
-  const rightTime = isDone || stepIndex > 2 ? 999 : stepIndex === 2 ? stepTimeSec : 0;
-  const outroTime = isDone ? 999 : stepIndex === 3 ? stepTimeSec : 0;
+  const reducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const p = reducedMotion ? 1 : progress;
+
+  const leftShown = p >= 0.3;
+  const rightShown = p >= 0.56;
+  const outroShown = p >= 0.78;
+  const cueStep = outroShown ? 3 : rightShown ? 2 : leftShown ? 1 : 0;
+
+  const { stepTimeSec: narrateTimeSec, isDone: narrateDone } = useSyncedTimeline(
+    CH3_TEASE_LEAD_STEPS,
+    { isActive: isActive && progress < 0.3 },
+  );
+
+  const { times, done, enqueue } = useQueuedDialogueAudio(CH3_TEASE_VOICES, isActive);
+
+  useEffect(() => {
+    if (!isActive) return;
+    if (leftShown) enqueue('friend');
+    if (rightShown) enqueue('an');
+    if (outroShown) enqueue('outro');
+  }, [isActive, leftShown, rightShown, outroShown, enqueue]);
 
   return (
-    <section
-      className={`ch3-tease-scene parchment-ch3 ${leftShown ? 'is-left-shown' : ''} ${rightShown ? 'is-right-shown' : ''}`}
-      aria-labelledby="heading-ch3-3-2-3"
-      onClick={skipToEnd}
-    >
-      <h2 id="heading-ch3-3-2-3" className="sr-only">
-        Chiếc lược bạc và tiếng cười trong lán nghỉ
-      </h2>
-
-      <div className="ch3-tease-inner">
-        <TimedTypewriterText
-          cues={CH3_3_2_3_LEAD_CUES}
-          currentTimeSec={stepIndex === 0 ? stepTimeSec : 999}
-          isComplete={leadDone}
-          className="ch3-tease-lead"
-        />
-
-        <div
-          className="ch3-tease-stage"
-          role="group"
-          aria-label="Lời trêu đùa của bạn cùng lán và câu đáp lại của An"
+    <div ref={scrollRef} className="cinema-scroll-layer">
+      <div ref={trackRef} className="ch3-tease-track">
+        <section
+          className={`ch3-tease-scene ch3-tease-sticky parchment-ch3 ${leftShown ? 'is-left-shown' : ''} ${
+            rightShown ? 'is-right-shown' : ''
+          } ${outroShown ? 'is-outro-shown' : ''}`}
+          aria-labelledby="heading-ch3-3-2-3"
         >
-          <div className="ch3-tease-bubble-left">
-            <div className="ch3-tease-bubble-art ch3-tease-bubble-art--left" aria-hidden="true">
-              <img src={assetUrl('assets/images/bubble-left.png')} alt="" />
-            </div>
+          <h2 id="heading-ch3-3-2-3" className="sr-only">
+            Chiếc lược bạc và tiếng cười trong lán nghỉ
+          </h2>
+
+          <div className="ch3-tease-inner">
             <TimedTypewriterText
-              cues={CH3_3_2_3_LEFT_BUBBLE_CUES}
-              currentTimeSec={leftTime}
-              isComplete={isDone || stepIndex > 1}
-              className="ch3-tease-text-left"
+              cues={CH3_3_2_3_LEAD_CUES}
+              currentTimeSec={narrateTimeSec}
+              isComplete={narrateDone || p >= 0.25}
+              className="ch3-tease-lead"
+            />
+
+            <div
+              className="ch3-tease-stage"
+              role="group"
+              aria-label="Lời trêu đùa của bạn cùng lán và câu đáp lại của An"
+            >
+              <div className="ch3-tease-bubble-left">
+                <div className="ch3-tease-bubble-art ch3-tease-bubble-art--left" aria-hidden="true">
+                  <img src={assetUrl('assets/images/bubble-left.png')} alt="" />
+                </div>
+                <TimedTypewriterText
+                  cues={CH3_3_2_3_LEFT_BUBBLE_CUES}
+                  currentTimeSec={leftShown ? times.friend : 0}
+                  isComplete={done.friend}
+                  className="ch3-tease-text-left"
+                />
+              </div>
+
+              <div className="ch3-tease-bubble-right">
+                <div className="ch3-tease-bubble-art ch3-tease-bubble-art--right" aria-hidden="true">
+                  <img src={assetUrl('assets/images/bubble-right.png')} alt="" />
+                </div>
+                <TimedTypewriterText
+                  cues={CH3_3_2_3_RIGHT_BUBBLE_CUES}
+                  currentTimeSec={rightShown ? times.an : 0}
+                  isComplete={done.an}
+                  className="ch3-tease-text-right"
+                />
+              </div>
+            </div>
+
+            <TimedTypewriterText
+              cues={CH3_3_2_3_OUTRO_CUES}
+              currentTimeSec={outroShown ? times.outro : 0}
+              isComplete={done.outro}
+              className="ch3-tease-outro"
             />
           </div>
 
-          <div className="ch3-tease-bubble-right">
-            <div className="ch3-tease-bubble-art ch3-tease-bubble-art--right" aria-hidden="true">
-              <img src={assetUrl('assets/images/bubble-right.png')} alt="" />
-            </div>
-            <TimedTypewriterText
-              cues={CH3_3_2_3_RIGHT_BUBBLE_CUES}
-              currentTimeSec={rightTime}
-              isComplete={isDone || stepIndex > 2}
-              className="ch3-tease-text-right"
-            />
-          </div>
-        </div>
-
-        <TimedTypewriterText
-          cues={CH3_3_2_3_OUTRO_CUES}
-          currentTimeSec={outroTime}
-          isComplete={isDone}
-          className="ch3-tease-outro"
-        />
+          <p className="ch3-scroll-cue" aria-hidden="true">
+            Cuộn để xem lần lượt ({cueStep} / 3) ↓
+          </p>
+        </section>
       </div>
-    </section>
+    </div>
   );
 }
 

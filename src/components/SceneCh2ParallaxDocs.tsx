@@ -21,9 +21,23 @@ export function SceneCh2NightRoadDocs({ scrollRef, isActive }: SceneCh2NightRoad
   const progress = useElementScrollProgress(trackRef, scrollRef, isActive);
   const { stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH2_2_2A_STEPS, { isActive });
 
+  const reducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const p = reducedMotion ? 1 : progress;
+
+  const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+  const easeOut = (t: number) => 1 - (1 - t) ** 3;
+
+  const bgWashY = (0.5 - p) * -28;
+  const paperP = easeOut(clamp01((p + 0.08) / 0.34));
+  const textP = easeOut(clamp01((p + 0.04) / 0.28));
+  const photo1P = easeOut(clamp01((p - 0.18) / 0.34));
+  const photo2P = easeOut(clamp01((p - 0.44) / 0.36));
+
   return (
     <div ref={scrollRef} className="cinema-scroll-layer ch2-scroll-layer">
-      <div ref={trackRef} className="ch2-editorial-track">
+      <div ref={trackRef} className="ch2-editorial-track ch2-editorial-track--paper-reveal">
         <section
           className={`ch2-editorial-sticky ${isActive ? 'is-scene-entered' : ''}`}
           aria-labelledby="heading-ch2-2-4"
@@ -40,6 +54,9 @@ export function SceneCh2NightRoadDocs({ scrollRef, isActive }: SceneCh2NightRoad
             alt=""
             aria-hidden="true"
             className="ch2-wash-layer ch2-wash-layer--soft"
+            style={{
+              transform: `translate3d(0, ${bgWashY.toFixed(1)}px, 0) scale(1.04)`,
+            }}
           />
 
           <h2 id="heading-ch2-2-4" className="sr-only">
@@ -49,8 +66,7 @@ export function SceneCh2NightRoadDocs({ scrollRef, isActive }: SceneCh2NightRoad
           <div
             className="ch2-editorial-copy-box"
             style={{
-              opacity: Math.min(1, 0.94 + progress * 0.06),
-              transform: `translate3d(0, ${(0.5 - progress) * 22}px, 0)`,
+              opacity: 0.2 + textP * 0.8,
             }}
           >
             <img
@@ -58,11 +74,15 @@ export function SceneCh2NightRoadDocs({ scrollRef, isActive }: SceneCh2NightRoad
               alt=""
               aria-hidden="true"
               className="ch2-editorial-strip"
+              style={{
+                opacity: 0.25 + paperP * 0.75,
+                clipPath: `inset(0 ${((1 - paperP) * 100).toFixed(1)}% 0 0)`,
+              }}
             />
             <TimedTypewriterText
               cues={CH2_2_2A_CUES}
               currentTimeSec={stepTimeSec}
-              isComplete={isDone}
+              isComplete={isDone || p >= 0.45}
               className="ch2-editorial-copy"
             />
           </div>
@@ -70,7 +90,8 @@ export function SceneCh2NightRoadDocs({ scrollRef, isActive }: SceneCh2NightRoad
           <figure
             className="ch2-editorial-polaroid ch2-editorial-polaroid--tr"
             style={{
-              transform: `translate3d(${(0.5 - progress) * 44}px, ${(0.5 - progress) * -32}px, 0) rotate(-7.6deg)`,
+              opacity: photo1P,
+              transform: `scale(${(0.9 + photo1P * 0.1).toFixed(4)}) rotate(-7.6deg)`,
             }}
           >
             <img
@@ -93,7 +114,8 @@ export function SceneCh2NightRoadDocs({ scrollRef, isActive }: SceneCh2NightRoad
           <figure
             className="ch2-editorial-polaroid ch2-editorial-polaroid--bl"
             style={{
-              transform: `translate3d(${(0.5 - progress) * -44}px, ${(0.5 - progress) * 32}px, 0) rotate(4deg)`,
+              opacity: photo2P,
+              transform: `scale(${(0.9 + photo2P * 0.1).toFixed(4)}) rotate(4deg)`,
             }}
           >
             <img
@@ -114,7 +136,7 @@ export function SceneCh2NightRoadDocs({ scrollRef, isActive }: SceneCh2NightRoad
           </figure>
 
           <p className="ch3-scroll-cue" aria-hidden="true">
-            Cuộn xuống để tiếp tục ↓
+            Cuộn xuống để hé lộ tư liệu ↓
           </p>
         </section>
       </div>
@@ -131,7 +153,7 @@ interface SceneCh2MinhKeptWordProps {
 export function SceneCh2MinhKeptWord({ scrollRef, isActive }: SceneCh2MinhKeptWordProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const progress = useElementScrollProgress(trackRef, scrollRef, isActive);
-  const { stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH2_2_5_4_STEPS, { isActive });
+  const { stepTimeSec, isDone } = useSyncedTimeline(CH2_2_5_4_STEPS, { isActive });
 
   const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
   const easeOut = (t: number) => 1 - (1 - t) ** 3;
@@ -146,7 +168,6 @@ export function SceneCh2MinhKeptWord({ scrollRef, isActive }: SceneCh2MinhKeptWo
         <section
           className={`ch2-editorial-sticky ${isActive ? 'is-scene-entered' : ''}`}
           aria-labelledby="heading-ch2-2-7-editorial"
-          onClick={skipToEnd}
         >
           <img
             src={assetUrl('assets/images/ch2-map-paper-bg.png')}
@@ -181,7 +202,7 @@ export function SceneCh2MinhKeptWord({ scrollRef, isActive }: SceneCh2MinhKeptWo
             <TimedTypewriterText
               cues={CH2_2_4_NARRATE_CUES}
               currentTimeSec={stepTimeSec}
-              isComplete={isDone}
+              isComplete={isDone || progress >= 0.72}
               className="ch2-editorial-copy"
             />
           </div>

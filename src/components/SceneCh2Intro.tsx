@@ -182,19 +182,20 @@ interface SceneCh2RouteMapProps {
 
 export function SceneCh2RouteMap({ scrollRef, isActive }: SceneCh2RouteMapProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
-  const progress = useElementScrollProgress(trackRef, scrollRef, isActive);
-  const scrollMilestoneIdx = Math.min(3, Math.floor(progress * 4));
-  const scrollPinId = ROUTE_15A_PINS[scrollMilestoneIdx].id;
-
-  const [clickedPinId, setClickedPinId] = useState<RoutePinItem['id'] | null>(null);
   const [hoveredPinId, setHoveredPinId] = useState<RoutePinItem['id'] | null>(null);
+  const lastPinRef = useRef<RoutePinItem>(ROUTE_15A_PINS[0]);
 
   useEffect(() => {
-    setClickedPinId(null);
-  }, [scrollMilestoneIdx]);
+    setHoveredPinId(null);
+  }, [isActive]);
 
-  const activePinId = hoveredPinId ?? clickedPinId ?? scrollPinId;
-  const activePin = ROUTE_15A_PINS.find((p) => p.id === activePinId) ?? ROUTE_15A_PINS[0];
+  const activePin = hoveredPinId
+    ? ROUTE_15A_PINS.find((p) => p.id === hoveredPinId) ?? null
+    : null;
+  if (activePin) {
+    lastPinRef.current = activePin;
+  }
+  const previewPin = activePin ?? lastPinRef.current;
 
   return (
     <div ref={scrollRef} className="cinema-scroll-layer ch2-scroll-layer">
@@ -202,6 +203,11 @@ export function SceneCh2RouteMap({ scrollRef, isActive }: SceneCh2RouteMapProps)
         <section
           className={`ch2-map-sticky ${isActive ? 'is-scene-entered' : ''}`}
           aria-labelledby="heading-ch2-2-1"
+          onPointerUp={(event) => {
+            if (event.pointerType === 'touch') {
+              setHoveredPinId(null);
+            }
+          }}
         >
           <img
             src={assetUrl('assets/images/ch2-map-paper-bg.png')}
@@ -227,7 +233,7 @@ export function SceneCh2RouteMap({ scrollRef, isActive }: SceneCh2RouteMapProps)
 
           <div className="ch2-map-pins-layer">
             {ROUTE_15A_PINS.map((pin) => {
-              const isPinActive = activePinId === pin.id;
+              const isPinActive = hoveredPinId === pin.id;
               return (
                 <div
                   key={pin.id}
@@ -235,16 +241,20 @@ export function SceneCh2RouteMap({ scrollRef, isActive }: SceneCh2RouteMapProps)
                     pin.tooltipV === 'down' ? 'ch2-map-pin-anchor--down' : ''
                   } ${isPinActive ? 'is-open' : ''}`}
                   style={{ left: `${pin.leftPct}%`, top: `${pin.topPct}%` }}
-                  onMouseEnter={() => setHoveredPinId(pin.id)}
-                  onMouseLeave={() => setHoveredPinId((prev) => (prev === pin.id ? null : prev))}
                 >
                   <button
                     type="button"
                     className={`ch2-map-pin-btn ${isPinActive ? 'is-selected' : ''}`}
-                    aria-pressed={activePinId === pin.id}
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      setClickedPinId(pin.id);
+                    aria-expanded={isPinActive}
+                    onMouseEnter={() => setHoveredPinId(pin.id)}
+                    onMouseLeave={() => setHoveredPinId((prev) => (prev === pin.id ? null : prev))}
+                    onFocus={() => setHoveredPinId(pin.id)}
+                    onBlur={() => setHoveredPinId((prev) => (prev === pin.id ? null : prev))}
+                    onPointerUp={(event) => {
+                      if (event.pointerType === 'touch') {
+                        event.stopPropagation();
+                        setHoveredPinId((prev) => (prev === pin.id ? null : pin.id));
+                      }
                     }}
                   >
                     <span className="ch2-map-pin-pulse" aria-hidden="true" />
@@ -261,23 +271,28 @@ export function SceneCh2RouteMap({ scrollRef, isActive }: SceneCh2RouteMapProps)
             })}
           </div>
 
-          <figure className="ch2-map-preview-frame">
+          <figure
+            className={`ch2-map-preview-frame ${activePin ? 'is-shown' : ''}`}
+            aria-hidden={!activePin}
+          >
             <div className="ch2-map-preview-inner">
-              <img src={assetUrl(activePin.photoSrc)} alt={activePin.photoAlt} />
+              <img src={assetUrl(previewPin.photoSrc)} alt={previewPin.photoAlt} />
             </div>
             <figcaption className="ch2-map-preview-caption">
-              {activePin.number} · {activePin.label}
+              {previewPin.number} · {previewPin.label}
             </figcaption>
           </figure>
 
-          <div className="ch2-map-mobile-card" role="region" aria-label={activePin.title}>
-            <span className="ch2-map-tooltip-num">{activePin.number}</span>
-            <h3 className="ch2-map-tooltip-title">{activePin.title}</h3>
-            <p className="ch2-map-tooltip-desc">{activePin.description}</p>
-          </div>
+          {activePin ? (
+            <div className="ch2-map-mobile-card" role="region" aria-label={activePin.title}>
+              <span className="ch2-map-tooltip-num">{activePin.number}</span>
+              <h3 className="ch2-map-tooltip-title">{activePin.title}</h3>
+              <p className="ch2-map-tooltip-desc">{activePin.description}</p>
+            </div>
+          ) : null}
 
           <p className="ch3-scroll-cue ch2-map-cue" aria-hidden="true">
-            Cuộn hoặc chạm từng điểm mốc trên bản đồ ({activePin.number} / 04) ↓
+            Di chuột vào từng chấm đỏ trên bản đồ để xem chú thích ↓
           </p>
         </section>
       </div>

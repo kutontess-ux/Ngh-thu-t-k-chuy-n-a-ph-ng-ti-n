@@ -268,6 +268,16 @@ export function useCinemaNavigation({ isBlocked, scrollRefs }: UseCinemaNavigati
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (isBlocked) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
       if (performance.now() < lockUntilRef.current) return;
 
       const idx = activeIndexRef.current;

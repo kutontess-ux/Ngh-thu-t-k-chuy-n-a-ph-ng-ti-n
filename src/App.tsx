@@ -91,6 +91,7 @@ function getLayerForScene(sceneIndex: number): number {
 
 function CinemaExperience() {
   const ch1OpeningScrollRef = useRef<HTMLDivElement | null>(null);
+  const ch1NotebookScrollRef = useRef<HTMLDivElement | null>(null);
   const ch2OpeningScrollRef = useRef<HTMLDivElement | null>(null);
   const ch2MapScrollRef = useRef<HTMLDivElement | null>(null);
   const ch2Gallery1ScrollRef = useRef<HTMLDivElement | null>(null);
@@ -107,6 +108,8 @@ function CinemaExperience() {
   const ch3HeroScrollRef = useRef<HTMLDivElement | null>(null);
   const ch3DocScrollRef = useRef<HTMLDivElement | null>(null);
   const ch3ArtifactsScrollRef = useRef<HTMLDivElement | null>(null);
+  const ch3CombTeaseScrollRef = useRef<HTMLDivElement | null>(null);
+  const ch3PromiseScrollRef = useRef<HTMLDivElement | null>(null);
   const openingScrollRef = useRef<HTMLDivElement | null>(null);
   const memorialScrollRef = useRef<HTMLDivElement | null>(null);
   const ch5OpeningScrollRef = useRef<HTMLDivElement | null>(null);
@@ -120,6 +123,8 @@ function CinemaExperience() {
   const scrollRefs = useMemo(
     () => ({
       [-4 + SCENE_INDEX_OFFSET]: ch1OpeningScrollRef,
+      [-2 + SCENE_INDEX_OFFSET]: ch1NotebookScrollRef,
+      [-1 + SCENE_INDEX_OFFSET]: ch1NotebookScrollRef,
       [0 + SCENE_INDEX_OFFSET]: ch2OpeningScrollRef,
       [1 + SCENE_INDEX_OFFSET]: ch2MapScrollRef,
       [2 + SCENE_INDEX_OFFSET]: ch2Gallery1ScrollRef,
@@ -136,6 +141,8 @@ function CinemaExperience() {
       [13 + SCENE_INDEX_OFFSET]: ch3HeroScrollRef,
       [15 + SCENE_INDEX_OFFSET]: ch3DocScrollRef,
       [17 + SCENE_INDEX_OFFSET]: ch3ArtifactsScrollRef,
+      [19 + SCENE_INDEX_OFFSET]: ch3CombTeaseScrollRef,
+      [23 + SCENE_INDEX_OFFSET]: ch3PromiseScrollRef,
       [27 + SCENE_INDEX_OFFSET]: openingScrollRef,
       [40 + SCENE_INDEX_OFFSET]: memorialScrollRef,
       [41 + SCENE_INDEX_OFFSET]: ch5OpeningScrollRef,
@@ -278,6 +285,7 @@ function CinemaExperience() {
           aria-hidden={visualLayer !== -2}
         >
           <SceneCh1Notebook
+            scrollRef={ch1NotebookScrollRef}
             isActive={activeIndex === -2 || activeIndex === -1}
             isOpen={activeIndex === -1}
             onOpenLetter={() => goTo(-1)}
@@ -492,7 +500,7 @@ function CinemaExperience() {
           style={{ '--scene-dur': '1.25s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 19}
         >
-          <SceneCh3CombTease isActive={activeIndex === 19} />
+          <SceneCh3CombTease scrollRef={ch3CombTeaseScrollRef} isActive={activeIndex === 19} />
         </div>
 
         {/* Layer 20 (Index 20): 3.3 Historical Letter of Võ Thị Tần (Dissolve) */}
@@ -536,7 +544,7 @@ function CinemaExperience() {
           style={{ '--scene-dur': '1.3s', '--scene-ease': 'ease-in-out' } as React.CSSProperties}
           aria-hidden={visualLayer !== 23}
         >
-          <SceneCh3Promise isActive={activeIndex === 23} />
+          <SceneCh3Promise scrollRef={ch3PromiseScrollRef} isActive={activeIndex === 23} />
         </div>
 
         {/* Layer 24 (Index 24): 3.5.2 Pressed Hoa Mua Narrative (Dissolve) */}

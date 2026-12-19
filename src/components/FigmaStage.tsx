@@ -1,7 +1,7 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { assetUrl } from '../utils/assetUrl';
 
-const IMG = './assets/images/';
-export const img = (name: string) => `${IMG}${name}`;
+export const img = (name: string) => assetUrl(`assets/images/${name}`);
 
 /** Full-viewport parchment used by Chương 1 & Chương 5 (Figma "image 35/36" texture). */
 export const PAPER_STYLE: CSSProperties = {
@@ -104,6 +104,36 @@ export function FsImage({
   x, y, W, H, w = W, h = H, rot = 0, crop, flipX, radius, opacity,
   src, alt = '', className = '', style, onClick,
 }: FsImageProps) {
+  const [retryCount, setRetryCount] = useState(0);
+  const retryTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    setRetryCount(0);
+    if (retryTimerRef.current !== null) {
+      window.clearTimeout(retryTimerRef.current);
+      retryTimerRef.current = null;
+    }
+    return () => {
+      if (retryTimerRef.current !== null) {
+        window.clearTimeout(retryTimerRef.current);
+        retryTimerRef.current = null;
+      }
+    };
+  }, [src]);
+
+  const resolvedSrc =
+    retryCount === 0
+      ? src
+      : `${src}${src.includes('?') ? '&' : '?'}retry=${retryCount}`;
+
+  const handleImageError = () => {
+    if (retryCount >= 2 || retryTimerRef.current !== null) return;
+    retryTimerRef.current = window.setTimeout(() => {
+      retryTimerRef.current = null;
+      setRetryCount((prev) => prev + 1);
+    }, 400 * (retryCount + 1));
+  };
+
   const transforms = [rot ? `rotate(${rot}deg)` : '', flipX ? 'scaleX(-1)' : ''].join(' ').trim();
   return (
     <div
@@ -122,9 +152,11 @@ export function FsImage({
       onClick={onClick}
     >
       <img
-        src={src}
+        src={resolvedSrc}
         alt={alt}
         draggable={false}
+        decoding="async"
+        onError={handleImageError}
         className="fs-img"
         style={
           crop

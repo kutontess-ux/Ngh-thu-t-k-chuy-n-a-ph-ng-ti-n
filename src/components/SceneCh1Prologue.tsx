@@ -426,73 +426,80 @@ export function SceneCh1Table({ isActive }: SceneProps) {
 
 /* ==================== 1.3 / 1.4 Mở lá thư trong sổ (Figma 615:140 & 631:483) ==================== */
 interface SceneCh1NotebookProps extends SceneProps {
+  scrollRef: React.RefObject<HTMLDivElement | null>;
   isOpen: boolean;
   onOpenLetter?: () => void;
 }
 
-export function SceneCh1Notebook({ isActive, isOpen, onOpenLetter }: SceneCh1NotebookProps) {
+export function SceneCh1Notebook({
+  scrollRef,
+  isActive,
+  isOpen,
+  onOpenLetter,
+}: SceneCh1NotebookProps) {
   const { stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(CH1_1_3_STEPS, { isActive });
   const { isMuted } = useAudioSettings();
 
   return (
-    <section
-      className="fs-layer"
-      style={PAPER_STYLE}
-      aria-label="Lá thư gấp tư trong cuốn sổ"
-      onClick={skipToEnd}
-    >
-      <FigmaStage safeTop={48} safeBottom={955}>
-        <FsImage src={img('ch1-notebook.png')} alt="Cuốn sổ tay cũ mở ra" x={217} y={56} W={1082} H={779} />
-        {isOpen ? (
-          <FsImage
-            className="fs-unfold ch1-letter-open-hover"
-            src={img('ch1-letter-open.png')}
-            alt="Lá thư mở ra với nét mực tím đã nhòe"
-            x={738}
-            y={229}
-            W={480}
-            H={384}
-          />
-        ) : (
-          <button
-            type="button"
-            className="fs-abs fs-letter-btn"
-            style={{ left: 694, top: 178, width: 580.689, height: 489.743 }}
-            onClick={(event) => {
-              event.stopPropagation();
-              playLetterRustleSfx(isMuted);
-              onOpenLetter?.();
-            }}
-            aria-label="Mở lá thư gấp tư để xem"
-          >
+    <div ref={scrollRef} className="cinema-scroll-layer ch1-notebook-scroll" style={PAPER_STYLE}>
+      <section
+        className="ch1-notebook-frame"
+        aria-label="Lá thư gấp tư trong cuốn sổ"
+        onClick={skipToEnd}
+      >
+        <FigmaStage height={1140} safeTop={40} safeBottom={1060}>
+          <FsImage src={img('ch1-notebook.png')} alt="Cuốn sổ tay cũ mở ra" x={217} y={56} W={1082} H={779} />
+          {isOpen ? (
             <FsImage
-              src={img('ch1-letter-folded.png')}
-              x={0}
-              y={0}
-              W={580.689}
-              H={489.743}
-              w={527.832}
-              h={421.234}
-              rot={-7.9}
+              className="fs-unfold ch1-letter-open-hover"
+              src={img('ch1-letter-open.png')}
+              alt="Lá thư mở ra với nét mực tím đã nhòe"
+              x={738}
+              y={229}
+              W={480}
+              H={384}
             />
-            <span
-              className="fs-abs fs-click-hint"
-              style={{ left: 890 - 694, top: 396.41 - 178 - 26.4, width: 187.465, height: 52.823 }}
+          ) : (
+            <button
+              type="button"
+              className="fs-abs fs-letter-btn"
+              style={{ left: 694, top: 178, width: 580.689, height: 489.743 }}
+              onClick={(event) => {
+                event.stopPropagation();
+                playLetterRustleSfx(isMuted);
+                onOpenLetter?.();
+              }}
+              aria-label="Mở lá thư gấp tư để xem"
             >
-              click vào đây để xem thư
-            </span>
-          </button>
-        )}
-        <FsImage src={img('ch1-hoa-mua.png')} x={595} y={178} W={419} H={536} className="fs-sway is-slow" />
-        <FsImage src={img('ch1-hand.png')} x={4} y={207} W={1415} H={1210} className="fs-no-pointer" />
-        <FsText x={190} cy={882} width={610} className="is-static">
-          <TimedTypewriterText
-            cues={CH1_1_3_CUES}
-            currentTimeSec={stepTimeSec}
-            isComplete={isDone}
-          />
-        </FsText>
-      </FigmaStage>
-    </section>
+              <FsImage
+                src={img('ch1-letter-folded.png')}
+                x={0}
+                y={0}
+                W={580.689}
+                H={489.743}
+                w={527.832}
+                h={421.234}
+                rot={-7.9}
+              />
+              <span
+                className="fs-abs fs-click-hint"
+                style={{ left: 890 - 694, top: 396.41 - 178 - 26.4, width: 187.465, height: 52.823 }}
+              >
+                click vào đây để xem thư
+              </span>
+            </button>
+          )}
+          <FsImage src={img('ch1-hoa-mua.png')} x={595} y={178} W={419} H={536} className="fs-sway is-slow" />
+          <FsImage src={img('ch1-hand.png')} x={4} y={207} W={1415} H={1210} className="fs-no-pointer" />
+          <FsText x={190} cy={882} width={610} className="is-static">
+            <TimedTypewriterText
+              cues={CH1_1_3_CUES}
+              currentTimeSec={stepTimeSec}
+              isComplete={isDone}
+            />
+          </FsText>
+        </FigmaStage>
+      </section>
+    </div>
   );
 }

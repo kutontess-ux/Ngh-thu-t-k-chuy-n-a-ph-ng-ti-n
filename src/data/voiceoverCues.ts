@@ -510,6 +510,12 @@ export const CH2_2_7_CUES: readonly TimedCue[] = [
 
 /* ==================== Redesigned Chapter 2 Combined Timelines (2.0 -> 2.11) ==================== */
 
+export const CH2_2_3_MINH_AUDIO_SRC = 'assets/audio/ch2-2-3-minh-help.m4a';
+export const CH2_2_3_MINH_DURATION_SEC = 3.3;
+/** Gắn đường dẫn file giọng nữ An khi bạn bổ sung audio (ví dụ 'assets/audio/ch2-2-3-an-call.m4a') */
+export const CH2_2_3_AN_AUDIO_SRC: string | undefined = undefined;
+export const CH2_2_3_AN_DURATION_SEC = 2.6;
+
 export const CH2_2_5_COMIC_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch2-2-2-night-and-truck.m4a',

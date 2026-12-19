@@ -26,7 +26,7 @@ export function SceneMealDialogue({ beat, isActive }: SceneMealDialogueProps) {
         ? CH4_MEAL_BEAT2_STEPS
         : CH4_MEAL_BEAT3_STEPS;
 
-  const { stepIndex, stepTimeSec, isDone, skipToEnd } = useSyncedTimeline(steps, {
+  const { stepIndex, stepTimeSec, isDone } = useSyncedTimeline(steps, {
     isActive,
     resetKey: beat,
     startDelaySec: beat === 1 ? 1 : 0.5,
@@ -48,7 +48,6 @@ export function SceneMealDialogue({ beat, isActive }: SceneMealDialogueProps) {
     <section
       className="meal-hut-scene parchment-ch3"
       aria-labelledby="heading-meal-dialogue"
-      onClick={skipToEnd}
     >
       <h2 id="heading-meal-dialogue" className="sr-only">
         Cuộc trò chuyện trong bữa cơm ngày 30 tháng 10 năm 1968
