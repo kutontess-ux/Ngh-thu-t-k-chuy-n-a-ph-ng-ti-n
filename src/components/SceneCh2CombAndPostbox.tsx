@@ -284,20 +284,23 @@ export function SceneCh2PostboxMeet({ scrollRef, isActive }: SceneCh2PostboxMeet
                 transform: `translate3d(${((1 - charEnterP) * -42).toFixed(2)}vw, 0, 0)`,
               }}
             >
-              <div className={`ch2-bubble-card ch2-postbox-slot-left ${showBubble1 ? 'is-shown' : ''}`}>
+              <div className={`ch2-postbox-bubble ch2-postbox-bubble--an ${showBubble1 ? 'is-shown' : ''}`}>
+                <div className="ch2-postbox-bubble-art" aria-hidden="true">
+                  <img src={assetUrl('assets/images/bubble-right.png')} alt="" />
+                </div>
                 {showBubble3 ? (
                   <TimedTypewriterText
                     cues={CH2_2_6_NO_STAMP_CUES}
                     currentTimeSec={times.an2}
                     isComplete={done.an2}
-                    className="ch2-bubble-text ch2-bubble-text--comic"
+                    className="ch2-postbox-bubble-text"
                   />
                 ) : (
                   <TimedTypewriterText
                     cues={CH2_2_6_AN_CUES}
                     currentTimeSec={showBubble1 ? times.an1 : 0}
                     isComplete={done.an1}
-                    className="ch2-bubble-text ch2-bubble-text--comic"
+                    className="ch2-postbox-bubble-text"
                   />
                 )}
               </div>
@@ -315,12 +318,15 @@ export function SceneCh2PostboxMeet({ scrollRef, isActive }: SceneCh2PostboxMeet
                 transform: `translate3d(${((1 - charEnterP) * 42).toFixed(2)}vw, 0, 0)`,
               }}
             >
-              <div className={`ch2-bubble-card ch2-postbox-slot-right ${showBubble2 ? 'is-shown' : ''}`}>
+              <div className={`ch2-postbox-bubble ch2-postbox-bubble--minh ${showBubble2 ? 'is-shown' : ''}`}>
+                <div className="ch2-postbox-bubble-art ch2-postbox-bubble-art--flipped" aria-hidden="true">
+                  <img src={assetUrl('assets/images/bubble-right.png')} alt="" />
+                </div>
                 <TimedTypewriterText
                   cues={CH2_2_6_MINH_CUES}
                   currentTimeSec={showBubble2 ? times.minh : 0}
                   isComplete={done.minh}
-                  className="ch2-bubble-text ch2-bubble-text--comic"
+                  className="ch2-postbox-bubble-text"
                 />
               </div>
               <img
