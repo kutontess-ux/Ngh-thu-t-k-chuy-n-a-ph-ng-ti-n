@@ -7,6 +7,7 @@ import {
 } from '../data/voiceoverCues';
 import { useAudioSettings } from '../context/AudioSettingsContext';
 import { useSyncedTimeline } from '../hooks/useSyncedTimeline';
+import { assetUrl } from '../utils/assetUrl';
 import { closeTopLayer, installLightDismissFallback } from '../utils/dialogHelpers';
 import { playLetterRustleSfx } from '../utils/playSfx';
 import { TimedTypewriterText } from './TimedTypewriterText';
@@ -167,8 +168,8 @@ export function SceneBunkerNotebook({
       >
         <div className="bunker-stage">
           <img
-            src="./assets/images/scene-4-2-bunker.png"
-            alt="Bàn tay An cầm cuốn sổ tay mở dưới ánh đèn pin trong căn hầm trú ẩn"
+            src={assetUrl('assets/images/scene-4-2-bunker.png')}
+            alt="An ngồi viết thư dưới ánh đèn trong căn hầm trú ẩn"
             className="bunker-bg-img"
             width={1440}
             height={822}
@@ -181,7 +182,12 @@ export function SceneBunkerNotebook({
               className="bunker-notebook-btn"
               onClick={handleOpenLetter}
               aria-label="Mở đọc bức thư tay của An trong cuốn sổ"
-            />
+            >
+              <span className="bunker-letter-cue">
+                <span className="bunker-letter-cue-dot" aria-hidden="true" />
+                Chạm để đọc lá thư
+              </span>
+            </button>
           </div>
         </div>
 
@@ -223,7 +229,7 @@ export function SceneBunkerNotebook({
         >
           <div className="letter-handwritten-wrap">
             <img
-              src="./assets/images/letter-handwritten.png"
+              src={assetUrl('assets/images/letter-handwritten.png')}
               alt="Anh còn nhớ lời hẹn đưa em qua Truông Bồn vào ban ngày không? Em vẫn giữ chiếc lược anh cho. Khi mô gặp, anh sửa giúp em một chiếc răng bị cong nghe. Còn nhiều chuyện em muốn kể lắm, thôi để dành đến lần gặp sau. Em đợi anh."
             />
           </div>
