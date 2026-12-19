@@ -183,8 +183,8 @@ export const CH2_2_2A_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch2-2-2-night-and-truck.m4a',
     clipStart: 0.8,
-    clipEnd: 13.15,
-    fallbackDuration: 12.35,
+    clipEnd: 13.48,
+    fallbackDuration: 12.68,
   },
 ];
 
@@ -197,28 +197,28 @@ export const CH2_2_2A_CUES: readonly TimedCue[] = [
   {
     text: 'Cuốc, xẻng chuyền qua những bàn tay đã chai sần, đứa nào đứa nấy mặt mũi lấm lem đất đỏ.',
     startSec: 6.2,
-    endSec: 12.1,
+    endSec: 12.55,
   },
 ];
 
 export const CH2_2_2B_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch2-2-2-night-and-truck.m4a',
-    clipStart: 13.15,
-    fallbackDuration: 16.3,
+    clipStart: 13.76,
+    fallbackDuration: 15.6,
   },
 ];
 
 export const CH2_2_2B_CUES: readonly TimedCue[] = [
   {
     text: 'Bỗng từ phía dốc cao, một chiếc xe tải quân sự phủ đầy lá ngụy trang trờ tới.',
-    startSec: 0.1,
-    endSec: 5.8,
+    startSec: 0.08,
+    endSec: 5.3,
   },
   {
     text: 'Mặt đường còn lầy lội sau trận mưa, bánh sau chiếc xe bất chợt sa sụp xuống một vũng đất mềm, rú ga chật vật mãi vẫn không nhúc nhích được.',
-    startSec: 6.0,
-    endSec: 15.4,
+    startSec: 5.5,
+    endSec: 14.95,
   },
 ];
 
@@ -519,8 +519,8 @@ export const CH2_2_3_AN_DURATION_SEC = 2.6;
 export const CH2_2_5_COMIC_STEPS: readonly TimelineStep[] = [
   {
     src: 'assets/audio/ch2-2-2-night-and-truck.m4a',
-    clipStart: 13.15,
-    fallbackDuration: 16.3,
+    clipStart: 13.76,
+    fallbackDuration: 15.6,
   },
   {
     src: 'assets/audio/ch2-2-3-minh-help.m4a',

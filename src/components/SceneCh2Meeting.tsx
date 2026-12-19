@@ -55,12 +55,21 @@ export function SceneCh2TruckComic({ scrollRef, isActive }: SceneCh2TruckComicPr
   const anBubbleShown = progress >= 0.8;
   const beat = progress < 0.2 ? 0 : progress < 0.42 ? 1 : progress < 0.6 ? 2 : progress < 0.8 ? 3 : 4;
 
-  // Narration stops cleanly as soon as the user scrolls into the close-up dialogue zone
+  // Narration stops permanently once user crosses into the close-up dialogue zone
+  const [narrationEndedByScroll, setNarrationEndedByScroll] = useState(false);
+  useEffect(() => {
+    if (!isActive) {
+      setNarrationEndedByScroll(false);
+    } else if (progress >= 0.56) {
+      setNarrationEndedByScroll(true);
+    }
+  }, [isActive, progress]);
+
   const {
     stepTimeSec: narrateTimeSec,
     isDone: narrateDone,
   } = useSyncedTimeline(CH2_2_2B_STEPS, {
-    isActive: isActive && progress < 0.56,
+    isActive: isActive && !narrationEndedByScroll && progress < 0.56,
   });
 
   // Milestone-triggered sequential dialogue audio controller (Minh -> An, zero overlap, once per entry)
@@ -446,8 +455,17 @@ export function SceneCh2MeetCharacters({ scrollRef, isActive }: SceneCh2MeetChar
   const showPromiseBeat = p >= 0.8;
 
   // Narrator plays until user scrolls into Minh's first dialogue milestone
+  const [narrationEndedByScroll, setNarrationEndedByScroll] = useState(false);
+  useEffect(() => {
+    if (!isActive) {
+      setNarrationEndedByScroll(false);
+    } else if (progress >= 0.38) {
+      setNarrationEndedByScroll(true);
+    }
+  }, [isActive, progress]);
+
   const { stepTimeSec: narrateTimeSec, isDone: narrateDone } = useSyncedTimeline(CH2_2_5_2_STEPS, {
-    isActive: isActive && progress < 0.38,
+    isActive: isActive && !narrationEndedByScroll && progress < 0.38,
   });
 
   // Non-overlapping sequential dialogue audio queue: minh1 -> an -> minh2

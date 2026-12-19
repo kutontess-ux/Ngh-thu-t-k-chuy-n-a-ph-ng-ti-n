@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 
 /**
  * Measures scroll progress [0..1] of `targetRef` inside a custom `.cinema-scroll-layer`
@@ -11,7 +11,7 @@ export function useElementScrollProgress(
 ): number {
   const [progress, setProgress] = useState(0);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
       setProgress(1);
