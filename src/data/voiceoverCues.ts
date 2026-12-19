@@ -905,7 +905,12 @@ export const CH3_LETTER_MINH_CUES: readonly TimedCue[] = [
 ];
 
 export const CH3_3_5_1_STEPS: readonly TimelineStep[] = [
-  { fallbackDuration: 4.6 },
+  {
+    src: 'assets/audio/ch3-3-5-1-minh-promise.m4a',
+    clipStart: 0.4,
+    clipEnd: 7.45,
+    fallbackDuration: 7.05,
+  },
   {
     src: 'assets/audio/ch3-3-5-2-and-3-6-1a.m4a',
     clipStart: 11.8,
@@ -917,8 +922,8 @@ export const CH3_3_5_1_STEPS: readonly TimelineStep[] = [
 export const CH3_3_5_1_LEAD_CUES: readonly TimedCue[] = [
   {
     text: '“Hòa bình lập lại, anh sẽ lái xe đưa em đi qua con đường này vào ban ngày, không cần tắt đèn pha, để em ngắm cho thỏa thích rừng thông quê mình.”',
-    startSec: 0.2,
-    endSec: 4.4,
+    startSec: 0.1,
+    endSec: 6.75,
   },
 ];
 
