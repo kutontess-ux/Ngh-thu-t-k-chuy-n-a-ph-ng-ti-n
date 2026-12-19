@@ -39,7 +39,7 @@ export function SceneCh2NightRoadDocs({ scrollRef, isActive }: SceneCh2NightRoad
     <div ref={scrollRef} className="cinema-scroll-layer ch2-scroll-layer">
       <div ref={trackRef} className="ch2-editorial-track ch2-editorial-track--paper-reveal">
         <section
-          className={`ch2-editorial-sticky ${isActive ? 'is-scene-entered' : ''}`}
+          className={`ch2-editorial-sticky ch2-kept-sticky ${isActive ? 'is-scene-entered' : ''}`}
           aria-labelledby="heading-ch2-2-4"
           onClick={skipToEnd}
         >
@@ -63,77 +63,80 @@ export function SceneCh2NightRoadDocs({ scrollRef, isActive }: SceneCh2NightRoad
             Một đêm tháng Bảy sửa đường tại Truông Bồn
           </h2>
 
-          <div
-            className="ch2-editorial-copy-box"
-            style={{
-              opacity: 0.2 + textP * 0.8,
-            }}
-          >
-            <img
-              src={assetUrl('assets/images/ch2-paper-strip.png')}
-              alt=""
-              aria-hidden="true"
-              className="ch2-editorial-strip"
+          <div className="ch2-kept-collage">
+            <div
+              className="ch2-kept-narrative-group"
               style={{
-                opacity: 0.25 + paperP * 0.75,
-                clipPath: `inset(0 ${((1 - paperP) * 100).toFixed(1)}% 0 0)`,
+                opacity: 0.2 + textP * 0.8,
               }}
-            />
-            <TimedTypewriterText
-              cues={CH2_2_2A_CUES}
-              currentTimeSec={stepTimeSec}
-              isComplete={isDone || p >= 0.45}
-              className="ch2-editorial-copy"
-            />
+            >
+              <div className="ch2-kept-strip-wrap" aria-hidden="true">
+                <img
+                  src={assetUrl('assets/images/ch2-paper-strip.png')}
+                  alt=""
+                  className="ch2-editorial-strip"
+                  style={{
+                    opacity: 0.25 + paperP * 0.75,
+                    clipPath: `inset(0 ${((1 - paperP) * 100).toFixed(1)}% 0 0)`,
+                  }}
+                />
+              </div>
+              <TimedTypewriterText
+                cues={CH2_2_2A_CUES}
+                currentTimeSec={stepTimeSec}
+                isComplete={isDone || p >= 0.45}
+                className="ch2-kept-copy ch2-kept-copy--short"
+              />
+            </div>
+
+            <figure
+              className="ch2-kept-polaroid ch2-kept-polaroid--tr"
+              style={{
+                opacity: photo1P,
+                transform: `scale(${(0.9 + photo1P * 0.1).toFixed(4)}) rotate(-7.6deg)`,
+              }}
+            >
+              <img
+                src={assetUrl('assets/images/ch2-polaroid-frame.png')}
+                alt=""
+                aria-hidden="true"
+                className="ch2-polaroid-frame-bg"
+              />
+              <div className="ch2-kept-photo-wrap ch2-kept-photo-wrap--classic">
+                <img
+                  src={assetUrl('assets/images/ch2-doc-a02-meeting.png')}
+                  alt="Bộ đội và thanh niên xung phong họp bàn bảo vệ tuyến đường Truông Bồn"
+                />
+              </div>
+              <figcaption className="ch2-kept-caption ch2-kept-caption--classic">
+                Bộ đội và thanh niên xung phong họp bàn bảo vệ tuyến đường Truông Bồn (Nguồn: VnExpress).
+              </figcaption>
+            </figure>
+
+            <figure
+              className="ch2-kept-polaroid ch2-kept-polaroid--bl"
+              style={{
+                opacity: photo2P,
+                transform: `scale(${(0.9 + photo2P * 0.1).toFixed(4)}) rotate(4deg)`,
+              }}
+            >
+              <img
+                src={assetUrl('assets/images/ch2-polaroid-frame.png')}
+                alt=""
+                aria-hidden="true"
+                className="ch2-polaroid-frame-bg"
+              />
+              <div className="ch2-kept-photo-wrap ch2-kept-photo-wrap--classic">
+                <img
+                  src={assetUrl('assets/images/ch2-doc-a03-bomb-crater.png')}
+                  alt="Tiểu đội 2, Đại đội 317 san lấp hố bom tại Truông Bồn tháng 8/1968"
+                />
+              </div>
+              <figcaption className="ch2-kept-caption ch2-kept-caption--classic">
+                Tiểu đội 2, Đại đội 317 san lấp hố bom tại Truông Bồn tháng 8/1968 (Nguồn: VnExpress).
+              </figcaption>
+            </figure>
           </div>
-
-          <figure
-            className="ch2-editorial-polaroid ch2-editorial-polaroid--tr"
-            style={{
-              opacity: photo1P,
-              transform: `scale(${(0.9 + photo1P * 0.1).toFixed(4)}) rotate(-7.6deg)`,
-            }}
-          >
-            <img
-              src={assetUrl('assets/images/ch2-polaroid-frame.png')}
-              alt=""
-              aria-hidden="true"
-              className="ch2-polaroid-frame-bg"
-            />
-            <div className="ch2-polaroid-photo-wrap">
-              <img
-                src={assetUrl('assets/images/ch2-doc-a02-meeting.png')}
-                alt="Bộ đội và thanh niên xung phong họp bàn bảo vệ tuyến đường Truông Bồn"
-              />
-            </div>
-            <figcaption className="ch2-polaroid-caption">
-              Bộ đội và thanh niên xung phong họp bàn bảo vệ tuyến đường Truông Bồn (Nguồn: VnExpress).
-            </figcaption>
-          </figure>
-
-          <figure
-            className="ch2-editorial-polaroid ch2-editorial-polaroid--bl"
-            style={{
-              opacity: photo2P,
-              transform: `scale(${(0.9 + photo2P * 0.1).toFixed(4)}) rotate(4deg)`,
-            }}
-          >
-            <img
-              src={assetUrl('assets/images/ch2-polaroid-frame.png')}
-              alt=""
-              aria-hidden="true"
-              className="ch2-polaroid-frame-bg"
-            />
-            <div className="ch2-polaroid-photo-wrap">
-              <img
-                src={assetUrl('assets/images/ch2-doc-a03-bomb-crater.png')}
-                alt="Tiểu đội 2, Đại đội 317 san lấp hố bom tại Truông Bồn tháng 8/1968"
-              />
-            </div>
-            <figcaption className="ch2-polaroid-caption">
-              Tiểu đội 2, Đại đội 317 san lấp hố bom tại Truông Bồn tháng 8/1968 (Nguồn: VnExpress).
-            </figcaption>
-          </figure>
 
           <p className="ch3-scroll-cue" aria-hidden="true">
             Cuộn xuống để hé lộ tư liệu ↓
@@ -155,18 +158,23 @@ export function SceneCh2MinhKeptWord({ scrollRef, isActive }: SceneCh2MinhKeptWo
   const progress = useElementScrollProgress(trackRef, scrollRef, isActive);
   const { stepTimeSec, isDone } = useSyncedTimeline(CH2_2_5_4_STEPS, { isActive });
 
+  const reducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const p = reducedMotion ? 1 : progress;
+
   const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
   const easeOut = (t: number) => 1 - (1 - t) ** 3;
 
-  const copyP = easeOut(clamp01(progress / 0.22));
-  const p1 = easeOut(clamp01((progress - 0.06) / 0.44));
-  const p2 = easeOut(clamp01((progress - 0.32) / 0.46));
+  const copyP = easeOut(clamp01(p / 0.22));
+  const p1 = easeOut(clamp01((p - 0.06) / 0.44));
+  const p2 = easeOut(clamp01((p - 0.32) / 0.46));
 
   return (
     <div ref={scrollRef} className="cinema-scroll-layer ch2-scroll-layer">
       <div ref={trackRef} className="ch2-editorial-track ch2-editorial-track--vertical">
         <section
-          className={`ch2-editorial-sticky ${isActive ? 'is-scene-entered' : ''}`}
+          className={`ch2-editorial-sticky ch2-kept-sticky ${isActive ? 'is-scene-entered' : ''}`}
           aria-labelledby="heading-ch2-2-7-editorial"
         >
           <img
@@ -186,74 +194,77 @@ export function SceneCh2MinhKeptWord({ scrollRef, isActive }: SceneCh2MinhKeptWo
             Minh giữ lời trong những chuyến xe sau đó qua tuyến lửa
           </h2>
 
-          <div
-            className="ch2-editorial-copy-box"
-            style={{
-              opacity: 0.94 + copyP * 0.06,
-              transform: `translate3d(0, ${(1 - copyP) * 26 - progress * 14}px, 0)`,
-            }}
-          >
-            <img
-              src={assetUrl('assets/images/ch2-paper-strip.png')}
-              alt=""
-              aria-hidden="true"
-              className="ch2-editorial-strip"
-            />
-            <TimedTypewriterText
-              cues={CH2_2_4_NARRATE_CUES}
-              currentTimeSec={stepTimeSec}
-              isComplete={isDone || progress >= 0.72}
-              className="ch2-editorial-copy"
-            />
+          <div className="ch2-kept-collage">
+            <div
+              className="ch2-kept-narrative-group"
+              style={{
+                opacity: 0.94 + copyP * 0.06,
+                transform: `translate3d(0, ${(1 - copyP) * 20 - p * 8}px, 0)`,
+              }}
+            >
+              <div className="ch2-kept-strip-wrap" aria-hidden="true">
+                <img
+                  src={assetUrl('assets/images/ch2-paper-strip.png')}
+                  alt=""
+                  className="ch2-editorial-strip"
+                />
+              </div>
+              <TimedTypewriterText
+                cues={CH2_2_4_NARRATE_CUES}
+                currentTimeSec={stepTimeSec}
+                isComplete={isDone || p >= 0.72}
+                className="ch2-kept-copy"
+              />
+            </div>
+
+            <figure
+              className="ch2-kept-polaroid ch2-kept-polaroid--tr"
+              style={{
+                opacity: clamp01(0.12 + p1 * 1.15),
+                transform: `translate3d(0, ${(1 - p1) * 140 - p * 12}px, 0) rotate(-6.86deg)`,
+              }}
+            >
+              <img
+                src={assetUrl('assets/images/ch2-polaroid-frame.png')}
+                alt=""
+                aria-hidden="true"
+                className="ch2-polaroid-frame-bg"
+              />
+              <div className="ch2-kept-photo-wrap ch2-kept-photo-wrap--tr">
+                <img
+                  src={assetUrl('assets/images/ch2-doc-a12-dongloc-truck.png')}
+                  alt="Đoàn xe chở hàng ra tiền tuyến qua Ngã ba Đồng Lộc"
+                />
+              </div>
+              <figcaption className="ch2-kept-caption ch2-kept-caption--tr">
+                Đoàn xe chở hàng ra tiền tuyến qua Ngã ba Đồng Lộc (Nguồn: VietnamPlus)
+              </figcaption>
+            </figure>
+
+            <figure
+              className="ch2-kept-polaroid ch2-kept-polaroid--bl"
+              style={{
+                opacity: clamp01(p2 * 1.3),
+                transform: `translate3d(0, ${(1 - p2) * 165 - p * 14}px, 0) rotate(5.49deg)`,
+              }}
+            >
+              <img
+                src={assetUrl('assets/images/ch2-polaroid-frame.png')}
+                alt=""
+                aria-hidden="true"
+                className="ch2-polaroid-frame-bg"
+              />
+              <div className="ch2-kept-photo-wrap ch2-kept-photo-wrap--bl">
+                <img
+                  src={assetUrl('assets/images/ch2-doc-a09-convoy.png')}
+                  alt="Đoàn xe vận tải qua vùng đất bị đánh phá tại Hà Tĩnh năm 1968"
+                />
+              </div>
+              <figcaption className="ch2-kept-caption ch2-kept-caption--bl">
+                Đoàn xe vận tải qua vùng đất bị đánh phá tại Hà Tĩnh năm 1968 (Nguồn: VietnamPlus).
+              </figcaption>
+            </figure>
           </div>
-
-          <figure
-            className="ch2-editorial-polaroid ch2-editorial-polaroid--tr"
-            style={{
-              opacity: clamp01(0.08 + p1 * 1.15),
-              transform: `translate3d(0, ${(1 - p1) * 170 - progress * 24}px, 0) rotate(-6.86deg)`,
-            }}
-          >
-            <img
-              src={assetUrl('assets/images/ch2-polaroid-frame.png')}
-              alt=""
-              aria-hidden="true"
-              className="ch2-polaroid-frame-bg"
-            />
-            <div className="ch2-polaroid-photo-wrap">
-              <img
-                src={assetUrl('assets/images/ch2-doc-a12-dongloc-truck.png')}
-                alt="Đoàn xe chở hàng ra tiền tuyến qua Ngã ba Đồng Lộc"
-              />
-            </div>
-            <figcaption className="ch2-polaroid-caption">
-              Đoàn xe chở hàng ra tiền tuyến qua Ngã ba Đồng Lộc (Nguồn: VietnamPlus).
-            </figcaption>
-          </figure>
-
-          <figure
-            className="ch2-editorial-polaroid ch2-editorial-polaroid--bl"
-            style={{
-              opacity: clamp01(p2 * 1.3),
-              transform: `translate3d(0, ${(1 - p2) * 195 - progress * 34}px, 0) rotate(5.49deg)`,
-            }}
-          >
-            <img
-              src={assetUrl('assets/images/ch2-polaroid-frame.png')}
-              alt=""
-              aria-hidden="true"
-              className="ch2-polaroid-frame-bg"
-            />
-            <div className="ch2-polaroid-photo-wrap">
-              <img
-                src={assetUrl('assets/images/ch2-doc-a09-convoy.png')}
-                alt="Đoàn xe vận tải qua vùng đất bị đánh phá tại Hà Tĩnh năm 1968"
-              />
-            </div>
-            <figcaption className="ch2-polaroid-caption">
-              Đoàn xe vận tải qua vùng đất bị đánh phá tại Hà Tĩnh năm 1968 (Nguồn: VietnamPlus).
-            </figcaption>
-          </figure>
 
           <p className="ch3-scroll-cue" aria-hidden="true">
             Cuộn xuống để ảnh hiện dọc lên dần ↓

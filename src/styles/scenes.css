@@ -20,7 +20,7 @@
 
 .story-rail {
   position: fixed;
-  right: 10px;
+  right: 12px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 40;
@@ -28,25 +28,20 @@
   flex-direction: column;
   align-items: center;
   gap: 0;
-  padding: 8px 5px;
+  padding: 10px 7px;
   border-radius: 999px;
-  background: rgba(18, 13, 8, 0.48);
+  background: rgba(18, 13, 8, 0.62);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(230, 196, 122, 0.22);
-  opacity: 0.72;
+  opacity: 0.86;
   transition:
     opacity 0.25s ease,
-    padding 0.28s var(--ease-out-smooth),
-    background-color 0.25s ease,
-    right 0.25s var(--ease-out-smooth);
+    background-color 0.25s ease;
 }
 
 .story-rail:hover,
 .story-rail:focus-within {
-  right: 14px;
-  padding: 10px 7px;
-  gap: 0;
-  background: rgba(18, 13, 8, 0.78);
+  background: rgba(18, 13, 8, 0.84);
   opacity: 1;
 }
 
@@ -56,47 +51,24 @@
   align-items: center;
   justify-content: center;
   width: 16px;
+  height: clamp(13px, 2.15svh, 19px);
   padding: 0;
   border: none;
   background: transparent;
   cursor: pointer;
+  opacity: 1;
+  overflow: visible;
+  pointer-events: auto;
   transition:
-    height 0.28s var(--ease-out-smooth),
     margin 0.28s var(--ease-out-smooth),
     opacity 0.22s ease;
 }
 
-.story-rail-btn:not(.is-near-active) {
-  height: 0;
-  opacity: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.story-rail-btn.is-near-active {
-  height: 16px;
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.story-rail:hover .story-rail-btn:not(.is-chapter-divider),
-.story-rail:focus-within .story-rail-btn:not(.is-chapter-divider) {
-  height: clamp(13px, 2.15svh, 19px);
-  opacity: 1;
-  overflow: visible;
-  pointer-events: auto;
-}
-
-.story-rail:hover .story-rail-btn.is-chapter-divider,
-.story-rail:focus-within .story-rail-btn.is-chapter-divider {
+.story-rail-btn.is-chapter-divider {
   height: clamp(15px, 2.4svh, 21px);
-  opacity: 1;
-  overflow: visible;
-  pointer-events: auto;
 }
 
-.story-rail:hover .story-rail-btn.is-chapter-divider:not(:first-child),
-.story-rail:focus-within .story-rail-btn.is-chapter-divider:not(:first-child) {
+.story-rail-btn.is-chapter-divider:not(:first-child) {
   margin-top: clamp(5px, 0.9svh, 9px);
 }
 
@@ -110,11 +82,9 @@
   height: 1px;
   background: rgba(230, 196, 122, 0.35);
   opacity: 0;
-  transition: opacity 0.22s ease;
 }
 
-.story-rail:hover .story-rail-btn.is-chapter-divider:not(:first-child)::before,
-.story-rail:focus-within .story-rail-btn.is-chapter-divider:not(:first-child)::before {
+.story-rail-btn.is-chapter-divider:not(:first-child)::before {
   opacity: 1;
 }
 
@@ -131,15 +101,13 @@
     box-shadow 0.22s ease;
 }
 
-.story-rail:hover .story-rail-btn.is-chapter-divider .story-rail-dot,
-.story-rail:focus-within .story-rail-btn.is-chapter-divider .story-rail-dot {
+.story-rail-btn.is-chapter-divider .story-rail-dot {
   width: 7px;
   height: 7px;
   background: rgba(244, 234, 210, 0.65);
 }
 
-.story-rail:hover .story-rail-btn.is-chapter-divider.is-chapter-active:not([aria-current='true']) .story-rail-dot,
-.story-rail:focus-within .story-rail-btn.is-chapter-divider.is-chapter-active:not([aria-current='true']) .story-rail-dot {
+.story-rail-btn.is-chapter-divider.is-chapter-active:not([aria-current='true']) .story-rail-dot {
   width: 7px;
   height: 7px;
   background: rgba(244, 234, 210, 0.72);
@@ -180,19 +148,18 @@
 @media (max-width: 768px) {
   .story-rail {
     right: 6px;
-    padding: 6px 4px;
-    opacity: 0.72;
-  }
-  .story-rail:hover,
-  .story-rail:focus-within {
-    right: 8px;
     padding: 7px 5px;
+    opacity: 0.84;
   }
   .story-rail-btn {
     width: 14px;
+    height: clamp(10px, 1.8svh, 15px);
   }
-  .story-rail-btn.is-near-active {
-    height: 14px;
+  .story-rail-btn.is-chapter-divider {
+    height: clamp(12px, 2svh, 17px);
+  }
+  .story-rail-btn.is-chapter-divider:not(:first-child) {
+    margin-top: 4px;
   }
   .story-rail-label {
     display: none;
@@ -1693,20 +1660,21 @@ button.top-chapter-brand {
   height: 320svh;
 }
 
-.ch3-tease-sticky {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  overflow: hidden;
-}
-
 .ch3-tease-scene {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 100%;
+  height: 100svh;
   padding: clamp(2rem, 4.5vh, 3.5rem) clamp(1.25rem, 5vw, 4rem);
+}
+
+.ch3-tease-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
 }
 
 .ch3-tease-inner {
@@ -2403,6 +2371,9 @@ button.top-chapter-brand {
 @media (prefers-reduced-motion: reduce) {
   .ch3-hero-track {
     height: auto;
+  }
+  .ch3-tease-track {
+    height: 100svh;
   }
   .ch3-hero-sticky {
     position: relative;
@@ -4246,6 +4217,146 @@ button.top-chapter-brand {
   bottom: clamp(2rem, 6vh, 4rem);
 }
 
+/* 2.7 Minh Kept Word — Figma 636:1392 faithful proportional collage */
+.ch2-kept-sticky {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ch2-kept-collage {
+  position: relative;
+  z-index: 2;
+  width: min(100vw, calc(100svh * 1440 / 1024));
+  height: min(100svh, calc(100vw * 1024 / 1440));
+  overflow: visible;
+}
+
+.ch2-kept-narrative-group {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.ch2-kept-strip-wrap {
+  position: absolute;
+  left: min(-17.6%, calc(50% - 50vw - 32px));
+  right: 35.9%;
+  top: 8.6%;
+  height: 38.3%;
+}
+
+.ch2-kept-copy {
+  position: absolute;
+  left: 5%;
+  top: 19%;
+  width: 44.65%;
+  z-index: 2;
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(0.95rem, min(1.667vw, 2.34svh), 1.55rem);
+  line-height: 1.38;
+  color: #000000;
+  text-align: justify;
+}
+
+.ch2-kept-copy--short {
+  top: 20.5%;
+}
+
+.ch2-kept-polaroid {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  filter: drop-shadow(0 18px 34px rgba(20, 12, 5, 0.25));
+  will-change: transform, opacity;
+}
+
+.ch2-kept-polaroid--tr {
+  z-index: 3;
+  left: 48.16%;
+  top: 6.65%;
+  width: 44.29%;
+  height: 46.71%;
+}
+
+.ch2-kept-polaroid--bl {
+  z-index: 4;
+  left: 15%;
+  top: 39.59%;
+  width: 53.18%;
+  height: 56.02%;
+}
+
+.ch2-kept-photo-wrap {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  background: #23190f;
+}
+
+.ch2-kept-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ch2-kept-photo-wrap--tr {
+  left: 10.5%;
+  top: 22.8%;
+  width: 79%;
+  height: 47.25%;
+}
+
+.ch2-kept-photo-wrap--bl {
+  left: 18.7%;
+  top: 12.6%;
+  width: 62.6%;
+  height: 66.75%;
+}
+
+.ch2-kept-photo-wrap--classic {
+  left: 16%;
+  top: 12.2%;
+  width: 68%;
+  height: 67%;
+}
+
+.ch2-kept-caption {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: var(--font-ui);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(0.62rem, min(0.92vw, 1.28svh), 0.85rem);
+  line-height: 1.32;
+  color: #000000;
+  text-align: center;
+}
+
+.ch2-kept-caption--tr {
+  top: 72.5%;
+  width: 56%;
+}
+
+.ch2-kept-caption--bl {
+  top: 80.8%;
+  width: 62%;
+}
+
+.ch2-kept-caption--classic {
+  top: 80.5%;
+  width: 66%;
+}
+
 /* 2.5 -> 2.5.4 5-Beat Scroll Comic */
 .ch2-comic-track {
   position: relative;
@@ -5055,6 +5166,47 @@ button.top-chapter-brand {
   }
   .ch2-editorial-polaroid .ch2-polaroid-photo-wrap {
     aspect-ratio: 16 / 9;
+  }
+  .ch2-kept-collage {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .ch2-kept-narrative-group {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    padding: 1.4rem 1.75rem;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .ch2-kept-strip-wrap {
+    inset: 0;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 100%;
+  }
+  .ch2-kept-copy,
+  .ch2-kept-copy--short {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+  }
+  .ch2-kept-polaroid--tr,
+  .ch2-kept-polaroid--bl {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: min(82vw, 320px);
+    height: auto;
+    aspect-ratio: 4 / 3;
+    transform: none !important;
+    opacity: 1 !important;
   }
   .ch2-map-tooltip {
     display: none;

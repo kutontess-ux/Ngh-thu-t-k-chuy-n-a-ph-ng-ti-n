@@ -84,15 +84,6 @@ export function CinemaNavRail({ activeIndex, onSelectScene }: CinemaNavRailProps
         : isChapter4
           ? CHAPTER_4_START_INDEX
           : CHAPTER_5_START_INDEX;
-  const RAIL_WINDOW = 5;
-  const activeMilestoneIdx = Math.max(
-    0,
-    MILESTONES.findIndex(
-      (item) => activeIndex >= item.matchRange[0] && activeIndex <= item.matchRange[1],
-    ),
-  );
-  const maxRailStart = Math.max(0, MILESTONES.length - RAIL_WINDOW);
-  const railWindowStart = Math.min(maxRailStart, Math.max(0, activeMilestoneIdx - 2));
   const [isTopNavVisible, setIsTopNavVisible] = useState(false);
   const {
     isMuted,
@@ -308,16 +299,15 @@ export function CinemaNavRail({ activeIndex, onSelectScene }: CinemaNavRailProps
         aria-label="Điều hướng phân cảnh"
         aria-hidden={isCover || undefined}
       >
-        {MILESTONES.map((item, idx) => {
+        {MILESTONES.map((item) => {
           const isCurrent =
             activeIndex >= item.matchRange[0] && activeIndex <= item.matchRange[1];
-          const isNearActive = idx >= railWindowStart && idx < railWindowStart + RAIL_WINDOW;
           const isChapterActive = Boolean(item.chapterStart && item.sceneIndex === activeChapterStart);
           return (
             <button
               key={item.sceneIndex}
               type="button"
-              className={`story-rail-btn ${isNearActive ? 'is-near-active' : ''} ${
+              className={`story-rail-btn ${
                 item.chapterStart ? 'is-chapter-divider' : ''
               } ${isChapterActive ? 'is-chapter-active' : ''}`}
               aria-current={isCurrent ? 'true' : undefined}

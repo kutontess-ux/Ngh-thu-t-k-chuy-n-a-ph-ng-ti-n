@@ -400,10 +400,10 @@ export function SceneCh1Table({ isActive }: SceneProps) {
           style={{ ['--d' as string]: '0.2s' }}
           src={img('ch1-1-2-table.png')}
           alt="Bàn tay già nua lần giở cuốn sổ tay cũ trên chiếc bàn gỗ"
-          x={-199}
-          y={32}
-          W={1107}
-          H={1107}
+          x={-110}
+          y={112}
+          W={780}
+          H={966}
         />
         <FsText x={835} cy={322} width={480} className="is-static">
           <TimedTypewriterText
