@@ -70,7 +70,8 @@ import {
 } from './components/SceneOct31Sequence';
 import { SceneOpening } from './components/SceneOpening';
 import { SceneRockPostbox } from './components/SceneRockPostbox';
-import { AudioSettingsProvider } from './context/AudioSettingsContext';
+import { AudioSettingsProvider, useAudioSettings } from './context/AudioSettingsContext';
+import { useAutoScroll } from './hooks/useAutoScroll';
 import { useBackgroundMusic } from './hooks/useBackgroundMusic';
 import {
   CHAPTER_1_START_INDEX,
@@ -115,10 +116,12 @@ function CinemaExperience() {
   const ch5OpeningScrollRef = useRef<HTMLDivElement | null>(null);
 
   const [isCh4LetterOpen, setIsCh4LetterOpen] = useState(false);
+  const [isAutoScroll, setIsAutoScroll] = useState(false);
   const [ch3LettersState, setCh3LettersState] = useState<{
     isOpen: boolean;
     tab: Ch3LetterTab;
   }>({ isOpen: false, tab: 'an' });
+  const { isAutoplayBlocked, isMuted, clearAutoplayBlocked } = useAudioSettings();
 
   const scrollRefs = useMemo(
     () => ({
@@ -168,6 +171,34 @@ function CinemaExperience() {
 
   const [dipBlackActive, setDipBlackActive] = useState(false);
   const [heldLayer, setHeldLayer] = useState<number | null>(null);
+
+  const stopAutoScroll = useCallback(() => {
+    setIsAutoScroll(false);
+  }, []);
+
+  const toggleAutoScroll = useCallback(() => {
+    if (isAutoScroll) {
+      setIsAutoScroll(false);
+      return;
+    }
+    if (isAutoplayBlocked && !isMuted) {
+      clearAutoplayBlocked();
+    }
+    if (activeIndex === COVER_SCENE_INDEX || activeIndex >= 44) {
+      goTo(CHAPTER_1_START_INDEX);
+    }
+    setIsAutoScroll(true);
+  }, [activeIndex, clearAutoplayBlocked, goTo, isAutoScroll, isAutoplayBlocked, isMuted]);
+
+  useAutoScroll({
+    isEnabled: isAutoScroll,
+    onStop: stopAutoScroll,
+    storyIndex: activeIndex,
+    globalIndex: nav.activeIndex,
+    isPaused: isCh4LetterOpen || ch3LettersState.isOpen || dipBlackActive,
+    scrollRefs,
+    goNext: nav.goNext,
+  });
 
   useEffect(() => {
     const isCh1ToCh2 = activeIndex === 0 && prevIndex === -1 && lastDirection === 'forward';
@@ -246,7 +277,12 @@ function CinemaExperience() {
 
   return (
     <>
-      <CinemaNavRail activeIndex={activeIndex} onSelectScene={goTo} />
+      <CinemaNavRail
+        activeIndex={activeIndex}
+        onSelectScene={goTo}
+        isAutoScroll={isAutoScroll}
+        onToggleAutoScroll={toggleAutoScroll}
+      />
 
       <main
         className="cinema-viewport"

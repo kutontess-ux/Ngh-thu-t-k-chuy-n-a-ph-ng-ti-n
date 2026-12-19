@@ -2489,6 +2489,13 @@ button.top-chapter-brand {
   color: var(--color-accent-gold);
 }
 
+.autoscroll-btn.is-active {
+  border-color: var(--color-accent-gold);
+  color: var(--color-accent-gold);
+  background: rgba(28, 20, 11, 0.88);
+  box-shadow: 0 0 12px rgba(230, 196, 122, 0.32);
+}
+
 .bgm-preview-btn,
 .bgm-preview-reset {
   display: inline-flex;
@@ -2574,6 +2581,8 @@ button.top-chapter-brand {
   .audio-control-dock {
     left: 10px;
     bottom: 10px;
+    flex-wrap: wrap;
+    max-width: calc(100vw - 20px);
   }
   .audio-control-btn,
   .bgm-preview-btn {

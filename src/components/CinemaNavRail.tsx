@@ -63,9 +63,16 @@ const MILESTONES: NavMilestone[] = [
 interface CinemaNavRailProps {
   activeIndex: number;
   onSelectScene: (sceneIndex: number) => void;
+  isAutoScroll: boolean;
+  onToggleAutoScroll: () => void;
 }
 
-export function CinemaNavRail({ activeIndex, onSelectScene }: CinemaNavRailProps) {
+export function CinemaNavRail({
+  activeIndex,
+  onSelectScene,
+  isAutoScroll,
+  onToggleAutoScroll,
+}: CinemaNavRailProps) {
   const progress = (activeIndex + SCENE_INDEX_OFFSET) / (TOTAL_SCENES - 1);
   const isCover = activeIndex === COVER_SCENE_INDEX;
   const isChapter1 =
@@ -246,6 +253,30 @@ export function CinemaNavRail({ activeIndex, onSelectScene }: CinemaNavRailProps
           </span>
           <span className="audio-control-label">
             {isInstantText ? 'Chữ: Hiện ngay' : 'Chữ: Từng chữ'}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className={`audio-control-btn autoscroll-btn ${isAutoScroll ? 'is-active' : ''}`}
+          aria-pressed={isAutoScroll}
+          aria-label={
+            isAutoScroll
+              ? 'Đang tự cuộn theo giọng đọc. Bấm để dừng'
+              : 'Bật tự động cuộn qua từng cảnh theo giọng đọc'
+          }
+          title={
+            isAutoScroll
+              ? 'Đang tự cuộn — bấm hoặc lăn chuột để dừng'
+              : 'Tự động cuộn mượt theo nhịp giọng đọc'
+          }
+          onClick={onToggleAutoScroll}
+        >
+          <span className="audio-control-icon" aria-hidden="true">
+            {isAutoScroll ? '⏸' : '▶'}
+          </span>
+          <span className="audio-control-label">
+            {isAutoScroll ? 'Đang tự cuộn' : 'Tự cuộn'}
           </span>
         </button>
 
